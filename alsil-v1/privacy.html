@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informativa privacy &mdash; AL.SIL.</title>
+<meta name="description" content="Informativa privacy di AL.SIL. S.r.l. ai sensi del Regolamento UE 2016/679.">
+<link rel="canonical" href="https://www.alsil.it/privacy">
+<meta property="og:site_name" content="AL.SIL.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22232.00%20442.24%20643.36%20193.00%22%3E%3Crect%20x%3D%22-9999%22%20y%3D%22-9999%22%20width%3D%2299999%22%20height%3D%2299999%22%20fill%3D%22%23000%22%2F%3E%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C304.4918%2C498.27717%29%22%20d%3D%22M0%200-5.008-35.058H76.045L81.053%200ZM-47.411%2054.03H141.702L118.465-135.083H64.436L70.683-81.053H-10.371L-16.618-135.083H-70.647L-47.411%2054.03Z%22%20fill%3D%22%23f5f5f7%22%2F%3E%0A%20%20%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C456.0509%2C444.24757%29%22%20d%3D%22M0%200H54.03L37.412-135.083H172.495L165.876-189.113H-23.236L0%200Z%22%20fill%3D%22%23f5f5f7%22%2F%3E%0A%20%20%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C691.5834%2C579.3305%29%22%20d%3D%22M0%200-6.619-54.03H-60.648L-54.03%200Z%22%20fill%3D%22%23f5f5f7%22%2F%3E%0A%20%20%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C644.6503%2C444.24757%29%22%20d%3D%22M0%200-4.371-35.642H-93.459L-94.521-44.544H-5.433L-15.326-124.73H-140.038L-135.667-89.088H-46.579L-45.517-80.186H-134.605L-124.712%200H0Z%22%20fill%3D%22%23f5f5f7%22%2F%3E%0A%20%20%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C694.0079%2C568.9599%29%22%20d%3D%22M0%200-54.437%20.071-39.111%20124.783%2015.326%20124.712%200%200Z%22%20fill%3D%22%23f5f5f7%22%2F%3E%0A%20%20%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C718.3593%2C444.24757%29%22%20d%3D%22M0%200%2044.774%20.071%2027.643-135.047%2095.937-135.118%2089.53-189.113H-23.52L0%200Z%22%20fill%3D%22%23f5f5f7%22%2F%3E%0A%20%20%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C873.4842%2C579.3305%29%22%20d%3D%22M0%200-4.937-53.835-58.454-54.03-51.994%200H.018Z%22%20fill%3D%22%23f5f5f7%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* Onest self-hosted: inserire i file in assets/fonts/ (SIL Open Font License) */
+@font-face{font-family:"Onest";src:url("/assets/fonts/onest-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Onest";src:url("/assets/fonts/onest-medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Onest";src:url("/assets/fonts/onest-semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Onest";src:url("/assets/fonts/onest-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --black:#000; --panel:#0b0b0d; --panel-2:#141416;
+  --text:#f5f5f7; --muted:#86868b; --line:rgba(255,255,255,.10); --blue:#2997ff;
+  --alu-1:#6b7076; --alu-2:#eceff2; --alu-3:#8a8f96;
+  --tint:transparent; --noise:.18; --contrast:.85; --bright:1; --sweep:.35;
+  --font:"Onest","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --max:1120px; --pad:24px;
+  --img:none;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--black);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:6px}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;background:rgba(10,10,12,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;height:100%;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:28px}
+.wordmark{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--text)}
+.wordmark:hover{text-decoration:none;opacity:.85}
+.wordmark i{width:9px;height:9px;border-radius:2px;background:var(--text)}
+.nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+.nav ul a{font-size:13px;color:var(--text);opacity:.82;letter-spacing:0}
+.nav ul a:hover,.nav ul a[aria-current="page"]{opacity:1;text-decoration:none}
+.nav ul a[aria-current="page"]{font-weight:600}
+.nav .quote{font-size:13px;color:var(--blue);opacity:1}
+.burger{display:none;width:40px;height:40px;margin-right:-10px;background:none;border:0;cursor:pointer;place-content:center;gap:5px}
+.burger span{display:block;width:18px;height:1.5px;background:var(--text);border-radius:2px;transition:transform .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(3.2px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-3.2px) rotate(-45deg)}
+@media(max-width:860px){
+  .nav ul{position:fixed;inset:52px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:rgba(6,6,8,.97);backdrop-filter:blur(22px);padding:8px var(--pad) 22px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .3s,visibility .3s}
+  .nav ul.open{opacity:1;visibility:visible;transform:none}
+  .nav ul a{font-size:24px;font-weight:600;letter-spacing:-.03em;padding:15px 0;border-bottom:1px solid var(--line);display:block}
+  .burger{display:grid}
+}
+
+/* ---------- LAYOUT ---------- */
+main{padding-top:52px}
+section{padding:110px var(--pad)}
+.wrap{max-width:var(--max);margin:0 auto}
+.narrow{max-width:760px;margin:0 auto}
+.band{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(38px,6.4vw,74px);font-weight:600;line-height:1.04;letter-spacing:-.042em}
+h2{font-size:clamp(30px,4.4vw,50px);font-weight:600;line-height:1.08;letter-spacing:-.036em}
+h2 em{font-style:normal;color:var(--muted)}
+h3{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.lead{font-size:clamp(17px,1.9vw,22px);line-height:1.45;color:var(--muted)}
+.rule{width:40px;height:2px;background:rgba(255,255,255,.35);border-radius:2px;margin-bottom:18px}
+.links{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.links a{font-size:17px}
+.btn{display:inline-grid;place-items:center;background:var(--blue);color:#fff;font-size:16px;font-weight:500;padding:13px 26px;border-radius:980px;min-height:46px}
+.btn:hover{background:#0d84ff;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.center{text-align:center}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.meta span{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:980px;padding:7px 13px}
+
+/* ---------- SLOT FOTO ---------- */
+.photo{position:relative;overflow:hidden;background:#0a0c0e}
+.photo>svg{width:100%;height:100%}
+.photo::after{content:"";position:absolute;inset:0;background-image:var(--img);background-size:cover;background-position:center}
+.scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.74) 76%,#000 100%)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden}
+.hero .photo{position:absolute;inset:0}
+.hero-copy{position:relative;z-index:8;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) 64px}
+.hero-copy h1{max-width:14ch}
+.hero-copy .lead{margin-top:16px;color:#c9ccd1;max-width:52ch}
+.hero.small{min-height:min(58vh,540px)}
+.fog{position:absolute;inset:-14%;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.55;background:radial-gradient(40% 26% at 24% 30%,rgba(226,236,246,.40),transparent 70%),radial-gradient(46% 30% at 76% 52%,rgba(210,224,240,.32),transparent 72%),radial-gradient(32% 24% at 48% 78%,rgba(232,240,248,.26),transparent 70%);filter:blur(16px);animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-3%,1%,0) scale(1)}to{transform:translate3d(4%,-3%,0) scale(1.1)}}
+.counter{position:absolute;left:0;right:0;top:22%;z-index:5;text-align:center;pointer-events:none}
+.counter .h{font-size:clamp(64px,9vw,120px);font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.counter .u{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-top:12px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 15px;border-radius:980px;background:rgba(12,14,16,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#d6dbe2}
+.status i{width:6px;height:6px;border-radius:50%;background:#5fd39a;box-shadow:0 0 0 4px rgba(95,211,154,.16)}
+
+/* ---------- GRIGLIE ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cols.wide{grid-template-columns:1.1fr .9fr}
+@media(max-width:860px){.cols,.cols.wide{grid-template-columns:1fr;gap:34px}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .photo{height:180px}
+.card .txt{padding:22px 22px 26px;border-top:1px solid var(--line)}
+.card .k{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.card h3{margin:9px 0 8px}
+.card p{font-size:15px;line-height:1.5;color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:44px}
+.cell{background:var(--black);padding:32px 24px}
+.cell .num{font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-.03em;display:block}
+.cell .lbl{font-size:13px;color:var(--muted);margin-top:8px;display:block;line-height:1.45}
+@media(max-width:760px){.grid4{grid-template-columns:1fr 1fr}}
+
+/* ---------- STEP ---------- */
+.steps{counter-reset:s;margin-top:44px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:88px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
+.step .n{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.1em;padding-top:4px}
+.step p{color:var(--muted);font-size:16px;line-height:1.55;margin-top:8px;max-width:62ch}
+@media(max-width:640px){.step{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- CONFIGURATORE ---------- */
+.stage{width:min(420px,80vw);aspect-ratio:1/1;position:relative;display:grid;place-items:center;margin:0 auto}
+.glow{position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle at 50% 44%,rgba(150,170,195,.28),transparent 62%);filter:blur(28px)}
+.disc{position:relative;width:84%;aspect-ratio:1/1;border-radius:50%;isolation:isolate;box-shadow:0 40px 70px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.07);filter:contrast(var(--contrast)) brightness(var(--bright));transition:filter .6s cubic-bezier(.4,0,.2,1)}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--alu-1) 0deg 3deg,var(--alu-2) 5deg,var(--alu-3) 8deg,var(--alu-2) 11deg,var(--alu-1) 15deg);animation:spin 46s linear infinite}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,calc(.55*var(--sweep) + .12)),transparent 46%),radial-gradient(circle at 72% 82%,rgba(255,255,255,calc(.30*var(--sweep))),transparent 40%),radial-gradient(circle at 50% 50%,transparent 52%,rgba(0,0,0,.55) 100%)}
+.grain{position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;opacity:var(--noise);mix-blend-mode:overlay;transition:opacity .6s;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.6'/></svg>")}
+.tint{position:absolute;inset:0;border-radius:50%;z-index:1;pointer-events:none;background:var(--tint);mix-blend-mode:multiply;opacity:.92;transition:background .6s}
+.bore{position:absolute;width:26%;aspect-ratio:1/1;border-radius:50%;z-index:3;background:radial-gradient(circle at 40% 35%,#1b1c1f,#000 70%);box-shadow:inset 0 2px 10px rgba(255,255,255,.10),0 0 0 1px rgba(255,255,255,.09)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.config{display:flex;flex-direction:column;gap:22px}
+.caption{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-family:var(--font);font-size:14px;font-weight:500;padding:11px 18px;border-radius:980px;cursor:pointer;min-height:44px;transition:background .25s,color .25s,border-color .25s}
+.chip:hover{background:rgba(255,255,255,.11)}
+.chip[aria-pressed="true"]{background:var(--text);color:#000;border-color:var(--text)}
+.dot{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);cursor:pointer;padding:0;transition:transform .2s,box-shadow .2s}
+.dot:hover{transform:scale(1.07)}
+.dot[aria-pressed="true"]{box-shadow:0 0 0 2px #000,0 0 0 4px var(--text)}
+.dot.custom{background:conic-gradient(#e2554b,#e8a33d,#e6d84a,#5fbf72,#4a8fe0,#9a6ede,#e2554b);position:relative}
+.dot.custom::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.spec{border:1px solid var(--line);border-radius:16px;background:var(--panel-2);padding:20px 22px}
+.spec .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.spec .v{font-size:16px;font-weight:500;margin-top:4px}
+.spec hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.spec p{font-size:14px;line-height:1.55;color:var(--muted)}
+.readout{font-size:14px;color:var(--muted)}
+.readout b{color:var(--text);font-weight:500}
+.brand-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px}
+.brand{height:64px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);display:grid;place-items:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(134,134,139,.75)}
+@media(max-width:760px){.brand-grid{grid-template-columns:repeat(3,1fr)}}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:16px}
+
+/* ---------- FASCIA FOTO ---------- */
+.full{position:relative;min-height:520px;display:flex;align-items:flex-end}
+.full .photo{position:absolute;inset:0}
+.full .txt{position:relative;z-index:5;max-width:var(--max);margin:0 auto;padding:0 var(--pad) 54px;width:100%}
+.full p{color:#c9ccd1;font-size:17px;line-height:1.5;margin-top:12px;max-width:56ch}
+
+/* ---------- TILE SETTORI ---------- */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+@media(max-width:860px){.tiles{grid-template-columns:1fr}}
+.tile{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--panel-2)}
+.tile .photo{height:240px}
+.tile .txt{padding:28px 26px 32px}
+.tile h3{font-size:26px}
+.tile p{color:var(--muted);font-size:16px;line-height:1.5;margin-top:10px}
+
+/* ---------- BLOG ---------- */
+.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px}
+@media(max-width:760px){.posts{grid-template-columns:1fr}}
+.post{border:1px solid var(--line);border-radius:20px;background:var(--panel-2);padding:28px 26px 30px;display:flex;flex-direction:column;gap:10px}
+.post .d{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.post h3{font-size:22px;line-height:1.25}
+.post p{font-size:15px;color:var(--muted);line-height:1.55}
+.post a{font-size:15px;margin-top:auto;padding-top:8px}
+
+/* ---------- CONTATTI ---------- */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:44px}
+.info div{background:var(--black);padding:28px 24px}
+.info .k{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.info .v{font-size:16px;margin-top:8px;line-height:1.55}
+@media(max-width:760px){.info{grid-template-columns:1fr}}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.form label{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.form label.full{grid-column:1/-1}
+.form input,.form textarea,.form select{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:var(--font);font-size:15px;padding:13px 15px;min-height:48px}
+.form textarea{min-height:130px;resize:vertical}
+.form .actions{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.form small{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:640px){.form{grid-template-columns:1fr}}
+.map{margin-top:44px;border:1px solid var(--line);border-radius:20px;overflow:hidden;height:320px}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--panel);border-top:1px solid var(--line);padding:56px var(--pad) 44px}
+.foot{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+@media(max-width:860px){.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.foot{grid-template-columns:1fr}}
+.foot h4{font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.foot a,.foot p{font-size:13px;color:var(--muted);line-height:2}
+.foot a{display:block}
+.foot a:hover{color:var(--text)}
+.legal{max-width:var(--max);margin:36px auto 0;padding-top:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.8}
+
+/* ---------- REVEAL ---------- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.disc::before,.fog{animation:none}html{scroll-behavior:auto}}
+
+
+/* ---------- ARTICOLO ---------- */
+.article{max-width:720px;margin:0 auto;padding:150px var(--pad) 30px}
+.article .d{font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:14px;display:block}
+.article h1{font-size:clamp(32px,4.6vw,52px)}
+.article .lead{margin-top:22px}
+.prose{max-width:720px;margin:0 auto;padding:0 var(--pad) 40px}
+.prose h2{font-size:clamp(24px,3vw,32px);margin:52px 0 16px}
+.prose h3{font-size:20px;margin:36px 0 12px}
+.prose p{font-size:17px;line-height:1.65;color:#c2c5ca;margin-bottom:18px}
+.prose ul{margin:0 0 22px 20px;color:#c2c5ca}
+.prose li{font-size:17px;line-height:1.65;margin-bottom:9px}
+.prose .figure{margin:40px 0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.prose .figure .photo{height:300px}
+.prose .figure figcaption{padding:14px 18px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);background:var(--panel-2)}
+.prose blockquote{border-left:2px solid var(--line);padding-left:22px;margin:32px 0;font-size:20px;line-height:1.5;color:var(--text)}
+.artnav{max-width:720px;margin:0 auto;padding:28px var(--pad) 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.artnav a{font-size:15px}
+/* fix griglia modulo */
+.form{align-items:start;align-content:start;grid-auto-rows:min-content}
+.form label{min-width:0}
+
+
+/* ---------- LOGO ---------- */
+.wordmark{gap:0}
+.wordmark .logo{height:17px;width:auto;color:var(--text);transition:opacity .2s}
+.wordmark:hover .logo{opacity:.8}
+.foot-logo{height:22px;width:auto;color:var(--text);margin-bottom:16px}
+@media(max-width:860px){.wordmark .logo{height:16px}}
+
+/* ---------- COOKIE BANNER ---------- */
+.cookiebar{position:fixed;left:0;right:0;bottom:0;z-index:200;padding:18px var(--pad);background:rgba(10,10,12,.94);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);transform:translateY(120%);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.cookiebar.show{transform:none}
+.cookiebar .in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.cookiebar p{font-size:13px;line-height:1.55;color:var(--muted);flex:1;min-width:260px}
+.cookiebar .acts{display:flex;gap:10px;flex-wrap:wrap}
+.cookiebar button{font-family:var(--font);font-size:14px;font-weight:500;padding:11px 20px;border-radius:980px;cursor:pointer;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--text);transition:background .2s}
+.cookiebar button:hover{background:rgba(255,255,255,.08)}
+.cookiebar button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.cookiebar button.primary:hover{background:#0d84ff}
+/* mappa con caricamento su consenso */
+.mapbox{position:relative;margin-top:44px;border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:320px;background:var(--panel-2)}
+.mapbox iframe{display:block;width:100%;height:320px;border:0;filter:grayscale(1) invert(.92) contrast(.86)}
+.mapask{padding:38px 26px;text-align:center}
+.mapask p{font-size:14px;color:var(--muted);line-height:1.6;max-width:44ch;margin:0 auto 18px}
+/* stato del modulo */
+.formstate{grid-column:1/-1;font-size:14px;line-height:1.55;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);display:none}
+.formstate.show{display:block}
+.formstate.ok{border-color:rgba(95,211,154,.5);color:#bfe9d3}
+.formstate.err{border-color:rgba(255,138,120,.5);color:#ffc9bf}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden}
+.consent{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:flex-start;gap:11px;font-size:13px;color:var(--muted);line-height:1.55}
+.consent input{width:20px;height:20px;min-height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--blue)}
+.req{color:#ff8a78}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a href="/" class="wordmark" aria-label="AL.SIL. - home"><svg class="logo" viewBox="232.00 442.24 643.36 193.00" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AL.SIL."><path transform="matrix(1,0,0,-1,304.4918,498.27717)" d="M0 0-5.008-35.058H76.045L81.053 0ZM-47.411 54.03H141.702L118.465-135.083H64.436L70.683-81.053H-10.371L-16.618-135.083H-70.647L-47.411 54.03Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,456.0509,444.24757)" d="M0 0H54.03L37.412-135.083H172.495L165.876-189.113H-23.236L0 0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,691.5834,579.3305)" d="M0 0-6.619-54.03H-60.648L-54.03 0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,644.6503,444.24757)" d="M0 0-4.371-35.642H-93.459L-94.521-44.544H-5.433L-15.326-124.73H-140.038L-135.667-89.088H-46.579L-45.517-80.186H-134.605L-124.712 0H0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,694.0079,568.9599)" d="M0 0-54.437 .071-39.111 124.783 15.326 124.712 0 0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,718.3593,444.24757)" d="M0 0 44.774 .071 27.643-135.047 95.937-135.118 89.53-189.113H-23.52L0 0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,873.4842,579.3305)" d="M0 0-4.937-53.835-58.454-54.03-51.994 0H.018Z" fill="currentColor"/></svg></a>
+    <ul id="menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/ciclo">Ciclo</a></li>
+        <li><a href="/finiture">Finiture</a></li>
+        <li><a href="/settori">Settori</a></li>
+        <li><a href="/azienda">Azienda</a></li>
+        <li><a href="/blog" aria-current="page">Blog</a></li>
+        <li><a href="/contatti">Contatti</a></li>
+        <li><a href="/contatti" class="quote">Preventivo&nbsp;&rsaquo;</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-expanded="false" aria-label="Apri il menu" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</nav>
+
+<main>
+<article>
+  <div class="article">
+    <div class="rule"></div>
+    <span class="d">Ultimo aggiornamento: settembre 2026</span>
+    <h1>Informativa privacy</h1>
+    <p class="lead">Informativa resa ai sensi degli articoli 13 e 14 del Regolamento UE 2016/679 (GDPR) a chi visita questo sito o ci contatta.</p>
+  </div>
+  <div class="prose">
+    <h2>Titolare del trattamento</h2>
+    <p>AL.SIL. S.r.l., Via Torre snc, 24030 Medolago (BG), Italia. P.IVA e C.F. 02772120966.<br>
+    Telefono 035 901915 &middot; Email <a href="mailto:amministrazione@alsil.it">amministrazione@alsil.it</a> &middot; PEC mail@pec.alsil.it</p>
+    <p>Il titolare non ha nominato un Responsabile della protezione dei dati, non ricorrendone i presupposti di legge.</p>
+
+    <h2>Quali dati raccogliamo</h2>
+    <h3>Dati forniti volontariamente</h3>
+    <p>Quando compilate il modulo di richiesta preventivo o ci scrivete via email, raccogliamo i dati che inserite: ragione sociale, nome del referente, indirizzo email, numero di telefono, destinazione d&rsquo;uso e la descrizione del pezzo. Vi chiediamo di non inserire nel modulo dati particolari (art. 9 GDPR): non ci servono e non li trattiamo.</p>
+    <h3>Dati di navigazione</h3>
+    <p>I sistemi informatici del sito acquisiscono, nel normale esercizio, alcuni dati la cui trasmissione &egrave; implicita nell&rsquo;uso dei protocolli di comunicazione: indirizzi IP, tipo di browser e sistema operativo, orario della richiesta, pagina richiesta. Questi dati sono usati per ricavare informazioni statistiche anonime e per accertare il corretto funzionamento del sito, e vengono conservati nei log del server per il tempo tecnico necessario.</p>
+
+    <h2>Perch&eacute; li trattiamo e su quale base</h2>
+    <ul>
+      <li><strong>Rispondere alle vostre richieste e formulare preventivi.</strong> Base giuridica: esecuzione di misure precontrattuali su vostra richiesta (art. 6.1.b GDPR) e vostro consenso, prestato spuntando la casella nel modulo (art. 6.1.a).</li>
+      <li><strong>Gestire il rapporto commerciale</strong> se la richiesta si trasforma in fornitura. Base giuridica: esecuzione del contratto (art. 6.1.b).</li>
+      <li><strong>Sicurezza e funzionamento del sito.</strong> Base giuridica: legittimo interesse del titolare a mantenere il servizio funzionante e protetto da abusi (art. 6.1.f).</li>
+      <li><strong>Adempimenti di legge</strong>, in particolare fiscali e contabili. Base giuridica: obbligo legale (art. 6.1.c).</li>
+    </ul>
+    <p>Il conferimento dei dati contrassegnati come obbligatori nel modulo &egrave; necessario per darvi una risposta: senza, non siamo in grado di elaborare il preventivo.</p>
+
+    <h2>Per quanto tempo li conserviamo</h2>
+    <ul>
+      <li>Richieste che non danno luogo a un rapporto commerciale: <strong>24 mesi</strong> dall&rsquo;ultimo contatto.</li>
+      <li>Dati relativi a rapporti commerciali in essere o conclusi: per la durata del rapporto e successivamente <strong>10 anni</strong>, per gli obblighi civilistici e fiscali.</li>
+      <li>Log di sistema: per il tempo tecnico necessario alla gestione e alla sicurezza del servizio.</li>
+    </ul>
+
+    <h2>A chi possono essere comunicati</h2>
+    <p>I dati sono trattati dal personale autorizzato del titolare. Possono essere comunicati a soggetti che agiscono come responsabili del trattamento, nominati ai sensi dell&rsquo;art. 28 GDPR: il fornitore di hosting e posta elettronica, il consulente fiscale e contabile, eventuali fornitori di servizi informatici. Possono inoltre essere comunicati alle autorit&agrave; quando previsto dalla legge.</p>
+    <p>I dati non sono diffusi e non sono ceduti a terzi per finalit&agrave; di marketing.</p>
+
+    <h2>Trasferimenti fuori dall&rsquo;Unione Europea</h2>
+    <p>I dati sono trattati su server situati nell&rsquo;Unione Europea. Se un fornitore dovesse comportare un trasferimento verso Paesi terzi, avverrebbe solo in presenza di una decisione di adeguatezza della Commissione europea o di adeguate garanzie ai sensi degli articoli 46 e seguenti del GDPR.</p>
+
+    <h2>Cookie</h2>
+    <p>Questo sito utilizza soltanto strumenti tecnici necessari al suo funzionamento e non effettua profilazione. La mappa nella pagina Contatti viene caricata da un fornitore esterno solo dopo un vostro consenso esplicito. I dettagli sono nella <a href="/cookie">cookie policy</a>.</p>
+
+    <h2>I vostri diritti</h2>
+    <p>Potete in qualsiasi momento chiedere l&rsquo;accesso ai vostri dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilit&agrave;, e opporvi al trattamento fondato sul legittimo interesse. Dove il trattamento si basa sul consenso, potete revocarlo in qualsiasi momento, senza che ci&ograve; pregiudichi la liceit&agrave; del trattamento svolto prima della revoca.</p>
+    <p>Per esercitare questi diritti scrivete a <a href="mailto:amministrazione@alsil.it">amministrazione@alsil.it</a>. Se ritenete che il trattamento violi il GDPR, potete proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+
+    <h2>Processi automatizzati</h2>
+    <p>Non effettuiamo processi decisionali automatizzati n&eacute; profilazione ai sensi dell&rsquo;art. 22 GDPR.</p>
+
+    <h2>Modifiche</h2>
+    <p>Questa informativa pu&ograve; essere aggiornata. La versione pubblicata su questa pagina, con la data indicata in alto, &egrave; quella vigente.</p>
+  </div>
+  <div class="artnav"><a href="/cookie">Cookie policy&nbsp;&rsaquo;</a><a href="/contatti">Contatti&nbsp;&rsaquo;</a></div>
+</article>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <svg class="logo foot-logo" viewBox="232.00 442.24 643.36 193.00" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AL.SIL."><path transform="matrix(1,0,0,-1,304.4918,498.27717)" d="M0 0-5.008-35.058H76.045L81.053 0ZM-47.411 54.03H141.702L118.465-135.083H64.436L70.683-81.053H-10.371L-16.618-135.083H-70.647L-47.411 54.03Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,456.0509,444.24757)" d="M0 0H54.03L37.412-135.083H172.495L165.876-189.113H-23.236L0 0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,691.5834,579.3305)" d="M0 0-6.619-54.03H-60.648L-54.03 0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,644.6503,444.24757)" d="M0 0-4.371-35.642H-93.459L-94.521-44.544H-5.433L-15.326-124.73H-140.038L-135.667-89.088H-46.579L-45.517-80.186H-134.605L-124.712 0H0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,694.0079,568.9599)" d="M0 0-54.437 .071-39.111 124.783 15.326 124.712 0 0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,718.3593,444.24757)" d="M0 0 44.774 .071 27.643-135.047 95.937-135.118 89.53-189.113H-23.52L0 0Z" fill="currentColor"/>
+  <path transform="matrix(1,0,0,-1,873.4842,579.3305)" d="M0 0-4.937-53.835-58.454-54.03-51.994 0H.018Z" fill="currentColor"/></svg>
+      <p>Via Torre snc<br>24030 Medolago (BG)<br>Italia</p>
+    </div>
+    <div>
+      <h4>Lavorazioni</h4>
+      <a href="/ciclo">Pretrattamento a 13 stadi</a>
+      <a href="/ciclo">Verniciatura a polvere</a>
+      <a href="/finiture">Finiture e tinte</a>
+    </div>
+    <div>
+      <h4>Azienda</h4>
+      <a href="/azienda">Chi siamo</a>
+      <a href="/settori">Settori serviti</a>
+      <a href="/blog">Blog</a>
+    </div>
+    <div>
+      <h4>Contatti</h4>
+      <a href="tel:+39035901915">035 901915</a>
+      <a href="mailto:amministrazione@alsil.it">amministrazione@alsil.it</a>
+      <a href="/contatti">Richiedi un preventivo</a>
+    </div>
+  </div>
+  <p class="legal">
+    AL.SIL. S.r.l. &mdash; Via Torre snc, 24030 Medolago (BG) &middot; Tel 035 901915 &middot; Fax 035 4931922 &middot; PEC mail@pec.alsil.it &middot; Codice destinatario T04ZHR3 &middot; P.IVA e C.F. 02772120966
+  </p>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+
+  /* menu mobile */
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  if(burger&&menu){
+    burger.addEventListener('click',function(){
+      var open=burger.getAttribute('aria-expanded')==='true';
+      burger.setAttribute('aria-expanded',String(!open));
+      burger.setAttribute('aria-label',open?'Apri il menu':'Chiudi il menu');
+      menu.classList.toggle('open',!open);
+    });
+    menu.addEventListener('click',function(e){
+      if(e.target.closest('a')){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+    });
+  }
+
+  /* contatore ore nebbia salina */
+  var hoursEl=document.getElementById('hours');
+  if(hoursEl){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){hoursEl.textContent='1.000';}
+    else{
+      var t0=null,DUR=2200;
+      requestAnimationFrame(function step(t){
+        if(t0===null)t0=t;
+        var k=Math.min((t-t0)/DUR,1), e=1-Math.pow(1-k,3);
+        hoursEl.textContent=Math.round(1000*e).toLocaleString('it-IT');
+        if(k<1)requestAnimationFrame(step);
+      });
+    }
+  }
+
+  /* configuratore polveri */
+  var readout=document.getElementById('readout');
+  if(readout){
+    var state={use:'Esterno',color:'Alluminio naturale'};
+    var USES={
+      esterno:{label:'Esterno',noise:'.18',contrast:'.85',bright:'1',sweep:'.35',
+        cls:'Poliestere per esterni, classe architettonica',
+        fin:'Satinata, 30\u201350 gloss',
+        why:'Resistenza ai raggi UV e tenuta del colore nel tempo su facciate e corpi illuminanti da esterno.'},
+      marino:{label:'Marino',noise:'.30',contrast:'.72',bright:'.94',sweep:'.20',
+        cls:'Superdurabile con primer zincante',
+        fin:'Opaca, 10\u201325 gloss',
+        why:'Ambienti costieri e salmastri: ciclo a doppio strato con la resistenza in nebbia salina pi\u00f9 alta della gamma.'},
+      interni:{label:'Interni',noise:'.10',contrast:'1.05',bright:'1.04',sweep:'.62',
+        cls:'Epossipoliestere per interni',
+        fin:'Lucida o satinata, fino a 90 gloss',
+        why:'Componenti d\u2019arredo a vista: massima resa estetica, durezza superficiale e facilit\u00e0 di pulizia.'},
+      tecnico:{label:'Alta temp.',noise:'.52',contrast:'.66',bright:'.90',sweep:'.14',
+        cls:'Siliconica resistente al calore',
+        fin:'Goffrata o strutturata',
+        why:'Corpi illuminanti e componenti che lavorano in temperatura: nessun ingiallimento n\u00e9 distacco del film.'}
+    };
+    var paint=function(){readout.innerHTML=state.use+' \u00b7 <b>'+state.color+'</b>';};
+    document.querySelectorAll('#use .chip').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('#use .chip').forEach(function(b){b.setAttribute('aria-pressed','false');});
+        btn.setAttribute('aria-pressed','true');
+        var u=USES[btn.dataset.use];
+        root.style.setProperty('--noise',u.noise);root.style.setProperty('--contrast',u.contrast);
+        root.style.setProperty('--bright',u.bright);root.style.setProperty('--sweep',u.sweep);
+        var a=document.getElementById('sp-class'),b2=document.getElementById('sp-finish'),c=document.getElementById('sp-why');
+        if(a)a.textContent=u.cls; if(b2)b2.textContent=u.fin; if(c)c.textContent=u.why;
+        state.use=u.label;paint();
+      });
+    });
+    document.querySelectorAll('#color .dot').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('#color .dot').forEach(function(b){b.setAttribute('aria-pressed','false');});
+        btn.setAttribute('aria-pressed','true');
+        root.style.setProperty('--tint',btn.dataset.color==='none'?'transparent':btn.dataset.color);
+        state.color=btn.dataset.name;paint();
+      });
+    });
+  }
+
+  /* form: nessun invio reale nel concept */
+  var form=document.getElementById('quote');
+  if(form){
+    var send=document.getElementById('send');
+    send.addEventListener('click',function(){
+      var msg=document.getElementById('formmsg');
+      msg.textContent='Grazie: abbiamo ricevuto la richiesta. Vi rispondiamo al pi\u00f9 presto.';
+    });
+  }
+
+
+  /* ---- consenso cookie ---- */
+  var CK='alsil_consent';
+  var bar=document.getElementById('cookiebar');
+  function consent(){try{return localStorage.getItem(CK);}catch(e){return null;}}
+  function setConsent(v){try{localStorage.setItem(CK,v);}catch(e){} if(bar)bar.classList.remove('show'); if(v==='all')loadMap();}
+  if(bar&&!consent()){setTimeout(function(){bar.classList.add('show');},900);}
+  var yes=document.getElementById('ck-yes'),no=document.getElementById('ck-no');
+  if(yes)yes.addEventListener('click',function(){setConsent('all');});
+  if(no)no.addEventListener('click',function(){setConsent('necessary');});
+
+  /* ---- mappa caricata solo con consenso ---- */
+  function loadMap(){
+    var box=document.getElementById('mapbox'); if(!box||box.dataset.loaded)return;
+    box.dataset.loaded='1';
+    box.innerHTML='<iframe title="Mappa: AL.SIL. srl, Via Torre, Medolago (BG)" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=9.4863%2C45.6603%2C9.5263%2C45.6803&amp;layer=mapnik&amp;marker=45.6703%2C9.5063"></iframe>';
+  }
+  var mapbtn=document.getElementById('mapload');
+  if(mapbtn)mapbtn.addEventListener('click',function(){setConsent('all');});
+  if(consent()==='all')loadMap();
+
+  /* reveal */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.14});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
+  }
+})();
+
+</script>
+
+<div class="cookiebar" id="cookiebar" role="region" aria-label="Informativa cookie">
+  <div class="in">
+    <p>Questo sito usa solo cookie tecnici necessari al suo funzionamento. La mappa di OpenStreetMap nella pagina Contatti viene caricata da un server esterno soltanto se acconsentite. <a href="/cookie">Cookie policy</a> &middot; <a href="/privacy">Privacy</a></p>
+    <div class="acts">
+      <button type="button" id="ck-no">Solo necessari</button>
+      <button type="button" class="primary" id="ck-yes">Accetta tutto</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
