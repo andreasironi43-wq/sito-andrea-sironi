@@ -14,7 +14,7 @@ export function picture({ base, alt, w, h, eager = false, high = false, sizes = 
   return `<picture data-px-img><source type="image/webp" srcset="${srcset}" sizes="${sizes}"><img src="${base}.jpg" alt="${esc(alt)}" width="${w}" height="${h}" ${load} decoding="async" sizes="${sizes}"></picture>`;
 }
 
-export const mark = (size = 26) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true" focusable="false"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64D2FF"/><stop offset=".45" stop-color="#0A84FF"/><stop offset="1" stop-color="#BF5AF2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#mg)"/><path d="M14 46 26.5 16h3L42 46" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 35h17" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+export const mark = (size = 26) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#050505"/><path d="M14 46 26.5 16h3L42 46" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 35h17" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>`;
 
 const icons = {
   mail: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
@@ -30,7 +30,7 @@ export function quickContacts(where) {
 </div>`;
 }
 
-export function contactCta({ title = 'Raccontami<br><em>dove vuoi arrivare.</em>', text = 'Scrivimi due righe sul progetto. Ti propongo una prima conversazione di mezz\'ora, gratuita: ti dico cosa vedo e cosa farei.', where = 'cta', id = '' } = {}) {
+export function contactCta({ title = 'Guardiamo il tuo brand<br><em>da un altro punto di vista.</em>', text = 'Scrivimi due righe sul progetto. Ti propongo una prima conversazione di mezz\'ora, gratuita: ti dico cosa vedo e cosa farei.', where = 'cta', id = '' } = {}) {
   return `<section class="section"${id ? ` id="${id}"` : ''} aria-labelledby="cta-t"><div class="wrap"><div class="contact-cta" data-rv>
   <p class="label tag" style="--t:var(--mint)">Iniziamo</p>
   <h2 class="h2" id="cta-t">${title}</h2>
@@ -44,7 +44,7 @@ function header(current) {
   const links = nav.map((n) => `<li><a href="${n.href}"${current === n.href ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('');
   return `<a class="skip" href="#main">Vai al contenuto</a>
 <header class="nav" role="banner"><div class="wrap">
-  <a class="brand" href="/"><i class="brand-dot" aria-hidden="true"></i>Andrea Sironi</a>
+  <a class="brand" href="/"><i class="brand-rgb" aria-hidden="true"><b></b><b></b><b></b></i>Andrea Sironi</a>
   <nav aria-label="Principale"><ul class="menu">${links}</ul></nav>
   <a class="nav-cta" href="/contatti/">Raccontami il progetto</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu"><span class="burger-in"><span></span><span></span></span></button>
@@ -62,7 +62,7 @@ function header(current) {
 function bareHeader(cta) {
   return `<a class="skip" href="#main">Vai al contenuto</a>
 <header class="nav nav-bare" role="banner"><div class="wrap">
-  <span class="brand"><i class="brand-dot" aria-hidden="true"></i>Andrea Sironi</span>
+  <span class="brand"><i class="brand-rgb" aria-hidden="true"><b></b><b></b><b></b></i>Andrea Sironi</span>
   <a class="nav-cta nav-cta-bare" href="${cta.href}" data-where="bare-nav">${cta.label}</a>
 </div></header>`;
 }
@@ -79,7 +79,7 @@ function footer() {
   return `<footer class="foot" role="contentinfo"><div class="wrap">
   <div class="foot-grid">
     <div>
-      <h2>Direzione e realizzazione della comunicazione, per aziende che vogliono farsi capire.</h2>
+      <h2>A different point of view.</h2>
       <p class="body small" style="margin-top:14px">${esc(site.role)} · ${site.city} (${site.province}) · ${site.areas.slice(1).join(', ')} e a distanza.</p>
     </div>
     <nav aria-label="Sito">
@@ -114,13 +114,13 @@ export function personLd() {
     '@type': 'Person',
     '@id': `${site.url}/#andrea`,
     name: 'Andrea Sironi',
-    jobTitle: 'Marketing strategist e art director',
+    jobTitle: 'Art director',
     url: `${site.url}/`,
     email: `mailto:${site.email}`,
     telephone: site.phone,
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'NABA, Nuova Accademia di Belle Arti', address: { '@type': 'PostalAddress', addressLocality: 'Milano', addressCountry: 'IT' } },
     address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.province, addressCountry: 'IT' },
-    knowsAbout: ['Strategia di marketing', 'Posizionamento di marca', 'Art direction', 'Identità visiva', 'Siti web', 'Fotografia', 'Social media management', 'Comunicazione per la ristorazione e l\'ospitalità'],
+    knowsAbout: ['Art direction', 'Comunicazione visiva', 'Identità visiva', 'Posizionamento di marca', 'Strategia di marketing', 'Video con intelligenza artificiale', 'Siti web', 'Fotografia', 'Social media management', 'Comunicazione per la ristorazione e l\'ospitalità'],
   };
 }
 
@@ -140,7 +140,7 @@ export function page({ path, title, description, body, current, noindex = false,
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
-<meta name="theme-color" content="${light ? '#ffffff' : '#000000'}">
+<meta name="theme-color" content="${light ? '#ffffff' : '#050505'}">
 <meta name="color-scheme" content="${light ? 'light' : 'dark'}">
 <meta name="author" content="Andrea Sironi">
 <meta property="og:type" content="website">

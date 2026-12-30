@@ -75,6 +75,19 @@
     systems.forEach(function (s) { s.classList.add('lit'); });
   }
 
+  /* ---------- video muti (apertura e scene) ----------
+     Partono solo in vista e solo se il movimento è consentito; altrimenti resta il fotogramma fisso. */
+  var vids = document.querySelectorAll('video[data-play]');
+  if (vids.length && motion && 'IntersectionObserver' in window) {
+    var ioV = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { var pr = en.target.play(); if (pr && pr.catch) pr.catch(function () { /* riproduzione negata: resta il poster */ }); }
+        else en.target.pause();
+      });
+    }, { threshold: 0.1 });
+    vids.forEach(function (v) { ioV.observe(v); });
+  }
+
   /* ---------- gallerie ---------- */
   document.querySelectorAll('[data-gal]').forEach(function (block) {
     var track_ = block.querySelector('.gal');

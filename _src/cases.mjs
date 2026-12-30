@@ -6,8 +6,8 @@ export const cases = [
     slug: 'carlambroeus',
     seoTitle: 'Caso studio Carlambroeus: riposizionamento di una locanda a Montevecchia',
     description: 'Come la Locanda Moderna Carlambroeus è passata da destinazione gastronomica a rifugio contemporaneo: posizionamento, tono di voce, sistema di contenuti, sito.',
-    title: 'Non un ristorante <em>con delle camere.</em>',
-    summary: 'Carlambroeus raccontava tavoli e stanze. Il lavoro ha spostato il racconto su quello che le persone cercano davvero quando salgono a Montevecchia: il tempo che passano lassù.',
+    title: 'Come si comunica un luogo <em>prima ancora di visitarlo?</em>',
+    summary: 'Non un ristorante con delle camere. Carlambroeus raccontava tavoli e stanze. Il lavoro ha spostato il racconto su quello che le persone cercano davvero quando salgono a Montevecchia: il tempo che passano lassù.',
     cover: ['/img/indexhtml-01-555be03776', 'Erba e muschio in primo piano: l\'immagine guida del racconto della Locanda Carlambroeus', 880, 1100],
     contextTitle: 'Quattro anime,<br><em>quattro voci diverse.</em>',
     context: [
@@ -113,7 +113,7 @@ export const cases = [
     ],
     deliverables: [
       ['Grammatica fotografica', 'Regole comuni di formato, luce e inquadratura per ogni scatto.'],
-      ['Format evento', 'BRUTLAND, con video di lancio girato nella location.'],
+      ['Format evento', 'BRUTLAND, con un film di lancio surreale realizzato con l\'intelligenza artificiale.'],
       ['Canali diretti', 'Newsletter e community WhatsApp oltre ai social.'],
     ],
     status: 'Progetto continuativo. I dati commerciali appartengono al cliente e non sono pubblicati.',

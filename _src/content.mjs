@@ -7,7 +7,11 @@ export const site = {
   // Finché il dominio www.andreasironi.it non è acquistato e collegato, è l'indirizzo
   // di produzione Vercel. Quando il dominio è attivo: cambiarlo qui e rigenerare.
   url: 'https://sito-andrea-sironi.vercel.app',
-  role: 'Marketing strategist e art director',
+  role: 'Art director',
+  // false = nessun cliente nel sito: niente nomi, foto, casi studio, pagina Lavori.
+  // Per riattivarli: true, poi togliere il redirect di /lavori in vercel.json e
+  // le righe "clienti" in .vercelignore, rigenerare e pubblicare.
+  showClients: false,
   email: 'andreasironi43@gmail.com',
   phone: '+393421625917',
   phoneLabel: '+39 342 162 5917',
@@ -26,9 +30,9 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/servizi/', label: 'Servizi' },
-  { href: '/lavori/', label: 'Lavori' },
+  ...(site.showClients ? [{ href: '/lavori/', label: 'Lavori' }] : []),
   { href: '/chi-sono/', label: 'Chi sono' },
+  { href: '/servizi/', label: 'Servizi' },
   { href: '/contatti/', label: 'Contatti' },
 ];
 
@@ -234,6 +238,7 @@ export const projects = [
     period: '2025 — in corso',
     role: 'Strategia, direzione creativa, contenuti',
     services: ['direzione', 'identita', 'regia'],
+    headline: 'Come si comunica un luogo prima ancora di visitarlo?',
     line: 'Da destinazione gastronomica a rifugio tra le colline: il riposizionamento di una locanda.',
     img: '/img/indexhtml-01-555be03776',
     imgAlt: 'Erba e muschio in primo piano: l\'immagine guida del racconto della Locanda Carlambroeus',
@@ -249,6 +254,7 @@ export const projects = [
     period: 'Progetto continuativo',
     role: 'Direzione creativa e comunicazione',
     services: ['identita', 'regia'],
+    headline: 'Un universo, un solo linguaggio.',
     line: 'Un universo riconoscibile tra cucina, vino e musica, fino al format evento BRUTLAND.',
     img: '/img/indexhtml-03-ed362df92f',
     imgAlt: 'Il bancone di BRUT sotto i lampadari di cristallo, con le bottiglie sugli scaffali',
@@ -264,6 +270,7 @@ export const projects = [
     period: 'Progetto continuativo',
     role: 'Art direction e contenuti',
     services: ['identita', 'regia'],
+    headline: 'Quattro momenti al giorno. Una sola voce.',
     line: 'Un bar con quattro momenti della giornata e un solo profilo: il sistema dei format.',
     img: '/img/indexhtml-02-db955eec7e',
     imgAlt: 'Il dehors di P.Stop: tavoli, sedie gialle e una botte di legno in luce naturale',
@@ -304,6 +311,7 @@ export const projects = [
     name: 'IPM Multiservice',
     sector: 'Servizi industriali',
     kind: 'Prototipo di redesign del sito',
+    headline: 'Dare un\'identità a un metodo di lavoro.',
     text: 'Prototipo ad alta fedeltà del nuovo sito per un\'impresa di pulizie industriali e multiservizi di Paderno d\'Adda: analisi, architettura, testi e design system. Non ancora pubblicato come sito ufficiale.',
     img: '/img/ipm-multiservice-prototipo',
     imgAlt: 'Homepage del prototipo di redesign del sito IPM Multiservice',
@@ -311,6 +319,29 @@ export const projects = [
     href: '/ipm-multiservice/',
     hrefLabel: 'Apri il prototipo',
   },
+  {
+    slug: 'ristopulse',
+    name: 'RistoPulse',
+    sector: 'Progetto personale',
+    kind: 'Piattaforma in sviluppo',
+    headline: 'Sei anni nella comunicazione. Un problema ricorrente. Un progetto per risolverlo.',
+    text: 'Una piattaforma per i ristoranti che vogliono una comunicazione costante senza rincorrerla: post, calendario e menù in un unico posto. La sto progettando io, dalle prime idee all\'interfaccia.',
+    img: null,
+  },
+];
+
+// Le otto scene: manifesto visivo in home. Ognuna è l'idea di un reel.
+// Quando un reel è pronto: metti il file in /video e aggiungi  video: '/video/nome.mp4'
+// (e, se c'è, poster: '/img/nome.jpg'): prende il posto della versione tipografica.
+export const scenes = [
+  { id: 'attention', title: 'Attention.', copy: 'In un mondo in continuo movimento, cosa ti fa fermare?' },
+  { id: 'visibility', title: 'Visibility.', copy: 'Essere visibili è facile. Essere ricordati è un\'altra cosa.' },
+  { id: 'perspective', title: 'Perspective.', copy: 'A volte basta cambiare prospettiva.' },
+  { id: 'identity', title: 'Identity.', copy: 'Tutto cambia. L\'identità rimane.' },
+  { id: 'details', title: 'The details.', copy: 'La differenza si vede nei dettagli.' },
+  { id: 'process', title: 'Creative process.', copy: 'Prima di diventare un\'immagine, era solo un\'idea.' },
+  { id: 'frame', title: 'Beyond the frame.', copy: 'Ogni immagine contiene una storia.' },
+  { id: 'human', title: 'Human × Artificial.', copy: 'Artificial intelligence. Human direction.' },
 ];
 
 export const faqGeneral = [
@@ -318,6 +349,6 @@ export const faqGeneral = [
   ['Devo firmare un contratto lungo?', 'No. Si può partire da un lavoro singolo, con inizio e fine. Le collaborazioni continuative si fanno quando conviene a entrambi e si possono interrompere.'],
   ['In quanto tempo si vedono i risultati?', 'Le campagne a pagamento danno segnali in qualche settimana. Farsi riconoscere richiede mesi. Prima di iniziare decidiamo insieme cosa misurare.'],
   ['Lavori da solo?', 'Sì: strategia, art direction e produzione le seguo io. Se un progetto richiede competenze che non ho, te lo dico prima di iniziare, non a lavoro avviato.'],
-  ['Lavori solo con ristoranti e hotel?', 'È il settore in cui ho più casi, non l\'unico. Ho lavorato anche con aziende industriali e tecnologiche. Serve avere qualcosa da dire e la voglia di dirlo bene.'],
+  ['Lavori solo con ristoranti e hotel?', 'È il settore in cui ho lavorato di più, non l\'unico. Ho lavorato anche con aziende industriali e tecnologiche. Serve avere qualcosa da dire e la voglia di dirlo bene.'],
   ['Devo seguire tutto io?', 'No. Ti servono un\'ora all\'inizio per raccontarmi l\'azienda e pochi minuti per approvare. Il resto lo seguo io.'],
 ];
