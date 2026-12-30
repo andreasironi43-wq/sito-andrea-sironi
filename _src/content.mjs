@@ -6,7 +6,7 @@ export const site = {
   // Indirizzo pubblico in canonical, Open Graph, dati strutturati e sitemap.
   // Finché il dominio www.andreasironi.it non è acquistato e collegato, è l'indirizzo
   // di produzione Vercel. Quando il dominio è attivo: cambiarlo qui e rigenerare.
-  url: 'https://sito-andrea-sironi.vercel.app',
+  url: 'https://andreasironi43-wq-sito-andrea-siron.vercel.app',
   role: 'Art director',
   // false = nessun cliente nel sito: niente nomi, foto, casi studio, pagina Lavori.
   // Per riattivarli: true, poi togliere il redirect di /lavori in vercel.json e

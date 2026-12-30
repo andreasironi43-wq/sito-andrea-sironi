@@ -59,6 +59,6 @@ node --test tests/contact-api.test.mjs    # funzione del modulo
 
 Il deploy avviene con il normale collegamento Git ↔ Vercel, senza build: Vercel serve i file HTML già generati nel repository. Prima di ogni push: `node _src/build.mjs`. `vercel.json` imposta header di sicurezza, cache e slash finale; `.vercelignore` esclude sorgenti, documenti e test.
 
-L'indirizzo usato in canonical, Open Graph, dati strutturati e sitemap è `site.url` in `_src/content.mjs`: oggi `https://sito-andrea-sironi.vercel.app`, perché il dominio non è ancora acquistato.
+L'indirizzo usato in canonical, Open Graph, dati strutturati e sitemap è `site.url` in `_src/content.mjs`: oggi `https://andreasironi43-wq-sito-andrea-siron.vercel.app`, perché il dominio non è ancora acquistato.
 
 **Quando si collega il dominio** `www.andreasironi.it`: aggiungerlo in Vercel → Settings → Domains come dominio principale, con `andreasironi.it` in reindirizzamento; poi impostare `url: 'https://www.andreasironi.it'` in `_src/content.mjs`, rigenerare e pubblicare. Poi Search Console (vedi `docs/seo-strategy.md`).
