@@ -2,6 +2,8 @@ import { site, paths, models, method, services, projects, scenes, faqGeneral } f
 import { page, picture, esc, contactCta, quickContacts, personLd } from './layout.mjs';
 
 const U = site.url;
+// Clienti visibili o no: si decide con site.showClients in content.mjs.
+const SC = site.showClients;
 const byPath = Object.fromEntries(paths.map((p) => [p.id, p]));
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 const cases = projects.filter((p) => p.case);
@@ -136,9 +138,9 @@ const sceneArt = {
   visibility: '<i class="v-r"></i><i class="v-g"></i><i class="v-b"></i><i class="a-still"></i>',
   perspective: '<i></i><i></i><i></i><i></i><i></i>',
   identity: '<i class="i-set"></i><i class="a-still"></i>',
-  details: `<img src="/img/lavori-20-075cf9ecfd.webp" alt="" width="440" height="550" loading="lazy" decoding="async">`,
+  details: '<i class="d-iris"></i>',
   process: '<i class="p-grid"></i><i class="p-c"></i><i class="p-s"></i><i class="p-t">Aa</i>',
-  frame: '<img src="/img/lavori-22-5c092e2211.webp" alt="" width="440" height="550" loading="lazy" decoding="async"><span><img src="/img/lavori-22-5c092e2211.webp" alt="" width="440" height="550" loading="lazy" decoding="async"></span>',
+  frame: '<span><i class="f-sky"></i></span>',
   human: '<b data-t="A">A</b><b class="h-m" data-t="A">A</b>',
 };
 const sceneCard = (s, i) => `<li class="scene sc-${s.id}" data-rv>
@@ -153,18 +155,15 @@ export function home() {
   const ipm = bySlug['ipm-multiservice'], rp = bySlug.ristopulse;
   const body = `
 <section class="hero film" aria-labelledby="h1">
-  <div class="film-ph" aria-hidden="true">
-    <video muted loop playsinline preload="none" data-play poster="/img/film-brutland.jpg" width="440" height="782"><source src="/video/film-brutland.mp4" type="video/mp4"></video>
-  </div>
+  <div class="film-ph" aria-hidden="true"><div class="tunnel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
   <div class="wrap film-tx">
     <p class="label" lang="en">Art Direction &amp; Visual Communication</p>
     <h1 class="display" id="h1" lang="en">A different point of view.</h1>
     <p class="lead">Sono Andrea Sironi, art director indipendente. Trasformo i brand in immagini che restano.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#lavori">Guarda i lavori</a>
-      <a class="btn btn-ghost" href="/contatti/">Raccontami il progetto</a>
+      <a class="btn btn-primary" href="/contatti/">Raccontami il progetto</a>
+      <a class="btn btn-ghost" href="${SC ? '#lavori' : '#scene'}">${SC ? 'Guarda i lavori' : 'Cambia prospettiva'}</a>
     </div>
-    <p class="film-cap">In scena: <a href="/lavori/brut-merate/">BRUTLAND</a>, film realizzato con AI</p>
   </div>
 </section>
 
@@ -175,7 +174,7 @@ export function home() {
   </div>
 </section>
 
-<section class="sel" id="lavori" aria-labelledby="works-t">
+${SC ? `<section class="sel" id="lavori" aria-labelledby="works-t">
   <div class="wrap">
     <div class="sel-head" data-rv><h2 class="h2" id="works-t" lang="en">Selected works</h2><a class="link" href="/lavori/">Tutti i lavori →</a></div>
     <div class="sel-grid">
@@ -195,7 +194,7 @@ export function home() {
       </a>
     </div>
   </div>
-</section>
+</section>` : ''}
 
 <section class="scenes" id="scene" aria-labelledby="sc-t">
   <div class="wrap">
@@ -206,6 +205,14 @@ export function home() {
     <ol class="sc-grid">${scenes.map(sceneCard).join('')}</ol>
   </div>
 </section>
+
+${SC ? '' : `<section class="own" id="ristopulse" aria-labelledby="own-t">
+  <div class="wrap" data-rv>
+    <p class="own-k"><b>${esc(rp.name)}</b><span>${esc(rp.sector)}, in sviluppo</span></p>
+    <h2 id="own-t">Sei anni nella comunicazione. <em>Un problema ricorrente.</em> Un progetto per risolverlo.</h2>
+    <p class="lead">${esc(rp.text)}</p>
+  </div>
+</section>`}
 
 <section class="offer" aria-labelledby="of-t">
   <div class="wrap offer-grid">
@@ -360,14 +367,14 @@ export function servicePage(slug) {
   </div>
 </section>
 
-<section class="section has-orbs" aria-labelledby="proof-t">
+${SC ? `<section class="section has-orbs" aria-labelledby="proof-t">
   ${orbs([['mint','os-l',0.3]])}
   <div class="wrap split">
     <div class="sticky" data-rv><p class="label tag" style="--t:var(--purple)">Un caso reale</p><h2 class="h2" id="proof-t">Com'è andata<br><em>con ${esc(proof.short)}.</em></h2>
       <p class="body" style="margin-top:20px">${esc(proof.line)}</p></div>
     <div class="works even" style="grid-template-columns:1fr">${workCard(proof, '(min-width:900px) 50vw, 100vw')}</div>
   </div>
-</section>
+</section>` : ''}
 
 <section class="section has-orbs" id="domande" aria-labelledby="faq-t">
   ${orbs([['purple','os-r',0.45]])}
@@ -569,7 +576,7 @@ export function about() {
       <div class="prose" style="margin-top:24px">
         <p>Vengo dall'art direction: mi sono formato in Art Direction &amp; Graphic Design alla <strong>NABA di Milano</strong>. Lavorando con locali, hotel e aziende ho visto che il problema raramente era la grafica. Era la direzione: cosa dire, a chi, in che ordine.</p>
         <p>Per questo il mio lavoro si è spostato verso la <strong>consulenza strategica</strong>. Ma non ho smesso di fare: un posizionamento che resta su carta non cambia niente. Così lo porto a terra io — nelle foto, nel sito, nel piano editoriale, nelle campagne.</p>
-        <p>Il settore in cui ho lavorato di più è l'<strong>ospitalità e la ristorazione</strong>: una locanda sulle colline di Montevecchia, un ristorante a Merate, un bar che cambia volto quattro volte al giorno. Ho seguito anche aziende <strong>industriali e tecnologiche</strong>, dove il lavoro è rendere chiaro un processo tecnico.</p>
+        <p>Il settore in cui ho lavorato di più è l'<strong>ospitalità e la ristorazione</strong>: luoghi in cui le persone scelgono con gli occhi prima che con il menù. Ho seguito anche aziende <strong>industriali e tecnologiche</strong>, dove il lavoro è rendere chiaro un processo tecnico.</p>
       </div>
     </div>
   </div>
@@ -761,10 +768,10 @@ export function restaurants() {
       </div>
       <p class="reassure" data-rv style="--d:280ms"><span class="dot" aria-hidden="true"></span>Mezz'ora nel tuo locale o in videochiamata. Non si paga e non impegna.</p>
     </div>
-    <div class="lp-strip" aria-label="Lavori nella ristorazione">
+    ${SC ? `<div class="lp-strip" aria-label="Lavori nella ristorazione">
       ${[br, pc, ca].map((c, i) => `<a class="rs rs-${i + 1}" href="/lavori/${c.slug}/" data-px="${[-0.08, 0.1, 0.22][i]}" aria-label="${esc(c.name)}: leggi il caso">
         <span class="ph">${picture({ base: c.img, alt: '', w: c.w, h: c.h, sizes: '(min-width:1024px) 20vw, 33vw' })}</span><span class="rs-cap label">${esc(c.short)}</span></a>`).join('')}
-    </div>
+    </div>` : ''}
   </div>
 </section>
 
@@ -795,7 +802,7 @@ export function restaurants() {
   </div>
 </section>
 
-<section class="section has-orbs" aria-labelledby="fmt-t">
+${SC ? `<section class="section has-orbs" aria-labelledby="fmt-t">
   ${orbs([['cyan', 'os-l', 0.3]])}
   <div class="wrap lp-format">
     <div data-rv>
@@ -809,9 +816,9 @@ export function restaurants() {
       <figure data-px="0.08"><span class="ph">${picture({ base: '/img/lavori-11-a282702057', alt: 'Lo stesso format applicato all\'insalata greca', w: 440, h: 550, sizes: '(min-width:900px) 22vw, 45vw' })}</span></figure>
     </div>
   </div>
-</section>
+</section>` : ''}
 
-<section class="section has-orbs" aria-labelledby="proof-t">
+${SC ? `<section class="section has-orbs" aria-labelledby="proof-t">
   ${orbs([['purple', 'os-r', 0.35]])}
   <div class="wrap">
     <div class="section-head" data-rv>
@@ -824,7 +831,7 @@ export function restaurants() {
       <h3>${esc(c.name)}</h3><p>${esc(t)}</p>
       <span class="more">Leggi il caso <span class="arr" aria-hidden="true">→</span></span></a>`).join('')}</div>
   </div>
-</section>
+</section>` : ''}
 
 <section class="section has-orbs" aria-labelledby="how-t">
   ${orbs([['mint', 'os-l', 0.3]])}
@@ -931,7 +938,7 @@ export function businesses() {
   </div>
 </section>
 
-<section class="a-sec a-gray" aria-labelledby="ex-t">
+${SC ? `<section class="a-sec a-gray" aria-labelledby="ex-t">
   <div class="wrap a-split">
     <div data-rv>
       <p class="a-eyebrow">Un esempio · AL.SIL.</p>
@@ -940,16 +947,16 @@ export function businesses() {
     </div>
     <div class="a-img" data-rv><span class="ph">${picture({ base: al.img, alt: al.imgAlt, w: al.w, h: al.h, sizes: '(min-width:900px) 45vw, 100vw' })}</span></div>
   </div>
-</section>
+</section>` : ''}
 
-<section class="a-sec" aria-labelledby="w-t">
+${SC ? `<section class="a-sec" aria-labelledby="w-t">
   <div class="wrap">
     <h2 class="a-h2" id="w-t" data-rv>Altri lavori.</h2>
     <div class="a-works">${works.map(([c, line, href]) => `<a class="a-work" href="${href}" data-rv>
       <span class="ph">${picture({ base: c.img, alt: c.imgAlt, w: c.w, h: c.h, sizes: '(min-width:900px) 30vw, 100vw' })}</span>
       <h3>${esc(c.short || c.name)}</h3><p>${esc(line)}</p></a>`).join('')}</div>
   </div>
-</section>
+</section>` : ''}
 
 <section class="a-sec a-gray" aria-labelledby="how-t">
   <div class="wrap">
@@ -1059,9 +1066,9 @@ export function notFound() {
   <p class="label tag">Errore 404</p>
   <h1 class="h1" id="h1">Questa pagina <em>non esiste.</em></h1>
   <p class="lead">L'indirizzo è sbagliato o la pagina è stata spostata. Da qui puoi ripartire:</p>
-  <div class="actions" style="margin-top:32px"><a class="btn btn-primary" href="/">Torna alla home</a><a class="btn btn-ghost" href="/lavori/">Lavori</a><a class="btn btn-ghost" href="/servizi/">Servizi</a><a class="btn btn-ghost" href="/contatti/">Contatti</a></div>
+  <div class="actions" style="margin-top:32px"><a class="btn btn-primary" href="/">Torna alla home</a>${SC ? '<a class="btn btn-ghost" href="/lavori/">Lavori</a>' : ''}<a class="btn btn-ghost" href="/servizi/">Servizi</a><a class="btn btn-ghost" href="/contatti/">Contatti</a></div>
 </div></section>`;
-  return page({ path: '/404', title: 'Pagina non trovata | Andrea Sironi', description: 'La pagina richiesta non esiste o è stata spostata. Torna alla home o scopri lavori, servizi e contatti di Andrea Sironi.', body, noindex: true });
+  return page({ path: '/404', title: 'Pagina non trovata | Andrea Sironi', description: 'La pagina richiesta non esiste o è stata spostata. Torna alla home o scopri servizi e contatti di Andrea Sironi.', body, noindex: true });
 }
 
 /* =========================================================== CAMPAGNE: CHECK-UP RISTORANTI */
@@ -1116,10 +1123,10 @@ export function restaurantsCheckup() {
       <div class="actions"><a class="btn btn-primary" href="#checkup" data-where="ck-hero">Richiedi il check-up <span class="arr" aria-hidden="true">→</span></a></div>
       <p class="reassure"><span class="dot" aria-hidden="true"></span>Nessuna call obbligatoria, nessun impegno.</p>
     </div>
-    <div class="ck-photos" aria-label="Alcuni locali con cui ho lavorato">
+    ${SC ? `<div class="ck-photos" aria-label="Alcuni locali con cui ho lavorato">
       ${[[br.img, br.imgAlt, 880, 1100, 'BRUT · Merate'], ['/img/lavori-23-946b552628', 'Risotto ai carciofi fotografato per BRUT', 440, 550, 'BRUT · cucina'], ['/img/lavori-10-290badd9f6', 'Format grafico P.Stop: tagliatelle al ragù con il nome del piatto scritto a mano', 440, 550, 'P.Stop']]
         .map(([base, alt, w, h, cap], i) => `<figure class="ck-ph ck-ph-${i + 1}"><span class="ph">${picture({ base, alt, w, h, sizes: '(min-width:1024px) 16vw, 31vw', eager: true })}</span><figcaption class="label">${esc(cap)}</figcaption></figure>`).join('')}
-    </div>
+    </div>` : ''}
   </div>
 </section>
 
@@ -1139,12 +1146,12 @@ export function restaurantsCheckup() {
     <div class="section-head">
       <p class="label tag" style="--t:var(--cyan)">Chi sono</p>
       <h2 class="h2" id="proof-t">Andrea Sironi, comunicazione<br><em>per ristoranti e locali.</em></h2>
-      <p class="lead">Seguo social, foto, sito e menu, da solo, dalla strategia alla pubblicazione. Alcuni locali con cui ho lavorato:</p>
+      <p class="lead">Seguo social, foto, sito e menu, da solo, dalla strategia alla pubblicazione.${SC ? ' Alcuni locali con cui ho lavorato:' : ''}</p>
     </div>
-    <div class="lp-proof">${proof.map(([c, t]) => `<div class="lp-case">
+    ${SC ? `<div class="lp-proof">${proof.map(([c, t]) => `<div class="lp-case">
       <span class="ph">${picture({ base: c.img, alt: c.imgAlt, w: c.w, h: c.h, sizes: '(min-width:900px) 30vw, 100vw' })}</span>
       <span class="label">${esc(c.sector)}${c.place ? ' · ' + esc(c.place) : ''}</span>
-      <h3>${esc(c.name)}</h3><p>${esc(t)}</p></div>`).join('')}</div>
+      <h3>${esc(c.name)}</h3><p>${esc(t)}</p></div>`).join('')}</div>` : ''}
   </div>
 </section>
 

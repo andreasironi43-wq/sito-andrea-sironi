@@ -8,6 +8,10 @@ export const site = {
   // di produzione Vercel. Quando il dominio è attivo: cambiarlo qui e rigenerare.
   url: 'https://sito-andrea-sironi.vercel.app',
   role: 'Art director',
+  // false = nessun cliente nel sito: niente nomi, foto, casi studio, pagina Lavori.
+  // Per riattivarli: true, poi togliere il redirect di /lavori in vercel.json e
+  // le righe "clienti" in .vercelignore, rigenerare e pubblicare.
+  showClients: false,
   email: 'andreasironi43@gmail.com',
   phone: '+393421625917',
   phoneLabel: '+39 342 162 5917',
@@ -26,7 +30,7 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/lavori/', label: 'Lavori' },
+  ...(site.showClients ? [{ href: '/lavori/', label: 'Lavori' }] : []),
   { href: '/chi-sono/', label: 'Chi sono' },
   { href: '/servizi/', label: 'Servizi' },
   { href: '/contatti/', label: 'Contatti' },
@@ -345,6 +349,6 @@ export const faqGeneral = [
   ['Devo firmare un contratto lungo?', 'No. Si può partire da un lavoro singolo, con inizio e fine. Le collaborazioni continuative si fanno quando conviene a entrambi e si possono interrompere.'],
   ['In quanto tempo si vedono i risultati?', 'Le campagne a pagamento danno segnali in qualche settimana. Farsi riconoscere richiede mesi. Prima di iniziare decidiamo insieme cosa misurare.'],
   ['Lavori da solo?', 'Sì: strategia, art direction e produzione le seguo io. Se un progetto richiede competenze che non ho, te lo dico prima di iniziare, non a lavoro avviato.'],
-  ['Lavori solo con ristoranti e hotel?', 'È il settore in cui ho più casi, non l\'unico. Ho lavorato anche con aziende industriali e tecnologiche. Serve avere qualcosa da dire e la voglia di dirlo bene.'],
+  ['Lavori solo con ristoranti e hotel?', 'È il settore in cui ho lavorato di più, non l\'unico. Ho lavorato anche con aziende industriali e tecnologiche. Serve avere qualcosa da dire e la voglia di dirlo bene.'],
   ['Devo seguire tutto io?', 'No. Ti servono un\'ora all\'inizio per raccontarmi l\'azienda e pochi minuti per approvare. Il resto lo seguo io.'],
 ];

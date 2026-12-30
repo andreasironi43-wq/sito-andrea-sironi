@@ -4,3 +4,9 @@ tests/
 README.md
 ipm-multiservice/_src/
 ipm-multiservice/docs/
+
+# clienti: esclusi finché site.showClients è false
+img/indexhtml-*
+img/lavori-*
+img/ipm-multiservice-*
+video/

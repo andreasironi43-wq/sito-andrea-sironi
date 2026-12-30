@@ -1,6 +1,6 @@
 // Genera le pagine HTML statiche del sito.
 // Uso: node _src/build.mjs   (dalla radice del repository)
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,8 +28,9 @@ const write = (rel, html, { sitemap = true, priority = '0.7' } = {}) => {
 write('index.html', P.home(), { priority: '1.0' });
 write('servizi/index.html', P.servicesIndex(), { priority: '0.9' });
 for (const slug of Object.keys(services)) write(`servizi/${slug}/index.html`, P.servicePage(slug), { priority: '0.8' });
-write('lavori/index.html', P.worksIndex(), { priority: '0.9' });
-for (const cs of cases) write(`lavori/${cs.slug}/index.html`, P.casePage(cs), { priority: '0.8' });
+if (!site.showClients) rmSync(join(root, 'lavori'), { recursive: true, force: true });
+if (site.showClients) write('lavori/index.html', P.worksIndex(), { priority: '0.9' });
+if (site.showClients) for (const cs of cases) write(`lavori/${cs.slug}/index.html`, P.casePage(cs), { priority: '0.8' });
 write('chi-sono/index.html', P.about(), { priority: '0.7' });
 write('ristoranti/index.html', P.restaurants(), { priority: '0.9' });
 write('pmi/index.html', P.businesses(), { priority: '0.9' });

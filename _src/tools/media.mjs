@@ -28,10 +28,10 @@ await shot(`${fonts}<div style="width:180px;height:180px">${mark(180).replace('r
 await shot(`${fonts}<div style="width:32px;height:32px">${mark(32)}</div>`, 32, 32, '_src/tools/favicon-32.png');
 
 await shot(`${fonts}<div style="width:1200px;height:630px;background:#050505;color:#F3EFE8;font-family:IT;position:relative;overflow:hidden">
-  <img src="${base}/img/film-brutland.jpg" style="position:absolute;right:0;top:0;width:470px;height:630px;object-fit:cover;object-position:50% 20%">
-  <div style="position:absolute;right:0;top:0;width:470px;height:630px;background:linear-gradient(90deg,#050505,transparent 35%)"></div>
+  ${[1, .72, .5, .33, .2, .11].map((z) => `<div style="position:absolute;left:${930 - 260 * z}px;top:${315 - 462 * z}px;width:${520 * z}px;height:${924 * z}px;border:1.5px solid #F3EFE8;opacity:${(1.15 - z).toFixed(2)};box-shadow:-3px 0 0 #FF4B3E,3px 0 0 #6B8CFF"></div>`).join('')}
+  <div style="position:absolute;left:926px;top:286px;width:8px;height:58px;background:#F3EFE8"></div>
   <div style="position:absolute;left:72px;top:64px;font-size:28px;font-weight:600;letter-spacing:-.02em">Andrea Sironi</div>
-  <div style="position:absolute;left:68px;bottom:120px;font-size:128px;line-height:.86;font-weight:620;letter-spacing:-.055em;width:660px">A different point of view.</div>
+  <div style="position:absolute;left:68px;bottom:120px;font-size:128px;line-height:.86;font-weight:620;letter-spacing:-.055em;width:620px">A different point of view.</div>
   <div style="position:absolute;left:72px;bottom:60px;font-size:24px;color:#CECBC5">Art Direction &amp; Visual Communication</div>
 </div>`, 1200, 630, 'og/andrea-sironi.jpg', 'jpeg');
 

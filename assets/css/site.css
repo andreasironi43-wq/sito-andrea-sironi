@@ -1364,3 +1364,33 @@ body:not(.theme-light) .foot-mark span{color:var(--text)}
 body:not(.theme-light) .notes li{border-radius:var(--r)}
 .card{align-content:start}
 @media (max-width:899px){.contact-grid aside{margin-top:56px}}
+
+/* ---------- apertura "in prospettiva" (senza foto) ---------- */
+.tunnel{position:absolute;inset:0}
+.tunnel i,.tunnel b{position:absolute;left:50%;top:27%}
+.tunnel i{--z:1;width:min(150vw,100svh);aspect-ratio:9/16;border:1px solid #F3EFE8;opacity:.3;
+  transform:translate(-50%,-50%) scale(var(--z));box-shadow:-3px 0 0 rgba(255,75,62,.8),3px 0 0 rgba(107,140,255,.8)}
+.tunnel i:nth-child(1){--z:1.2;opacity:.2}.tunnel i:nth-child(2){--z:.8}.tunnel i:nth-child(3){--z:.54;opacity:.42}.tunnel i:nth-child(4){--z:.36;opacity:.55}
+.tunnel i:nth-child(5){--z:.235;opacity:.7}.tunnel i:nth-child(6){--z:.15;opacity:.85}.tunnel i:nth-child(7){--z:.09;opacity:1}
+.tunnel b{width:5px;height:34px;margin:-17px 0 0 -2.5px;background:#F3EFE8}
+.js.motion .tunnel i{animation:tun 9s ease-in-out infinite alternate}
+@keyframes tun{from{transform:translate(-50%,-50%) scale(var(--z)) rotate(0)}to{transform:translate(-50%,-50%) scale(calc(var(--z) * 1.22)) rotate(calc((1.3 - var(--z)) * 9deg))}}
+@media (min-width:900px){.tunnel i,.tunnel b{top:52%}.tunnel i{width:min(46vw,82svh)}.tunnel b{height:56px;width:7px;margin:-28px 0 0 -3.5px}}
+
+.d-iris{left:50%;top:32%;width:165%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#050505 0 19%,transparent 20%),radial-gradient(circle at 42% 40%,rgba(255,255,255,.95) 0 3%,transparent 4%),
+    radial-gradient(circle,transparent 20%,rgba(214,160,84,.75) 24%,transparent 38%,rgba(5,5,5,.75) 62%,#0D0D0D 68%),
+    repeating-conic-gradient(#5f7f74 0 1.6deg,#93a79a 1.6deg 2.7deg,#3c564f 2.7deg 4.4deg,#6f8d80 4.4deg 5.3deg)}
+.js.motion .scene.in .d-iris{animation:iris 9s ease-in-out infinite alternate}
+@keyframes iris{to{transform:translate(-50%,-50%) scale(1.35) rotate(5deg)}}
+.f-sky{position:absolute;inset:0;background:radial-gradient(circle at 62% 46%,#F3EFE8 0 11%,transparent 12%),linear-gradient(180deg,#3457e8,#8ea2ee 58%,#1d3b2c 58%,#0d1c15)}
+.own{padding-top:clamp(96px,14vw,200px)}
+.own h2{font-size:clamp(2.2rem,6.4vw,5.6rem);line-height:1;letter-spacing:-.048em;font-weight:600;max-width:15ch;margin-top:28px}
+.own h2 em{font-style:normal;color:var(--muted)}
+.own .lead{margin-top:28px;max-width:50ch}
+.own-k{display:flex;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid var(--hairline);font-size:var(--fs-small)}
+.own-k b{font-weight:550}.own-k span{color:var(--muted)}
+.lp-hero .hx-grid:not(:has(.lp-strip)),.ck-grid:not(:has(.ck-photos)){grid-template-columns:1fr}
+.tunnel i{border-width:calc(1px / var(--z));box-shadow:calc(-2.5px / var(--z)) 0 0 rgba(255,75,62,.9),calc(2.5px / var(--z)) 0 0 rgba(107,140,255,.9)}
+body:not(.theme-light) .grad{background:none;color:var(--muted)}
+.ck-grid:not(:has(.ck-photos)) .ck-offer{max-width:640px}
