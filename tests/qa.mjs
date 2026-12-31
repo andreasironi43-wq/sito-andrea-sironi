@@ -199,32 +199,25 @@ console.log('telefono con animazioni attive');
   else ok(`"Perché nel tempo": ${dots.lit}/${dots.n} pallini accesi al passaggio, nessuno scorrimento bloccato`);
 
   await mp.goto(base + '/', { waitUntil: 'networkidle' });
-  // Metodo: ogni fase sta su una riga e dentro la sezione
-  const titles = await mp.evaluate(() => [...document.querySelectorAll('.m-step h3')].filter((h) => {
-    const r = document.createRange(); r.selectNodeContents(h);
-    const lines = new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size;
-    return lines > 1 || h.scrollWidth > h.closest('.m-center').getBoundingClientRect().width + 1;
-  }).map((h) => h.textContent));
-  if (titles.length) fail('Metodo: titoli su più righe o tagliati: ' + titles.join(', ')); else ok('Metodo: ogni fase su una riga');
-
-  // Metodo: cinque fasi in ordine, sezione ferma durante lo scorrimento, "Salta" porta oltre
+  // Metodo: una schermata sola, cinque fasi raggiungibili, nessun titolo tagliato
   const meth = await mp.evaluate(async () => {
-    const m = document.querySelector('.method'), stage = m.querySelector('.m-stage'), seq = []; let base = null, move = 0;
-    const range = m.offsetHeight - innerHeight;
-    for (let y = m.offsetTop + 5; y <= m.offsetTop + range - 5; y += 11) {
-      scrollTo(0, y); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const r = stage.getBoundingClientRect(); if (!base) base = r.top; else move = Math.max(move, Math.abs(r.top - base));
-      const vis = [...m.querySelectorAll('.m-step')].find((e) => +getComputedStyle(e).opacity > 0.9);
-      const name = vis ? vis.querySelector('h3').textContent.replace(/\u00ad/g, '') : null;
-      if (name && seq[seq.length - 1] !== name) seq.push(name);
+    const mt = document.querySelector('.mt'), seq = [], cut = [], hs = new Set();
+    mt.scrollIntoView({ block: 'center' });
+    const auto = mt.classList.contains('auto');
+    for (let i = 0; i < 5; i++) {
+      mt.querySelectorAll('.mt-nav button')[i].click(); await new Promise((r) => setTimeout(r, 800));
+      const on = [...mt.querySelectorAll('.mt-step')].filter((e) => getComputedStyle(e).visibility === 'visible');
+      seq.push(on.map((e) => e.querySelector('h3').textContent).join('+'));
+      if (on[0].querySelector('h3').scrollWidth > on[0].clientWidth + 1) cut.push(seq[i]);
+      hs.add(mt.offsetHeight);
     }
-    const skip = document.querySelector('.m-skip').getAttribute('href');
-    return { seq, move, skipOk: !!document.querySelector(skip) };
+    return { seq, cut, auto, stopped: !mt.classList.contains('auto'), heights: hs.size, tall: mt.offsetHeight / innerHeight };
   });
   if (meth.seq.join(',') !== 'Analisi,Strategia,Identità,Produzione,Ottimizzazione') fail('Metodo, sequenza: ' + meth.seq.join(' → '));
-  else if (meth.move > 0.5) fail(`Metodo: la sezione si muove mentre è fissata (${meth.move.toFixed(1)}px)`);
-  else if (!meth.skipOk) fail('Metodo: il link "Salta" non porta a nessuna sezione');
-  else ok('Metodo: ' + meth.seq.join(' → ') + ', sezione ferma, "Salta" funzionante');
+  else if (meth.cut.length) fail('Metodo: titoli tagliati: ' + meth.cut.join(', '));
+  else if (!meth.auto || !meth.stopped) fail('Metodo: avanzamento automatico o arresto al tocco non funzionanti');
+  else if (meth.heights !== 1 || meth.tall > 1.1) fail(`Metodo: altezza variabile o eccessiva (${meth.tall.toFixed(2)} schermate)`);
+  else ok(`Metodo: cinque fasi in ${meth.tall.toFixed(2)} schermate, si ferma al tocco`);
   await mctx.close();
 }
 
@@ -283,7 +276,7 @@ console.log('telefono');
     const r = el.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > innerWidth + 1); }).length);
   if (clipped) fail(`${clipped} card tagliate ai lati`); else ok('nessuna card tagliata ai lati');
   const dockAt = async (sel) => { await page.evaluate((s) => s ? document.querySelector(s).scrollIntoView() : window.scrollTo(0, 0), sel); await page.waitForTimeout(500); return page.evaluate(() => document.getElementById('dock').classList.contains('on')); };
-  const top = await dockAt(null), mid = await dockAt('#metodo'), end = await dockAt('.contact-cta');
+  const top = await dockAt(null), mid = await dockAt('#ristopulse'), end = await dockAt('.contact-cta');
   if (top || !mid || end) fail(`barra fissa: in alto ${top}, a metà ${mid}, sui contatti ${end}`); else ok('barra fissa: nascosta in alto e sui contatti, visibile a metà pagina');
   await page.goto(base + '/contatti/');
   if (await page.$('#dock')) fail('barra fissa presente nella pagina contatti'); else ok('nessuna barra fissa nella pagina contatti');

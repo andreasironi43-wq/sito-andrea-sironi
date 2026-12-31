@@ -71,34 +71,32 @@ const problemsFull = [
     short: 'Un calendario, una persona che lo porta avanti, tu che approvi.' },
 ];
 // Sfondo del Metodo: due luci per fase (colori dalla palette del sito, posizioni dal prototipo).
-const methodBg = [['#0a84ff', '#64d2ff', 18, 22, 85, 78], ['#0040dd', '#5e5ce6', 80, 20, 20, 85], ['#5e5ce6', '#bf5af2', 50, 12, 50, 90], ['#bf5af2', '#ff375f', 15, 70, 85, 25], ['#0a84ff', '#30d0c0', 70, 75, 25, 20]];
-// Metodo: cinque fasi (testi e parole chiave dal prototipo "Sezione Metodo, scroll v2").
+// Metodo: cinque fasi. `out` è ciò che resta in mano al cliente (stesse voci dei percorsi).
 const methodSteps = [
-  { t: 'Analisi', c: '#b5ecff', p: 'Studio del settore, dei competitor, del pubblico e degli obiettivi.', chips: ['Settore', 'Competitor', 'Pubblico', 'Obiettivi'] },
-  { t: 'Strategia', c: '#9fd0ff', p: 'Definizione del posizionamento, dei messaggi e delle priorità.', chips: ['Posizionamento', 'Messaggi', 'Priorità'] },
-  { t: 'Identità', c: '#c4c3ff', p: 'Costruzione dell\'immagine coordinata e del linguaggio del brand.', chips: ['Immagine coordinata', 'Linguaggio'] },
-  { t: 'Produzione', c: '#f0c6ff', p: 'Sito web, contenuti, materiali grafici e campagne.', chips: ['Sito web', 'Contenuti', 'Grafica', 'Campagne'] },
-  { t: 'Ottimizzazione', c: '#b8f5ef', p: 'Monitoraggio dei risultati e aggiornamento continuo della strategia.', chips: ['Risultati', 'Aggiornamento'] },
+  { t: 'Analisi', c: '#64d2ff', p: 'Guardo come comunichi oggi, cosa fanno i concorrenti e perché i clienti scelgono te.', out: 'Un documento di analisi' },
+  { t: 'Strategia', c: '#4c9dff', p: 'Decidiamo cosa dire, a chi e in che ordine. Tutto il resto parte da qui.', out: 'Posizionamento e priorità, per iscritto' },
+  { t: 'Identità', c: '#a58bff', p: 'La direzione prende forma: come appari e come parli, ovunque ti incontrino.', out: 'Linee guida e materiali grafici' },
+  { t: 'Produzione', c: '#e07cff', p: 'Sito, foto, video, social e campagne nascono dalla stessa idea.', out: 'Strumenti pronti da usare' },
+  { t: 'Ottimizzazione', c: '#5fe3c0', p: 'Guardiamo insieme cosa ha funzionato e correggiamo. Poi si riparte, con più informazioni.', out: 'Un report semplice da leggere' },
 ];
+// Gli stessi 40 punti in cinque disposizioni: sparsi, freccia, segno, formati, crescita.
+const methodDots = [[[18,61],[23,204],[27,113],[39,146],[44,183],[45,80],[46,220],[51,104],[63,21],[70,122],[72,67],[72,167],[74,212],[78,98],[87,141],[100,32],[104,199],[108,65],[124,110],[138,39],[143,190],[146,132],[148,75],[165,149],[168,30],[177,109],[187,78],[197,180],[204,144],[215,27],[228,210],[236,100],[239,73],[257,162],[269,141],[279,60],[280,113],[290,191],[296,152],[297,215]],[[89,170],[52,196],[70,183],[61,190],[79,177],[98,164],[107,157],[116,151],[174,39],[125,145],[134,138],[143,132],[152,125],[162,119],[171,112],[185,40],[180,106],[189,99],[198,93],[196,41],[241,134],[207,87],[207,42],[244,123],[218,43],[216,80],[225,74],[247,112],[249,101],[229,45],[252,91],[254,80],[235,67],[257,69],[259,59],[262,48],[244,61],[253,54],[251,47],[240,46]],[[92,167],[106,181],[83,149],[122,193],[79,130],[127,146],[119,129],[142,158],[180,40],[119,111],[160,162],[127,94],[178,158],[201,111],[193,94],[198,47],[178,82],[201,129],[228,73],[214,59],[241,130],[237,91],[160,38],[241,110],[160,78],[193,146],[237,149],[227,167],[214,181],[140,40],[142,82],[198,193],[122,47],[106,59],[180,200],[93,73],[83,91],[160,202],[79,110],[140,200]],[[90,174],[112,174],[68,174],[134,174],[46,130],[156,174],[112,86],[178,174],[178,64],[134,86],[200,152],[156,86],[200,174],[200,108],[200,86],[200,64],[178,86],[200,130],[231,108],[156,64],[231,130],[253,108],[134,64],[275,108],[112,64],[231,152],[231,174],[253,174],[275,174],[90,64],[90,86],[275,152],[68,64],[68,86],[275,130],[46,64],[46,86],[46,174],[46,108],[46,152]],[[83,168],[122,168],[83,187],[122,187],[44,187],[161,168],[122,149],[161,187],[200,92],[161,130],[200,149],[200,111],[200,168],[200,130],[239,92],[239,73],[161,149],[239,130],[239,111],[239,54],[239,149],[278,111],[200,187],[278,92],[122,206],[239,168],[239,187],[278,168],[278,187],[83,206],[44,206],[278,149],[161,206],[200,206],[278,130],[278,73],[239,206],[278,206],[278,54],[278,35]]];
 
-// Sezione Metodo (unica versione, usata in home e in Chi sono). `skip`: dove porta "Salta".
-const methodStage = (skip) => `<section class="method" id="metodo" data-method aria-label="Metodo di lavoro: cinque fasi">
-  <div class="m-stage">
-    <div class="m-bg" aria-hidden="true">${methodBg.map((b, i) => `<i style="--c1:${b[0]};--c2:${b[1]};--x1:${b[2]}%;--y1:${b[3]}%;--x2:${b[4]}%;--y2:${b[5]}%"${i ? '' : ' class="on"'}></i>`).join('')}</div>
-    <div class="m-head"><span class="m-tag">Metodo di lavoro</span><a class="m-skip" href="${skip}">Salta</a></div>
-    <div class="m-tl" aria-hidden="true"><div class="m-fill"></div>${methodSteps.map((_, i) => `<i style="top:${i * 25}%"></i>`).join('')}</div>
-    <div class="m-center">
-      <div class="m-num" aria-hidden="true"><div class="m-col">${methodSteps.map((_, i) => String(i + 1).padStart(2, '0')).join('<br>')}</div></div>
-      <ol class="m-steps">
-        ${methodSteps.map((st, i) => `<li class="m-step" style="--c:${st.c};--len:${st.t.length}">
-          <span class="m-k">Fase ${String(i + 1).padStart(2, '0')}</span>
-          <h3>${st.t}</h3>
-          <p>${esc(st.p)}</p>
-          <div class="m-chips">${st.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>
-        </li>`).join('')}
-      </ol>
+// Sezione Metodo (unica versione, usata in home e in Chi sono): una sola schermata, senza scorrimento bloccato.
+const methodStage = (head = '') => `<section class="method section has-orbs" id="metodo" data-method aria-label="Metodo di lavoro: cinque fasi">
+  ${orbs([['indigo', 'os-l', 0.3], ['cyan', 'os-r', 0.3]])}
+  <div class="wrap">
+    ${head}
+    <div class="glass mt" style="--c:${methodSteps[0].c}" data-rv>
+      <div class="mt-art" aria-hidden="true"><svg viewBox="0 0 320 240" data-dots-set='${JSON.stringify(methodDots)}'>${methodDots[2].map(([x, y]) => `<circle r="4.6" style="transform:translate(${x}px,${y}px)"/>`).join('')}</svg></div>
+      <div class="mt-nav" role="group" aria-label="Fasi del metodo">${methodSteps.map((st, i) => `<button type="button" aria-label="Fase ${i + 1}: ${st.t}"${i ? '' : ' aria-current="step"'}><i aria-hidden="true"></i><span aria-hidden="true">${st.t}</span></button>`).join('')}</div>
+      <ol class="mt-steps">${methodSteps.map((st, i) => `<li class="mt-step${i ? '' : ' on'}" data-c="${st.c}" style="--c:${st.c}">
+        <h3>${st.t}</h3>
+        <p>${esc(st.p)}</p>
+        <p class="mt-out"><span class="label">Cosa ricevi</span>${esc(st.out)}</p>
+      </li>`).join('')}</ol>
+      <div class="mt-ctl"><button type="button" class="mt-play">Pausa</button><button type="button" class="mt-next">Avanti <span class="arr" aria-hidden="true">→</span></button></div>
     </div>
-    <div class="m-foot" aria-hidden="true"><span class="m-count">01 / 05</span><span>Scorri ↓</span></div>
   </div>
 </section>`;
 
@@ -238,11 +236,11 @@ ${paths.map((p, i) => `<section class="panel has-orbs" aria-labelledby="path-${p
   </div></div>
 </section>
 
-${intro('m-t', 'Metodo', 'indigo', 'Prima si decide.<br><em>Poi si produce.</em>',
-  'Cinque fasi, in quest\'ordine. Anche nei progetti piccoli l\'analisi c\'è: magari dura un pomeriggio, ma evita di spendere nella direzione sbagliata.', [['indigo', 'o-k', 0.3], ['cyan', 'o-l', 0.5]])}
-
-${methodStage('#dopo-metodo')}
-<span id="dopo-metodo"></span>
+${methodStage(`<div class="section-head" data-rv>
+      <p class="label tag" style="--t:var(--indigo)">Metodo</p>
+      <h2 class="h2" id="m-t">Prima si decide.<br><em>Poi si produce.</em></h2>
+      <p class="lead">Cinque fasi, in quest'ordine. Nei progetti piccoli l'analisi dura un pomeriggio, ma c'è sempre.</p>
+    </div>`)}
 
 <section class="panel has-orbs hide-m" aria-labelledby="cmp-t">
   ${orbs([['mint', 'o-p', 0.3], ['pink', 'os-l', 0.2]])}
@@ -698,7 +696,7 @@ export function about() {
   </div>
 </section>
 
-${methodStage('#con-chi')}
+${methodStage()}
 
 <section class="section has-orbs" id="con-chi" aria-labelledby="who-t">
   ${orbs([['purple','os-r',0.45]])}

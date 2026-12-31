@@ -186,62 +186,52 @@
 
   }
 
-  /* ---------- Metodo: cinque fasi fissate (prototipo "Sezione Metodo, scroll v2") ----------
-     Sfondo che cambia colore tra le fasi, numeri a contorno che scorrono, una parola chiave
-     accesa alla volta. Lavora solo mentre la sezione è vicina allo schermo e scrive
-     i colori solo quando cambiano. */
-  var method = document.querySelector('[data-method]');
-  if (method && motion) (function () {
-    var stage = method.querySelector('.m-stage');
-    var steps = [].slice.call(stage.querySelectorAll('.m-step'));
-    var dots = [].slice.call(stage.querySelectorAll('.m-tl i'));
-    var col = stage.querySelector('.m-col'), count = stage.querySelector('.m-count'), tl = stage.querySelector('.m-tl');
-    var chips = steps.map(function (st) { return [].slice.call(st.querySelectorAll('.m-chips span')); });
-    var N = steps.length;
-    var clamp = function (v, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a || 0, v)); };
-    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
-    var bgs = [].slice.call(stage.querySelectorAll('.m-bg i'));
-    var last = {}, busy = false;
-    var set = function (el, prop, val) { var key = prop + (el === stage ? 's' : 't'); if (last[key] !== val) { last[key] = val; el.style.setProperty(prop, val); } };
-    function frame() {
-      busy = false;
-      var r = method.getBoundingClientRect();
-      // lontana dallo schermo: niente da aggiornare
-      if (r.bottom < -window.innerHeight || r.top > window.innerHeight * 2) return;
-      var p = clamp(-r.top / (method.offsetHeight - window.innerHeight));
-      var f = p * (N - 0.001), i = Math.floor(f), t = f - i;
-      var k = i < N - 1 ? ease(clamp((t - 0.75) / 0.25)) : 0, j = Math.min(N - 1, i + 1);
-      // sfondo: la fase attuale piena, la successiva che compare in dissolvenza sopra
-      for (var b = 0; b < bgs.length; b++) {
-        var op = b === i ? 1 : (b === j && j !== i ? k : 0);
-        var ov = op.toFixed(3);
-        if (bgs[b].__o !== ov) { bgs[b].__o = ov; bgs[b].style.opacity = ov; }
-      }
-      set(tl, '--p', p.toFixed(4));
-      dots.forEach(function (d, n) { d.classList.toggle('on', n <= i); });
-      var numH = col.parentNode.offsetHeight || 84;
-      col.style.transform = 'translate3d(0,' + (-(i + k) * numH).toFixed(1) + 'px,0)';
-      var label = '0' + (i + 1) + ' / 0' + N;
-      if (count.textContent !== label) count.textContent = label;
-      steps.forEach(function (el, n) {
-        var u = f - n;
-        var inA = n === 0 ? 1 : ease(clamp((u + 0.1) / 0.22)), out = n === N - 1 ? 0 : ease(clamp((u - 0.76) / 0.2));
-        var o = inA * (1 - out);
-        el.style.opacity = o.toFixed(3);
-        el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
-        el.style.transform = 'translate3d(0,' + ((1 - inA) * 50 - out * 40).toFixed(1) + 'px,0)';
-        // una parola chiave accesa alla volta, scandita dallo scorrimento
-        var cs = chips[n], a = Math.min(cs.length - 1, Math.floor(clamp((u - 0.05) / 0.7) * cs.length));
-        cs.forEach(function (c, m) { c.classList.toggle('on', n === i && m === a); });
+  /* ---------- Metodo: cinque fasi in una schermata ----------
+     Avanza da solo una volta quando è in vista; un tocco, uno scorrimento laterale o "Pausa" lo ferma. */
+  document.querySelectorAll('[data-method] .mt').forEach(function (mt) {
+    var svg = mt.querySelector('svg'), sets = JSON.parse(svg.getAttribute('data-dots-set'));
+    var circles = svg.querySelectorAll('circle'), tabs = mt.querySelectorAll('.mt-nav button'), steps = mt.querySelectorAll('.mt-step');
+    var play = mt.querySelector('.mt-play'), next = mt.querySelector('.mt-next'), N = steps.length, cur = 0;
+    function go(i) {
+      cur = (i + N) % N;
+      circles.forEach(function (c, n) {
+        var q = sets[cur][n];
+        c.style.transitionDelay = motion ? (n * 9) + 'ms' : '0ms';
+        c.style.transform = 'translate(' + q[0] + 'px,' + q[1] + 'px)';
       });
+      steps.forEach(function (s, n) { s.classList.toggle('on', n === cur); });
+      tabs.forEach(function (t, n) {
+        t.classList.toggle('done', n < cur);
+        if (n === cur) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current');
+      });
+      mt.style.setProperty('--c', steps[cur].getAttribute('data-c'));
+      next.firstChild.nodeValue = cur === N - 1 ? 'Ricomincia ' : 'Avanti ';
     }
-    // aggiornata a ogni scorrimento (anche dopo un salto da lontano: niente fotogrammi vecchi)
-    var req = function () { if (!busy) { busy = true; requestAnimationFrame(frame); } };
-    window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', req);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(req);
-    frame();
-  })();
+    function stop() { mt.classList.remove('auto', 'hold'); play.hidden = true; }
+    function pick(i) { stop(); go(i); }
+    go(0);
+    tabs.forEach(function (t, n) { t.addEventListener('click', function () { pick(n); }); });
+    next.addEventListener('click', function () { pick(cur + 1); });
+    var x0 = null, y0 = 0;
+    mt.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    mt.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (dx < 0 && cur < N - 1) pick(cur + 1); else if (dx > 0 && cur > 0) pick(cur - 1);
+    }, { passive: true });
+    if (!motion || !('IntersectionObserver' in window)) { stop(); return; }
+    var paused = false, seen = false;
+    var sync = function () { mt.classList.toggle('hold', paused || !seen); };
+    mt.classList.add('auto'); sync();
+    // il passo successivo parte quando la barra della fase è piena
+    mt.querySelector('.mt-nav').addEventListener('animationend', function () {
+      if (!mt.classList.contains('auto')) return;
+      if (cur < N - 1) go(cur + 1); else stop();
+    });
+    play.addEventListener('click', function () { paused = !paused; play.textContent = paused ? 'Riprendi' : 'Pausa'; sync(); });
+    new IntersectionObserver(function (en) { seen = en[0].isIntersecting; sync(); }, { threshold: 0.45 }).observe(mt);
+  });
 
   /* "Perché nel tempo": i pallini si accendono in sequenza quando la lista entra nello schermo */
   document.querySelectorAll('[data-dots]').forEach(function (list) {
@@ -298,7 +288,7 @@
      Compare dopo la prima schermata, sparisce quando sono già visibili i contatti o il footer. */
   var dock = document.getElementById('dock');
   if (dock && 'IntersectionObserver' in window) {
-    var targets = document.querySelectorAll('.contact-cta, .foot, .hero .actions, .page-hero .actions' + (motion ? ', .m-stage' : ''));
+    var targets = document.querySelectorAll('.contact-cta, .foot, .hero .actions, .page-hero .actions, .mt');
     var visible = new Set();
     var pastHero = false;
     var update = function () {
