@@ -1,10 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
-  "redirects": [
-    { "source": "/lavori", "destination": "/", "permanent": false },
-    { "source": "/lavori/:path*", "destination": "/", "permanent": false }
-  ],
   "headers": [
     {
       "source": "/(.*)",

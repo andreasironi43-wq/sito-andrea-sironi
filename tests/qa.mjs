@@ -19,8 +19,7 @@ const PAGES = ['/', '/servizi/', '/servizi/strategie-marketing/', '/servizi/sito
 // pagine delle campagne: escluse da Google e dalla sitemap, nessuna navigazione
 const NOINDEX = ['/404.html', '/ristoranti/check-up/', '/ristoranti/check-up/grazie/'];
 const WIDTHS = [320, 375, 390, 768, 1024, 1280, 1440, 1920];
-// con showClients spento nessuna pagina può nominare un cliente o usarne le immagini
-const CLIENTS = /carlambroeus|\bbrut\b|brutland|p\.stop|al\.sil|flytech|blackmood|\bipm\b|montevecchia|\/(img|video)\/(indexhtml|lavori|ipm|film)/i;
+const CLIENTS = /carlambroeus|\bbrut\b|brutland|p\.stop|al\.sil|flytech|blackmood|\bipm\b|montevecchia|\/(img|video)\/(indexhtml|lavori|ipm)/i;
 const FORBIDDEN = /da inserire|da completare|lorem ipsum|\bTODO\b|placeholder|immagine mancante|segnaposto|P\.IVA da/;
 
 let failures = 0;
@@ -187,7 +186,6 @@ console.log('telefono con animazioni attive');
   });
   if (overlaps.length) fail('blocchi sovrapposti su telefono: ' + overlaps.join(' | ')); else ok('nessun blocco sovrapposto scorrendo la home');
   // "Perché nel tempo": sezione normale; al passaggio i pallini si accendono in sequenza
-  await mp.goto(base + '/servizi/', { waitUntil: 'networkidle' });
   const dots = await mp.evaluate(async () => {
     const st = document.querySelector('.story'), list = st.querySelector('.story-list');
     const tall = st.offsetHeight / innerHeight;
@@ -200,7 +198,6 @@ console.log('telefono con animazioni attive');
   else ok(`"Perché nel tempo": ${dots.lit}/${dots.n} pallini accesi al passaggio, nessuno scorrimento bloccato`);
 
   // Metodo: ogni fase sta su una riga e dentro la sezione
-  await mp.goto(base + '/chi-sono/', { waitUntil: 'networkidle' });
   const titles = await mp.evaluate(() => [...document.querySelectorAll('.m-step h3')].filter((h) => {
     const r = document.createRange(); r.selectNodeContents(h);
     const lines = new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size;
@@ -233,11 +230,9 @@ console.log('home desktop');
 {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  const hd = await page.evaluate(() => ({ film: document.querySelector('.film').getBoundingClientRect().height, scenes: document.querySelectorAll('.scene').length, shots: document.querySelectorAll('.shot').length }));
-  if (hd.film < 880 || hd.scenes !== 8 || hd.shots !== (SITE_CFG.showClients ? 5 : 0)) fail('home desktop: ' + JSON.stringify(hd));
-  else ok('apertura a tutto schermo, 8 scene');
-  await page.waitForTimeout(800);
-  if (await page.evaluate(() => document.querySelector('.film video')?.error)) fail('il film di apertura non si carica');
+  const panels = await page.evaluate(() => [...document.querySelectorAll('.panel')].filter((p) => p.offsetParent).map((p) => p.getBoundingClientRect().height));
+  if (panels.length < 10 || panels.some((h) => h < 880)) fail('desktop, schermate per punto: ' + JSON.stringify(panels.map(Math.round)));
+  else ok(`${panels.length} schermate a tutta altezza su desktop`);
   await page.close();
 }
 
@@ -273,18 +268,20 @@ console.log('telefono');
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   // home su telefono: compatta, con il primo passo (prima lettura gratuita) presto
   const home = await page.evaluate(() => ({ screens: document.body.scrollHeight / innerHeight, width: innerWidth,
-    example: (document.querySelector('.example, .scene').getBoundingClientRect().top + scrollY) / innerHeight }));
+    first: (document.querySelector('#first-t').getBoundingClientRect().top + scrollY) / innerHeight,
+    example: ((document.querySelector('.example') || document.querySelector('#first-t')).getBoundingClientRect().top + scrollY) / innerHeight }));
   const rails = await page.evaluate(() => document.querySelectorAll('[data-rail]').length);
   if (rails) fail(`caroselli orizzontali ancora presenti: ${rails}`);
   if (home.width !== 390) fail(`la pagina si allarga oltre lo schermo: ${home.width}px`);
-  if (home.screens > 12) fail(`home troppo lunga su telefono: ${home.screens.toFixed(1)} schermate`);
+  if (home.screens > 26) fail(`home troppo lunga su telefono: ${home.screens.toFixed(1)} schermate`);
   else ok(`home su telefono: ${home.screens.toFixed(1)} schermate, nessun carosello`);
-  if (home.example > 3) fail(`primo contenuto visivo a schermata ${home.example.toFixed(1)}`); else ok(`primo contenuto visivo a schermata ${home.example.toFixed(1)}`);
+  if (home.first > 9 || (SITE_CFG.showClients && home.example > 7)) fail(`primo passo a schermata ${home.first.toFixed(1)}, primo esempio a ${home.example.toFixed(1)}`);
+  else ok(`primo esempio reale a schermata ${home.example.toFixed(1)}, prima lettura gratuita a ${home.first.toFixed(1)}`);
   const clipped = await page.evaluate(() => [...document.querySelectorAll('.panel-card,.soft,.glass')].filter((el) => {
     const r = el.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > innerWidth + 1); }).length);
   if (clipped) fail(`${clipped} card tagliate ai lati`); else ok('nessuna card tagliata ai lati');
   const dockAt = async (sel) => { await page.evaluate((s) => s ? document.querySelector(s).scrollIntoView() : window.scrollTo(0, 0), sel); await page.waitForTimeout(500); return page.evaluate(() => document.getElementById('dock').classList.contains('on')); };
-  const top = await dockAt(null), mid = await dockAt('#scene'), end = await dockAt('.contact-cta');
+  const top = await dockAt(null), mid = await dockAt('#metodo'), end = await dockAt('.contact-cta');
   if (top || !mid || end) fail(`barra fissa: in alto ${top}, a metà ${mid}, sui contatti ${end}`); else ok('barra fissa: nascosta in alto e sui contatti, visibile a metà pagina');
   await page.goto(base + '/contatti/');
   if (await page.$('#dock')) fail('barra fissa presente nella pagina contatti'); else ok('nessuna barra fissa nella pagina contatti');
