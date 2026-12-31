@@ -64,14 +64,11 @@ const pathCase = { direzione: bySlug.carlambroeus, identita: bySlug['brut-merate
 // Testi aggiuntivi della home: un punto per schermata.
 const problemsFull = [
   { n: '01', c: 'cyan', t: 'Sito, social e materiali li hanno fatti persone diverse, in anni diversi.',
-    sign: 'Il logo sul furgone non è quello del sito. Il sito racconta un\'azienda, Instagram un\'altra, la brochure una terza. Ognuno ha fatto bene il suo pezzo, ma nessuno ha guardato l\'insieme.',
-    change: 'Si parte da una direzione scritta — chi sei, per chi, con quale tono — e ogni materiale nuovo la segue. Chi ti incontra riconosce la stessa azienda ovunque.' },
+    short: 'Si parte da una direzione scritta, e ogni materiale nuovo la segue.' },
   { n: '02', c: 'indigo', t: 'Si investe in comunicazione, ma non si sa cosa abbia funzionato.',
-    sign: 'Una campagna, un servizio fotografico, un sito nuovo. A fine anno la domanda è sempre la stessa: è servito? Senza un obiettivo deciso prima, non c\'è modo di rispondere.',
-    change: 'Prima di spendere si decide cosa deve succedere — più richieste, più prenotazioni dirette, un pubblico diverso — e come misurarlo. Poi si guarda insieme, e si corregge.' },
+    short: 'Prima di spendere si decide cosa deve succedere e come misurarlo.' },
   { n: '03', c: 'pink', t: 'Nessuno tiene il filo: i social li aggiorna chi ha cinque minuti.',
-    sign: 'Si pubblica a ondate: tre post in una settimana, poi niente per un mese. Le decisioni le prende il titolare, la sera, tra un impegno e l\'altro.',
-    change: 'Un calendario deciso a inizio mese, una persona che lo porta avanti, il titolare che approva invece di inseguire. La comunicazione resta costante anche nei mesi pieni.' },
+    short: 'Un calendario, una persona che lo porta avanti, tu che approvi.' },
 ];
 // Sfondo del Metodo: due luci per fase (colori dalla palette del sito, posizioni dal prototipo).
 const methodBg = [['#0a84ff', '#64d2ff', 18, 22, 85, 78], ['#0040dd', '#5e5ce6', 80, 20, 20, 85], ['#5e5ce6', '#bf5af2', 50, 12, 50, 90], ['#bf5af2', '#ff375f', 15, 70, 85, 25], ['#0a84ff', '#30d0c0', 70, 75, 25, 20]];
@@ -127,7 +124,6 @@ const storySteps = [
 const storyLoop = { c: 'mint', t: 'E il business torna al sito', s: 'il cerchio si chiude',
   text: 'Quello che si impara dalle campagne e dai clienti torna nel sito, nei contenuti, nel modo di raccontarsi. Un sistema, non una serie di consegne: per questo funziona meglio se lo segue una persona sola.' };
 
-const modelsIdeal = ['Non sai ancora da dove partire, o vuoi un parere esterno prima di decidere.', 'Sai già cosa ti serve: un posizionamento, un sito, un\'identità, un servizio fotografico.', 'Vuoi una persona che tenga il filo della comunicazione tutto l\'anno.'];
 
 // Schermata introduttiva di una sezione
 const intro = (id, tag, tagColor, title, lead, orbList) => `<section class="intro has-orbs" aria-labelledby="${id}">
@@ -139,13 +135,35 @@ const intro = (id, tag, tagColor, title, lead, orbList) => `<section class="intr
   </div>
 </section>`;
 
+// Sezione "Perché nel tempo": pagina Servizi.
+const storySection = `<section class="story" id="perche" aria-labelledby="band-t">
+  <div class="story-pin">
+    <span class="orb o-m" style="--c:var(--purple)" aria-hidden="true"></span><span class="orb o-n" style="--c:var(--pink)" aria-hidden="true"></span>
+    <div class="wrap story-grid">
+      <div class="story-head">
+        <p class="label tag" style="--t:var(--purple)">Perché nel tempo</p>
+        <h2 class="story-title" id="band-t">Un'identità si costruisce in mesi. <em>Si disperde in settimane.</em></h2>
+        <p class="story-intro">Ogni elemento della comunicazione parla con il successivo. Se li segue una persona sola, si rafforzano a vicenda.</p>
+      </div>
+      <div class="glass story-card" style="--c:var(--indigo)">
+        <ol class="story-list" data-dots>
+          ${[...storySteps, storyLoop].map((st, i, all) => `<li class="snode" style="--c:var(--${st.c});--c2:var(--${(all[i + 1] || st).c});--i:${i}">
+            <span class="sdot" aria-hidden="true"></span><b>${st.t}</b><span class="ssub">${st.s}</span>
+          </li>`).join('')}
+        </ol>
+        <p class="story-close">${esc(storyLoop.text)}</p>
+      </div>
+    </div>
+  </div>
+</section>`;
+
 export function home() {
   const body = `
 <section class="hero hx" aria-labelledby="h1">
   ${orbs([['indigo', 'o-a', 0.45], ['blue', 'o-b', 0.25], ['pink', 'o-c', 0.6], ['cyan', 'o-d', 0.15]])}
   <div class="wrap hx-grid">
     <div class="hx-text" data-px="-0.1">
-      <p class="label" data-rv><span class="dot" aria-hidden="true"></span>Marketing strategist e art director · ${site.city}, Brianza</p>
+      <p class="label" data-rv><span class="dot" aria-hidden="true"></span>Art director e marketing strategist · ${site.city}, Brianza</p>
       <h1 class="display" id="h1" data-rv style="--d:80ms">Do una direzione alla comunicazione della tua azienda. <span class="grad">Poi la realizzo.</span></h1>
       <p class="lead" data-rv style="--d:160ms">Sono Andrea Sironi. Aiuto PMI, ristoranti e hotel a decidere <strong>cosa dire, a chi e con quali priorità</strong> — e lo traduco in identità, contenuti, sito e campagne. La stessa persona dalla strategia all'ultimo post.</p>
       <div class="actions" data-rv style="--d:240ms">
@@ -177,23 +195,16 @@ export function home() {
   </div>
 </div>
 
-${intro('pb-t', 'Il punto di partenza', 'cyan', 'Molte aziende comunicano tanto.<br><em>Poche comunicano in una direzione.</em>',
-  'Non è quasi mai un problema di creatività. È un problema di direzione: tante cose fatte bene, ma ognuna per conto suo. Tre situazioni che incontro spesso.', [['cyan', 'o-g', 0.35]])}
-
-${problemsFull.map((pb, i) => `<section class="panel has-orbs" aria-labelledby="pb-${i}">
-  ${orbs([[pb.c, i % 2 ? 'os-l' : 'os-r', 0.4]])}
-  <div class="wrap panel-grid">
-    <span class="pnum" style="--c:var(--${pb.c})" data-px="0.22" aria-hidden="true">${pb.n}</span>
-    <div class="soft panel-card" style="--c:var(--${pb.c})" data-rv data-px="0.07">
-      <p class="label" style="color:color-mix(in srgb,var(--${pb.c}) 75%,#fff)">Situazione ${pb.n}</p>
-      <h3 class="panel-title" id="pb-${i}">${esc(pb.t)}</h3>
-      <div class="panel-cols">
-        <div class="hide-m"><p class="label">Come si riconosce</p><p>${esc(pb.sign)}</p></div>
-        <div><p class="label">Cosa cambia</p><p>${esc(pb.change)}</p></div>
-      </div>
+<section class="section has-orbs situ" aria-labelledby="pb-t">
+  ${orbs([['cyan', 'os-r', 0.35], ['pink', 'os-l', 0.2]])}
+  <div class="wrap">
+    <div class="section-head" data-rv>
+      <p class="label tag" style="--t:var(--cyan)">Il punto di partenza</p>
+      <h2 class="h2" id="pb-t">Molte aziende comunicano tanto.<br><em>Poche comunicano in una direzione.</em></h2>
     </div>
+    <ul class="soft situ-list" data-rv>${problemsFull.map((pb) => `<li style="--c:var(--${pb.c})"><h3>${esc(pb.t)}</h3><p>${esc(pb.short)}</p></li>`).join('')}</ul>
   </div>
-</section>`).join('')}
+</section>
 
 ${intro('paths-t', 'Come posso aiutarti', 'blue', 'Tre percorsi.<br><em>Si entra da quello che serve.</em>',
   'La strategia e la realizzazione non sono due servizi separati: sono lo stesso lavoro, fatto dalla stessa persona. Si può entrare da qualsiasi percorso, e spesso uno porta all\'altro.', [['blue', 'o-h', 0.4], ['purple', 'o-i', 0.2]])}
@@ -230,28 +241,8 @@ ${paths.map((p, i) => `<section class="panel has-orbs" aria-labelledby="path-${p
 ${intro('m-t', 'Metodo', 'indigo', 'Prima si decide.<br><em>Poi si produce.</em>',
   'Cinque fasi, in quest\'ordine. Anche nei progetti piccoli l\'analisi c\'è: magari dura un pomeriggio, ma evita di spendere nella direzione sbagliata.', [['indigo', 'o-k', 0.3], ['cyan', 'o-l', 0.5]])}
 
-${methodStage('#perche')}
-
-<section class="story" id="perche" aria-labelledby="band-t">
-  <div class="story-pin">
-    <span class="orb o-m" style="--c:var(--purple)" aria-hidden="true"></span><span class="orb o-n" style="--c:var(--pink)" aria-hidden="true"></span>
-    <div class="wrap story-grid">
-      <div class="story-head">
-        <p class="label tag" style="--t:var(--purple)">Perché nel tempo</p>
-        <h2 class="story-title" id="band-t">Un'identità si costruisce in mesi. <em>Si disperde in settimane.</em></h2>
-        <p class="story-intro">Ogni elemento della comunicazione parla con il successivo. Se li segue una persona sola, si rafforzano a vicenda.</p>
-      </div>
-      <div class="glass story-card" style="--c:var(--indigo)">
-        <ol class="story-list" data-dots>
-          ${[...storySteps, storyLoop].map((st, i, all) => `<li class="snode" style="--c:var(--${st.c});--c2:var(--${(all[i + 1] || st).c});--i:${i}">
-            <span class="sdot" aria-hidden="true"></span><b>${st.t}</b><span class="ssub">${st.s}</span>
-          </li>`).join('')}
-        </ol>
-        <p class="story-close">${esc(storyLoop.text)}</p>
-      </div>
-    </div>
-  </div>
-</section>
+${methodStage('#dopo-metodo')}
+<span id="dopo-metodo"></span>
 
 <section class="panel has-orbs hide-m" aria-labelledby="cmp-t">
   ${orbs([['mint', 'o-p', 0.3], ['pink', 'os-l', 0.2]])}
@@ -274,7 +265,7 @@ ${methodStage('#perche')}
     <figure class="pull soft" style="--c:var(--indigo)" data-rv data-px="0.1"><blockquote>Un posizionamento che resta su carta <span class="grad">non cambia niente.</span></blockquote><figcaption class="label">Andrea Sironi · ${site.city}, Brianza</figcaption></figure>
     <div data-rv data-px="-0.04">
       <p class="label tag" style="--t:var(--cyan)">Chi sono</p>
-      <h2 class="h2" id="me-t">Strategist per metodo.<br><em>Art director per formazione.</em></h2>
+      <h2 class="h2" id="me-t">Art director per formazione.<br><em>Strategist per metodo.</em></h2>
       <p class="body" style="margin-top:22px">Mi sono formato in Art Direction &amp; Graphic Design alla <strong>NABA di Milano</strong>. Negli anni il mio lavoro si è spostato dal progetto grafico alla <strong>consulenza strategica</strong>, senza lasciare il fare: scrivo il posizionamento, poi scatto le foto, progetto il sito, imposto il piano editoriale.</p>
       <p class="body">Lavoro da indipendente, con base a <strong>Merate</strong>. Parli sempre con chi fa il lavoro.</p>
       <p style="margin-top:26px"><a class="link" href="/chi-sono/">Il mio modo di lavorare →</a></p>
@@ -306,19 +297,33 @@ ${cases.map((c, i) => `<section class="panel panel-work has-orbs" aria-labelledb
 </section>
 </div>
 
-` : ''}${intro('mod-t', 'Come si inizia', 'mint', 'Tre modi<br><em>di lavorare insieme.</em>',
-  'Dopo la prima conversazione ricevi una proposta scritta: cosa farei, in quanto tempo, quanto costa. Se qualcosa secondo me non ti serve, te lo dico invece di metterlo dentro.', [['mint', 'o-t', 0.35], ['indigo', 'o-u', 0.15]])}
-${models.map((m, i) => `<section class="panel panel-s has-orbs" aria-labelledby="mod-${i}">
-  ${orbs([[['mint', 'cyan', 'purple'][i], i % 2 ? 'os-l' : 'os-r', 0.4]])}
-  <div class="wrap panel-grid">
-    <span class="pnum" style="--c:var(--${['mint', 'cyan', 'purple'][i]})" data-px="0.22" aria-hidden="true">${m.n}</span>
-    <div class="soft panel-card" style="--c:var(--${['mint', 'cyan', 'purple'][i]})" data-rv data-px="0.07">
-      <h3 class="panel-title" id="mod-${i}">${m.title}</h3>
-      <p class="panel-lead">${esc(m.text)}</p>
-      <p class="panel-get"><span class="label">Ideale se</span>${esc(modelsIdeal[i])}</p>
+` : ''}<section class="section has-orbs" id="ristopulse" aria-labelledby="rp-t">
+  ${orbs([['mint', 'os-l', 0.3], ['blue', 'os-r', 0.25]])}
+  <div class="wrap">
+    <div class="glass rp-card" style="--c:var(--mint)" data-rv>
+      <div>
+        <p class="label tag" style="--t:var(--mint)">Progetto in sviluppo</p>
+        <h2 class="h2" id="rp-t">RistoPulse.<br><em>Un problema ricorrente, un progetto per risolverlo.</em></h2>
+      </div>
+      <div>
+        <p class="body">Nei ristoranti la comunicazione si ferma quando il lavoro aumenta. Sto progettando una piattaforma che la tiene viva, dalle prime idee all'interfaccia.</p>
+        <ul class="ticks"><li>Post e storie preparati e programmati</li><li>Un calendario unico, sempre sotto controllo</li><li>Menù digitale e pronto per la stampa</li></ul>
+      </div>
     </div>
   </div>
-</section>`).join('')}
+</section>
+
+<section class="section has-orbs" aria-labelledby="mod-t">
+  ${orbs([['mint', 'os-r', 0.35], ['indigo', 'os-l', 0.15]])}
+  <div class="wrap">
+    <div class="section-head" data-rv>
+      <p class="label tag" style="--t:var(--mint)">Come si inizia</p>
+      <h2 class="h2" id="mod-t">Tre modi<br><em>di lavorare insieme.</em></h2>
+      <p class="lead">Dopo la prima conversazione ricevi una proposta scritta: cosa farei, in quanto tempo, quanto costa.</p>
+    </div>
+    <ul class="soft situ-list" data-rv>${models.map((m, i) => `<li style="--c:var(--${['mint', 'cyan', 'purple'][i]})"><h3>${m.title}</h3><p>${esc(m.text)}</p></li>`).join('')}</ul>
+  </div>
+</section>
 
 ${contactCta({ where: 'home-cta', id: 'contatto' })}`;
 
@@ -326,13 +331,13 @@ ${contactCta({ where: 'home-cta', id: 'contatto' })}`;
     path: '/',
     current: '/',
     bodyClass: 'is-home',
-    title: 'Andrea Sironi — Marketing strategist e art director in Brianza',
+    title: 'Andrea Sironi — Art director e marketing strategist in Brianza',
     description: 'Strategia, identità, contenuti e siti per PMI, ristoranti e hotel tra Lecco, Monza e Milano. Definisco la direzione della comunicazione e la realizzo.',
     body,
     ld: [
       personLd(),
       {
-        '@type': 'ProfessionalService', '@id': `${U}/#servizio`, name: 'Andrea Sironi — Marketing strategist e art director', url: `${U}/`,
+        '@type': 'ProfessionalService', '@id': `${U}/#servizio`, name: 'Andrea Sironi — Art director e marketing strategist', url: `${U}/`,
         email: site.email, telephone: site.phone, founder: { '@id': `${U}/#andrea` }, image: `${U}/og/andrea-sironi.jpg`,
         address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.province, addressCountry: 'IT' },
         areaServed: ['Provincia di Lecco', 'Provincia di Monza e della Brianza', 'Provincia di Como', 'Provincia di Bergamo', 'Città metropolitana di Milano'].map((n) => ({ '@type': 'AdministrativeArea', name: n })),
@@ -402,6 +407,8 @@ ${blocks}
     <div data-rv>${faqHtml(faqGeneral)}</div>
   </div>
 </section>
+${storySection}
+
 ${contactCta({ where: 'servizi-cta', title: 'Non sai da quale<br><em>percorso partire?</em>', text: 'È normale. Raccontami la situazione: nella prima conversazione capiamo insieme da dove conviene iniziare.' })}`;
 
   return page({
@@ -639,7 +646,7 @@ export function about() {
   ${orbs([['cyan','oh-1',0.4],['indigo','oh-2',0.2],['mint','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Chi sono', '/chi-sono/']])}
-    <h1 class="h1" id="h1" data-rv>Andrea Sironi. <em>Strategist per metodo, art director per formazione.</em></h1>
+    <h1 class="h1" id="h1" data-rv>Andrea Sironi. <em>Art director per formazione, strategist per metodo.</em></h1>
     <p class="lead" data-rv style="--d:100ms">Aiuto le aziende a dare una direzione alla propria comunicazione e poi la realizzo: posizionamento, identità, foto, sito, contenuti. Da indipendente, con base a Merate.</p>
   </div>
 </section>
@@ -650,7 +657,7 @@ export function about() {
     <div data-rv>
       <figure class="pull"><blockquote>Un posizionamento che resta su carta <span class="grad">non cambia niente.</span></blockquote><figcaption class="label">Andrea Sironi · ${site.city}, Brianza</figcaption></figure>
       <dl class="facts" style="margin-top:28px">
-        <div><dt class="label">Ruolo</dt><dd>Marketing strategist e art director indipendente</dd></div>
+        <div><dt class="label">Ruolo</dt><dd>Art director e marketing strategist indipendente</dd></div>
         <div><dt class="label">Formazione</dt><dd>${esc(site.education)}</dd></div>
         <div><dt class="label">Base</dt><dd>${site.city} (${site.province}), ${site.region}</dd></div>
         <div><dt class="label">Di persona</dt><dd>Brianza, Lecco, Monza, Como, Bergamo, Milano</dd></div>
@@ -711,10 +718,10 @@ ${contactCta({ where: 'chi-sono-cta' })}`;
 
   return page({
     path: '/chi-sono/', current: '/chi-sono/',
-    title: 'Chi sono: Andrea Sironi, marketing strategist e art director | Merate',
+    title: 'Chi sono: Andrea Sironi, art director e marketing strategist | Merate',
     description: 'Formazione NABA in Art Direction, base a Merate: aiuto PMI, ristoranti e hotel a dare una direzione alla comunicazione e la realizzo. Metodo e principi di lavoro.',
     body,
-    ld: [{ ...personLd(), description: 'Marketing strategist e art director indipendente con base a Merate (LC).' }, crumbLd([['Home', '/'], ['Chi sono', '/chi-sono/']]),
+    ld: [{ ...personLd(), description: 'Art director e marketing strategist indipendente con base a Merate (LC).' }, crumbLd([['Home', '/'], ['Chi sono', '/chi-sono/']]),
       { '@type': 'ProfilePage', url: `${U}/chi-sono/`, mainEntity: { '@id': `${U}/#andrea` } }],
   });
 }
@@ -771,7 +778,7 @@ export function contact() {
 
   return page({
     path: '/contatti/', current: '/contatti/',
-    title: 'Contatti | Andrea Sironi, marketing strategist e art director',
+    title: 'Contatti | Andrea Sironi, art director e marketing strategist',
     description: 'Scrivi ad Andrea Sironi per un progetto di strategia, identità, sito o comunicazione continuativa. Email, WhatsApp o modulo guidato. Prima conversazione gratuita.',
     body,
     ld: [personLd(), crumbLd([['Home', '/'], ['Contatti', '/contatti/']]), { '@type': 'ContactPage', url: `${U}/contatti/`, mainEntity: { '@id': `${U}/#andrea` } }],

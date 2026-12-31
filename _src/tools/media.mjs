@@ -31,7 +31,7 @@ await shot(`${fonts}<div style="width:1200px;height:630px;background:#000;color:
   <div style="position:absolute;inset:-30% -20% auto -10%;height:640px;filter:blur(60px);opacity:.9;background:radial-gradient(36% 40% at 22% 34%,rgba(94,92,230,.6),transparent 70%),radial-gradient(32% 36% at 80% 22%,rgba(191,90,242,.45),transparent 70%),radial-gradient(40% 42% at 56% 66%,rgba(10,132,255,.45),transparent 72%)"></div>
   <div style="position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:16px;font-size:26px;font-weight:600;letter-spacing:-.02em">${mark(44)}Andrea Sironi</div>
   <div style="position:absolute;left:80px;right:80px;top:200px;font-size:76px;line-height:.98;font-weight:680;letter-spacing:-.045em">Do una direzione alla comunicazione.<br><span style="background:linear-gradient(100deg,#64D2FF,#0A84FF 30%,#7D7AFF 62%,#BF5AF2);-webkit-background-clip:text;color:transparent">Poi la realizzo.</span></div>
-  <div style="position:absolute;left:80px;bottom:64px;font-family:JB;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#98989F">Marketing strategist e art director · Brianza · Lecco · Monza · Milano</div>
+  <div style="position:absolute;left:80px;bottom:64px;font-family:JB;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#98989F">Art director e marketing strategist · Brianza · Lecco · Monza · Milano</div>
 </div>`, 1200, 630, 'og/andrea-sironi.jpg', 'jpeg');
 
 // Screenshot reale della homepage del prototipo IPM (lavoro di Andrea, nello stesso repository).
