@@ -186,6 +186,9 @@
 
   }
 
+  /* apertura: i punti si dispongono a freccia poco dopo il caricamento */
+  document.querySelectorAll('[data-dir]').forEach(function (d) { setTimeout(function () { d.classList.add('play'); }, 900); });
+
   /* ---------- Metodo: cinque fasi in una schermata ----------
      Avanza da solo una volta quando è in vista; un tocco, uno scorrimento laterale o "Pausa" lo ferma. */
   document.querySelectorAll('[data-method] .mt').forEach(function (mt) {

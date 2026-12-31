@@ -568,32 +568,12 @@ body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opa
 /* ---------- hero ---------- */
 .hx{padding:calc(var(--nav) + clamp(48px,9vw,120px)) 0 0}
 .hx-grid{display:grid;gap:36px}
-.hx-scene{position:relative;height:330px;margin:4px 0 0}
-.gp{position:absolute;padding:18px 20px;max-width:260px;display:grid;gap:8px;border-radius:22px}
-.gp b{font-size:1.0625rem;font-weight:600;letter-spacing:-.02em;line-height:1.25}
-.gp .label{color:color-mix(in srgb,var(--c) 70%,#fff)}
-.gp-1{left:0;top:6px;width:66%}
-.gp-2{right:0;top:110px;width:62%}
-.gp-3{left:8%;top:218px;width:64%}
-.gp-ring{position:absolute;right:6%;top:-6px;width:86px;height:86px;border-radius:50%;display:grid;place-items:center}
-.gp-ring i{width:46%;height:46%;border-radius:50%;background:conic-gradient(from 180deg,var(--cyan),var(--blue),var(--indigo),var(--purple),var(--pink),var(--cyan));
-  -webkit-mask:radial-gradient(closest-side,transparent 58%,#000 60%);mask:radial-gradient(closest-side,transparent 58%,#000 60%);animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
-.gp-pill{position:absolute;right:2%;bottom:-6px;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:.875rem;font-weight:550}
-.gp-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
 .hx .proof{margin-top:8px;padding:18px 20px}
 @media (min-width:1024px){
   .hx-grid{grid-template-columns:7fr 5fr;column-gap:48px;align-items:center}
   .hx-grid .display{font-size:clamp(3rem,6.1vw,5.6rem)}
-  .hx-scene{height:560px;grid-row:1 / span 2;grid-column:2}
   .hx .proof{grid-column:1 / -1;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:clamp(40px,5vw,64px)}
-  .gp{padding:24px 26px;max-width:none}
-  .gp b{font-size:1.25rem}
-  .gp-1{left:0;top:40px;width:72%}
-  .gp-2{right:0;top:220px;width:68%}
-  .gp-3{left:10%;top:400px;width:66%}
-  .gp-ring{right:8%;top:0;width:120px;height:120px}
-  .gp-pill{right:4%;bottom:10px}
 }
 
 /* ---------- fascia tipografica a colori ---------- */
@@ -614,8 +594,6 @@ body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opa
 
 /* ---------- "Perché nel tempo": sezione fissata durante lo scorrimento ---------- */
 @media (max-width:1023px){
-  .gp-ring{display:none}
-  .hx-scene{margin-top:28px}
 }
 .only-m{display:none}
 @media (max-width:899px){
@@ -637,7 +615,6 @@ body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opa
 @media (max-width:639px){
   .rail > .glass{-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
 }
-@media (prefers-reduced-motion:reduce){ .gp-ring i{animation:none} }
 @media (max-width:899px) and (max-height:640px){
 }
 
@@ -1166,3 +1143,21 @@ body.menu-open .dock{transform:translateY(110%)}
 .rp-card .ticks{margin-top:20px}
 @media (min-width:900px){.situ-list{padding:10px 36px}.situ-list li{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:30px 0 30px 24px;align-items:baseline}.situ-list li::before{top:34px}.situ-list h3{font-size:1.5rem}.situ-list p{margin:0}.rp-card{grid-template-columns:7fr 5fr;gap:56px;align-items:center}}
 .foot-mark span{font-size:clamp(3rem,14vw,11.4rem)}
+
+/* ---------- apertura: dai punti sparsi alla direzione ---------- */
+.dir{width:100%;overflow:visible}
+@media (max-width:899px){.is-home .hx{padding-top:calc(var(--nav) + 26px)}}
+.dir circle{transform:var(--b);fill:var(--f)}
+.js.motion .dir circle{transform:var(--a);fill:rgba(255,255,255,.34)}
+.js.motion .dir.play circle{transform:var(--b);fill:var(--f);transition:transform 1.5s cubic-bezier(.65,0,.2,1) var(--d),fill .9s linear calc(var(--d) + .5s)}
+@media (max-width:899px){.hx-scene{order:-1;max-width:440px}.hx-grid{gap:22px}}
+@media (min-width:900px){.hx-scene{grid-column:2;grid-row:1;align-self:center}.hx .proof{grid-template-columns:1fr 1fr}}
+
+/* ---------- home: tre percorsi in una riga ---------- */
+.trio{display:grid;gap:12px}
+.trio-card{display:grid;align-content:start;padding:24px 22px;border-radius:var(--r-lg);text-decoration:none;color:inherit}
+.trio-card .label{color:color-mix(in srgb,var(--c) 75%,#fff)}
+.trio-card h3{margin-top:10px;font-size:1.75rem;letter-spacing:-.035em;line-height:1.08;font-weight:650}
+.trio-card p{margin-top:10px;color:var(--text-2);line-height:1.5}
+.trio-card .more{margin-top:18px}
+@media (min-width:900px){.trio{grid-template-columns:repeat(3,1fr);gap:18px}.trio-card{padding:34px 32px;grid-template-rows:auto auto 1fr auto;min-height:320px}.trio-card h3{font-size:2.25rem}}

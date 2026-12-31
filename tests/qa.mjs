@@ -226,7 +226,7 @@ console.log('home desktop');
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   const panels = await page.evaluate(() => [...document.querySelectorAll('.panel')].filter((p) => p.offsetParent).map((p) => p.getBoundingClientRect().height));
-  if (panels.length < 5 || panels.some((h) => h < 880)) fail('desktop, schermate per punto: ' + JSON.stringify(panels.map(Math.round)));
+  if (panels.length < 2 || panels.some((h) => h < 880)) fail('desktop, schermate per punto: ' + JSON.stringify(panels.map(Math.round)));
   else ok(`${panels.length} schermate a tutta altezza su desktop`);
   await page.close();
 }
@@ -268,7 +268,7 @@ console.log('telefono');
   const rails = await page.evaluate(() => document.querySelectorAll('[data-rail]').length);
   if (rails) fail(`caroselli orizzontali ancora presenti: ${rails}`);
   if (home.width !== 390) fail(`la pagina si allarga oltre lo schermo: ${home.width}px`);
-  if (home.screens > 20) fail(`home troppo lunga su telefono: ${home.screens.toFixed(1)} schermate`);
+  if (home.screens > 12) fail(`home troppo lunga su telefono: ${home.screens.toFixed(1)} schermate`);
   else ok(`home su telefono: ${home.screens.toFixed(1)} schermate, nessun carosello`);
   if (home.first > 9 || (SITE_CFG.showClients && home.example > 7)) fail(`primo passo a schermata ${home.first.toFixed(1)}, primo esempio a ${home.example.toFixed(1)}`);
   else ok(`primo esempio reale a schermata ${home.example.toFixed(1)}, prima lettura gratuita a ${home.first.toFixed(1)}`);
