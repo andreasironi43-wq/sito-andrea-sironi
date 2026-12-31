@@ -114,7 +114,7 @@ export function personLd() {
     '@type': 'Person',
     '@id': `${site.url}/#andrea`,
     name: 'Andrea Sironi',
-    jobTitle: 'Marketing strategist e art director',
+    jobTitle: 'Art director e marketing strategist',
     url: `${site.url}/`,
     email: `mailto:${site.email}`,
     telephone: site.phone,

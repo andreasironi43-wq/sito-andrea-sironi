@@ -1196,3 +1196,15 @@ body.menu-open .dock{transform:translateY(110%)}
 /* prime schermate senza foto dei clienti */
 .lp-hero .hx-grid:not(:has(.lp-strip)),.ck-grid:not(:has(.ck-photos)){grid-template-columns:1fr}
 .ck-grid:not(:has(.ck-photos)) .ck-offer{max-width:640px}
+
+/* ---------- home: situazioni in un blocco, RistoPulse ---------- */
+.situ-list{padding:4px 22px;border-radius:var(--r-lg)}
+.situ-list li{padding:22px 0 22px 18px;position:relative}
+.situ-list li::before{content:"";position:absolute;left:0;top:26px;width:3px;height:1.1em;border-radius:2px;background:var(--c)}
+.situ-list li + li{border-top:1px solid var(--hairline)}
+.situ-list h3{font-size:1.1875rem;line-height:1.22;letter-spacing:-.022em;font-weight:600}
+.situ-list p{margin-top:8px;color:var(--text-2);font-size:1rem;line-height:1.5}
+.rp-card{padding:clamp(28px,5vw,64px);border-radius:var(--r-lg);display:grid;gap:28px}
+.rp-card .ticks{margin-top:20px}
+@media (min-width:900px){.situ-list{padding:10px 36px}.situ-list li{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:30px 0 30px 24px;align-items:baseline}.situ-list li::before{top:34px}.situ-list h3{font-size:1.5rem}.situ-list p{margin:0}.rp-card{grid-template-columns:7fr 5fr;gap:56px;align-items:center}}
+.foot-mark span{font-size:clamp(3rem,14vw,11.4rem)}

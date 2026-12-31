@@ -7,7 +7,7 @@ export const site = {
   // Finché il dominio www.andreasironi.it non è acquistato e collegato, è l'indirizzo
   // di produzione Vercel. Quando il dominio è attivo: cambiarlo qui e rigenerare.
   url: 'https://andreasironi43-wq-sito-andrea-siron.vercel.app',
-  role: 'Marketing strategist e art director',
+  role: 'Art director e marketing strategist',
   // false = nessun cliente nel sito: niente nomi, foto, casi studio, pagina Lavori.
   // Per riattivarli: true, poi togliere le righe "clienti" in .vercelignore,
   // rigenerare e pubblicare.
