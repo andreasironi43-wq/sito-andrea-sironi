@@ -186,8 +186,70 @@
 
   }
 
-  /* apertura: i punti si dispongono a freccia poco dopo il caricamento */
-  document.querySelectorAll('[data-dir]').forEach(function (d) { setTimeout(function () { d.classList.add('play'); }, 900); });
+  /* ---------- punti: ogni figura si compone quando entra in vista ---------- */
+  var figs = document.querySelectorAll('[data-dir]');
+  if (motion && 'IntersectionObserver' in window) {
+    var ioF = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        ioF.unobserve(e.target);
+        setTimeout(function () { e.target.classList.add('play'); }, e.target.classList.contains('dir-hero') ? 800 : 250);
+      });
+    }, { threshold: 0.6 });
+    figs.forEach(function (f) { ioF.observe(f); });
+  } else figs.forEach(function (f) { f.classList.add('play'); });
+
+  /* ---------- luce della pagina, parole che si accendono, freccia che parte ---------- */
+  var amb = document.querySelectorAll('.amb i');
+  if (amb.length) (function () {
+    var stops = [[100, 210, 255], [76, 157, 255], [139, 124, 255], [255, 127, 168], [255, 164, 92]];
+    var dot = document.querySelector('.brand-dot'), says = [].slice.call(document.querySelectorAll('[data-scrub]'));
+    var hero = [].slice.call(document.querySelectorAll('.dir-hero')), wait = false, lastO = [];
+    function paint() {
+      wait = false;
+      var vh = window.innerHeight, y = window.scrollY, max = Math.max(1, doc.scrollHeight - vh);
+      var x = Math.min(1, Math.max(0, y / max)) * (amb.length - 1), i = Math.min(amb.length - 2, Math.floor(x)), f = x - i;
+      amb.forEach(function (el, n) {
+        var o = (n === i ? 1 - f : n === i + 1 ? f : 0).toFixed(2);
+        if (lastO[n] !== o) { lastO[n] = o; el.style.opacity = o; }
+      });
+      if (dot) dot.style.setProperty('--now', 'rgb(' + stops[i].map(function (c, k) { return Math.round(c + (stops[i + 1][k] - c) * f); }).join(',') + ')');
+      if (!motion) return;
+      says.forEach(function (el) {
+        var r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+        var ws = el.querySelectorAll('.w'), p = (vh * 0.86 - r.top) / (vh * 0.34 + r.height * 0.5);
+        ws.forEach(function (w, n) { w.classList.toggle('lit', p * ws.length > n + 0.5); });
+      });
+      if (y < vh * 1.2) hero.forEach(function (h) {
+        var k = Math.min(1, y / (vh * 0.75)), side = h.classList.contains('only-m');
+        h.style.transform = 'translate3d(' + (k * k * (side ? 420 : 260)).toFixed(1) + 'px,' + (side ? 0 : -k * k * 260).toFixed(1) + 'px,0)';
+      });
+    }
+    var ask = function () { if (!wait) { wait = true; requestAnimationFrame(paint); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    paint();
+  })();
+
+  /* la freccia grande si apre al passaggio del cursore (solo mouse) */
+  var big = document.querySelector('.dir-hero.hide-m');
+  if (big && motion && window.matchMedia('(hover: hover)').matches) (function () {
+    var cs = [].slice.call(big.querySelectorAll('circle')).map(function (c) {
+      var m = c.style.getPropertyValue('--b').match(/-?[\d.]+/g); return { el: c, x: +m[0], y: +m[1], on: false };
+    });
+    setTimeout(function () { big.classList.add('free'); }, 4200);
+    big.parentNode.addEventListener('pointermove', function (e) {
+      if (!big.classList.contains('free')) return;
+      var r = big.getBoundingClientRect(), k = 420 / r.width, px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
+      cs.forEach(function (c) {
+        var dx = c.x - px, dy = c.y - py, d = Math.hypot(dx, dy) || 1, near = d < 78;
+        if (near) { var q = (78 - d) * 0.6; c.el.style.transform = 'translate(' + (c.x + dx / d * q).toFixed(1) + 'px,' + (c.y + dy / d * q).toFixed(1) + 'px)'; }
+        else if (c.on) c.el.style.transform = '';
+        c.on = near;
+      });
+    }, { passive: true });
+    big.parentNode.addEventListener('pointerleave', function () { cs.forEach(function (c) { c.el.style.transform = ''; c.on = false; }); });
+  })();
 
   /* ---------- Metodo: cinque fasi in una schermata ----------
      Avanza da solo una volta quando è in vista; un tocco, uno scorrimento laterale o "Pausa" lo ferma. */

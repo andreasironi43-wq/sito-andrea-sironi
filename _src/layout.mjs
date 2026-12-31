@@ -32,7 +32,7 @@ export function quickContacts(where) {
 
 export function contactCta({ title = 'Raccontami<br><em>dove vuoi arrivare.</em>', text = 'Scrivimi due righe sul progetto. Ti propongo una prima conversazione di mezz\'ora, gratuita: ti dico cosa vedo e cosa farei.', where = 'cta', id = '' } = {}) {
   return `<section class="section"${id ? ` id="${id}"` : ''} aria-labelledby="cta-t"><div class="wrap"><div class="contact-cta" data-rv>
-  <p class="label tag" style="--t:var(--mint)">Iniziamo</p>
+  <p class="label tag" style="--t:var(--amber)">Iniziamo</p>
   <h2 class="h2" id="cta-t">${title}</h2>
   <p class="lead">${text}</p>
   <div class="actions"><a class="btn btn-primary" href="/contatti/">Raccontami il progetto <span class="arr" aria-hidden="true">→</span></a></div>
@@ -166,7 +166,7 @@ ${graph}
 ${analytics}
 </head>
 <body${bodyClass || light ? ` class="${[bodyClass, light ? 'theme-light' : ''].filter(Boolean).join(' ')}"` : ''}>
-${bare ? bareHeader(bare) : header(current)}
+${light ? '' : '<div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'}${bare ? bareHeader(bare) : header(current)}
 ${bodyClass.includes('is-case') ? '<div class="read-progress" aria-hidden="true"><i></i></div>' : ''}
 <main id="main" tabindex="-1">
 ${body}
