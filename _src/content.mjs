@@ -99,7 +99,7 @@ export const paths = [
     problem: 'I social li aggiorna chi ha cinque minuti, le campagne partono all\'ultimo e nessuno tiene il filo.',
     who: 'Aziende e locali senza un ufficio marketing interno, che vogliono un referente unico.',
     goal: 'Una comunicazione costante e coerente, che migliora mese dopo mese.',
-    includes: ['Piano editoriale mensile condiviso', 'Gestione di Instagram e Facebook', 'Newsletter e campagne Meta', 'Produzione dei contenuti', 'Lettura dei risultati e correzioni'],
+    includes: ['Piano editoriale mensile condiviso', 'Gestione di Instagram e Facebook', 'Newsletter', 'Google Ads e annunci su Instagram e Facebook', 'Produzione dei contenuti', 'Lettura dei risultati e correzioni'],
     outputs: ['Calendario condiviso', 'Post, storie e campagne pubblicati', 'Report semplice di cosa ha funzionato'],
     mode: 'Collaborazione continuativa, interrompibile quando vuoi.',
     cta: 'Parliamo di una collaborazione',
@@ -111,7 +111,8 @@ export const paths = [
       ['Instagram e Facebook', 'Preparo post, storie e testi, e li pubblico. Tengo d\'occhio i messaggi.', '/servizi/social-media-manager/'],
       ['Contenuti', 'Foto, video e grafiche nuove, oppure il materiale che hai già se è utilizzabile.'],
       ['Newsletter', 'Una mail a chi ti conosce già, per farlo tornare.'],
-      ['Campagne a pagamento', 'Annunci su Instagram e Facebook, con un budget deciso insieme.'],
+      ['Google Ads', 'Ti fai trovare da chi cerca proprio quello che offri, nella tua zona.'],
+      ['Annunci su Instagram e Facebook', 'Ti fai conoscere da chi non ti cerca ancora. Il budget lo decidiamo insieme, come per Google.'],
       ['Risultati', 'Ogni mese un riepilogo semplice: cosa ha funzionato, cosa no e cosa cambiamo.'],
     ],
     links: [],
@@ -128,10 +129,10 @@ export const everything = [
   ['Web', ['Sito', 'Testi', 'Pagine per le campagne', 'Scheda Google']],
   ['Immagini', ['Foto', 'Video brevi', 'Video istituzionali', 'Grafiche animate']],
   ['Stampa e spazi', ['Brochure e cataloghi', 'Menu e biglietti', 'Insegne e vetrine', 'Allestimenti']],
-  ['Ogni mese', ['Social', 'Newsletter', 'Campagne a pagamento', 'Eventi e lanci']],
+  ['Ogni mese', ['Social', 'Newsletter', 'Google Ads', 'Annunci social', 'Eventi e lanci']],
 ];
 // Home: la stessa lista, in una frase sola.
-export const everythingShort = ['Logo', 'sito', 'testi', 'foto', 'video', 'social', 'newsletter', 'campagne', 'menu', 'brochure', 'insegne', 'packaging', 'eventi'];
+export const everythingShort = ['Logo', 'sito', 'testi', 'foto', 'video', 'social', 'newsletter', 'campagne', 'Google Ads', 'menu', 'brochure', 'insegne', 'packaging', 'eventi'];
 
 // "Se dici così, parti da qui": frasi del cliente → pagina giusta.
 export const guide = [

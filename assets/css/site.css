@@ -1489,7 +1489,7 @@ html:not(.motion) .cz-cur,html:not(.motion) .cz-tag{visibility:visible!important
 .tutto-h{margin-top:clamp(44px,6vw,88px)}
 .tutto-h .label{color:var(--muted)}
 .tutto-p{margin:14px 0 18px;font-size:clamp(1.9rem,5.1vw,4.5rem);line-height:1.06;letter-spacing:-.045em;font-weight:620;color:var(--em);text-wrap:pretty}
-.tutto-p b{color:var(--text);font-weight:640;white-space:nowrap}
+.tutto-p b{color:var(--text);font-weight:640;white-space:nowrap}.tutto-p span{white-space:nowrap}
 .tutto-p span:nth-child(odd){color:var(--text)}
 .tutto-h .link{display:inline-block;padding:10px 0;min-height:44px}
 @media (min-width:900px){.tutto-g{grid-template-columns:repeat(3,1fr);gap:56px 36px}.tutto-g h3{font-size:1.5rem;letter-spacing:-.03em}.tutto-g ul{margin-top:18px;gap:9px}.tutto-g li{font-size:1.1875rem}}

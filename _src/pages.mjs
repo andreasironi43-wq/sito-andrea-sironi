@@ -403,7 +403,7 @@ ${contactCta({ where: 'servizi-cta', title: 'Non sai da quale<br><em>percorso pa
   return page({
     path: '/servizi/', current: '/servizi/',
     title: 'Servizi: strategia, identità, sito e social | Andrea Sironi',
-    description: 'Tutta la comunicazione per PMI, ristoranti e hotel in Brianza, con un solo referente: strategia, identità, sito, foto, video, stampa, social e campagne.',
+    description: 'Tutta la comunicazione per PMI, ristoranti e hotel in Brianza, con un solo referente: strategia, identità, sito, foto, video, stampa, social e Google Ads.',
     body,
     ld: [personLd(), crumbLd([['Home', '/'], ['Servizi', '/servizi/']]), faqLd(faqGeneral),
       ...paths.map((p) => ({ '@type': 'Service', name: `${p.name}: ${p.title}`, description: p.goal, provider: { '@id': `${U}/#andrea` }, url: `${U}/servizi/#${p.id}`, areaServed: 'Lombardia' }))],
