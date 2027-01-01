@@ -204,7 +204,7 @@ export function home() {
       <h2 class="h2" id="paths-t">Tre percorsi.<br><em>Si entra da quello che serve.</em></h2>
     </div>
     <div class="trio">${paths.map((p, i) => `<a class="glass trio-card nero" href="/servizi/#${p.id}" style="--c:${['#4C9DFF', 'var(--indigo)', 'var(--purple)'][i]};--d:${i * 90}ms" data-rv>
-      ${art(['opaco-strategie', 'opaco-identita', 'opaco-social'][i], 1000, 900, 'trio-img', '(min-width:900px) 32vw, 92vw')}
+      ${art(['rigato-strategie', 'rigato-identita', 'rigato-social'][i], 1000, 900, 'trio-img', '(min-width:900px) 32vw, 92vw')}
       <span class="label">${esc(p.name)}</span>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.short)}</p>
@@ -276,7 +276,7 @@ ${cases.map((c, i) => `<section class="panel panel-work has-orbs" aria-labelledb
   ${orbs([['mint', 'os-l', 0.3], ['blue', 'os-r', 0.25]])}
   <div class="wrap">
     <div class="glass rp-card" style="--c:var(--pink)" data-rv>
-      ${art('opaco-ristopulse', 1200, 760, 'rp-img', '(min-width:900px) 50vw, 92vw')}
+      ${art('rigato-ristopulse', 1200, 760, 'rp-img', '(min-width:900px) 50vw, 92vw')}
       <div>
         <p class="label tag" style="--t:var(--pink)">Progetto in sviluppo</p>
         <h2 class="h2" id="rp-t">RistoPulse.<br><em>Un problema ricorrente, un progetto per risolverlo.</em></h2>
@@ -359,7 +359,7 @@ export function servicesIndex() {
     <h1 class="h1" id="h1" data-rv>Tre percorsi, <em>un solo referente.</em></h1>
     <p class="lead" data-rv style="--d:100ms">Strategia, identità e strumenti, gestione nel tempo. Puoi prendere un solo servizio o farli lavorare insieme: parli sempre con me.</p>
     <h2 class="guida-h" id="guida-t">Se dici così, parti da qui</h2>
-    <ul class="guida-l" aria-labelledby="guida-t">${guide.map(([q, t, l, im]) => `<li><a href="${l}">${im ? art(im, 1000, 900, 'g-ico', '84px') : `<i class="g-ico g-cur">${mark(44)}</i>`}<span>${esc(q)}</span><b>${esc(t)} <span class="arr" aria-hidden="true">→</span></b></a></li>`).join('')}</ul>
+    <ul class="guida-l" aria-labelledby="guida-t">${guide.map(([q, t, l, im]) => `<li><a href="${l}">${im ? `<img class="g-ico" src="/assets/media/${im.replace('rigato-', 'rigato-mini-')}.webp" width="240" height="216" alt="" loading="lazy" decoding="async">` : `<i class="g-ico g-cur">${mark(44)}</i>`}<span>${esc(q)}</span><b>${esc(t)} <span class="arr" aria-hidden="true">→</span></b></a></li>`).join('')}</ul>
   </div>
 </section>
 ${blocks}

@@ -39,7 +39,7 @@ export function quickContacts(where) {
 
 export function contactCta({ title = 'Raccontami<br><em>dove vuoi arrivare.</em>', text = 'Scrivimi due righe sul progetto. Ti propongo una prima conversazione di mezz\'ora, gratuita: ti dico cosa vedo e cosa farei.', where = 'cta', id = '' } = {}) {
   return `<section class="section blu cta-sec"${id ? ` id="${id}"` : ''} aria-labelledby="cta-t"><div class="wrap"><div class="contact-cta" data-rv>
-  ${cursor3d('cta-cur', 'bianco')}
+  ${art('rigato-contatti', 1000, 900, 'cta-cur', '(min-width:900px) 46vw, 92vw')}
   <p class="label tag" style="--t:var(--amber)">Iniziamo</p>
   <h2 class="h2" id="cta-t">${title}</h2>
   <p class="lead">${text}</p>

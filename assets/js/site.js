@@ -331,18 +331,6 @@
     });
   })();
 
-  /* Contatti: lo stesso cursore, bianco, guarda verso di te */
-  document.querySelectorAll('.cta-cur').forEach(function (cv) {
-    var c = new Cursor3D(cv, 'bianco'), base = [-0.5, -0.3, 0.02], pose = base.slice();
-    if (!motion || !('IntersectionObserver' in window)) { c.draw(base); window.addEventListener('resize', function () { c.draw(base); }); return; }
-    whileVisible(cv, function (t) {
-      var r = cv.getBoundingClientRect(), p = (r.top + r.height / 2) / window.innerHeight - 0.5;
-      var goal = [base[0] + lookAt.x * 0.3 + p * 1.3 + Math.sin(t / 1600) * 0.08, base[1] + lookAt.y * 0.15 - p * 0.7, base[2] + Math.sin(t / 2300) * 0.04];
-      for (var i = 0; i < 3; i++) pose[i] += (goal[i] - pose[i]) * 0.08;
-      c.draw(pose);
-    });
-  });
-
   /* ---------- parole che si accendono ---------- */
   var says = [].slice.call(document.querySelectorAll('[data-scrub]'));
   if (says.length && motion) (function () {

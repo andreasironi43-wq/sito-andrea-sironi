@@ -1,6 +1,6 @@
 import sys,os,math,random
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from base import *
+sys.path.insert(0,'/home/claude/render')
+from horn import *
 from mathutils import noise
 RW=int(os.environ.get('RW',880)); RH=int(os.environ.get('RH',1760))
 SPP=int(os.environ.get('SPP',24)); Z=float(os.environ.get('Z',.5)); OUT=os.environ.get('OUT','/tmp/id')
@@ -298,7 +298,7 @@ def strati():
     area((-4.5,-6,7),(0,.5,1.5),1.6,1050,(1,.95,.88)); c.location=(0,-15,0); look(c,(0,0,0))
 def lettera():
     s,c=setup(60,world='D6ECFF',ws=.7); cove(mat('6FB6F2',.9),y=7)
-    f=bpy.data.fonts.load(''+os.environ.get('FONT','InterTight-800.ttf')+''); cu=bpy.data.curves.new('A','FONT'); cu.body='A'; cu.font=f; cu.size=4.6; cu.extrude=.16; cu.align_x='CENTER'; o=link(bpy.data.objects.new('A',cu))
+    f=bpy.data.fonts.load('/tmp/id/it.ttf'); cu=bpy.data.curves.new('A','FONT'); cu.body='A'; cu.font=f; cu.size=4.6; cu.extrude=.16; cu.align_x='CENTER'; o=link(bpy.data.objects.new('A',cu))
     bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); o=link(bpy.data.objects.new('A',me)); bpy.context.view_layer.objects.active=o; o.select_set(True)
     rm=o.modifiers.new('r','REMESH'); rm.mode='VOXEL'; rm.voxel_size=.04; bpy.ops.object.modifier_apply(modifier='r'); bpy.ops.object.shade_smooth()
     cm=o.modifiers.new('c','CLOTH'); q=cm.settings; q.quality=5; q.mass=.3; q.use_pressure=True; q.uniform_pressure_force=12; q.shrink_min=-.2; q.tension_stiffness=12; q.compression_stiffness=12; q.shear_stiffness=6; q.bending_stiffness=.3; q.effector_weights.gravity=0; q.air_damping=4; cm.point_cache.frame_end=45
@@ -421,7 +421,7 @@ def st_direzione():
     W=mat('FFFFFF',.5); z=1.135; L+=[tube([(-.46,0,z),(0,0,z-.015),(.44,0,z)],.055,W,3),tube([(.14,.32,z),(.3,.16,z),(.46,0,z)],.055,W,3),tube([(.14,-.32,z),(.3,-.16,z),(.46,0,z)],.055,W,3)]
     parent(L,M); area((-5,-1,6.5),(0,0,.8),2,300,(1,1,1)); area((5,-7,5),(0,0,.8),4,90,(1,1,1)); c.location=(0,-12.5,10.5); look(c,(0,0,.42))
 def st_identita():
-    s,c=studio('1230FF',80,.62); f=bpy.data.fonts.load(''+os.environ.get('FONT','InterTight-800.ttf')+''); cu=bpy.data.curves.new('A','FONT'); cu.body='A'; cu.font=f; cu.size=4.15; cu.extrude=.26; cu.bevel_depth=.07; cu.bevel_resolution=5; cu.offset=-.05; cu.align_x='CENTER'; cu.materials.append(mat('F6F7FF',.2,.8))
+    s,c=studio('1230FF',80,.62); f=bpy.data.fonts.load('/tmp/id/it.ttf'); cu=bpy.data.curves.new('A','FONT'); cu.body='A'; cu.font=f; cu.size=4.15; cu.extrude=.26; cu.bevel_depth=.07; cu.bevel_resolution=5; cu.offset=-.05; cu.align_x='CENTER'; cu.materials.append(mat('F6F7FF',.2,.8))
     o=link(bpy.data.objects.new('A',cu)); M=Matrix.Translation((0,0,.45))@Matrix.Rotation(math.radians(-24),4,'Z'); o.matrix_world=M@Matrix.Translation((0,0,-.1))@Matrix.Rotation(math.pi/2,4,'X')
     w=1.72; z0,z1=-.28,2.86; B=mat('FFFFFF',.4,.3); W=mat('FFFFFF',.4,.3); L=[]
     for a,b in(((-w,z0),(w,z0)),((w,z0),(w,z1)),((w,z1),(-w,z1)),((-w,z1),(-w,z0))): L.append(cyl((a[0],0,a[1]),(b[0],0,b[1]),.02,B))
@@ -585,7 +585,7 @@ def op_foto():
     palco(); L=fotocamera(dict(body=op(RS),body2=op(GI),acc=op(RO),det=op(CR),lens=op(BLU,.55)))
     L[2].data.materials[0]=op(VE); L[-1].data.materials[0]=op(LI); gira(L,-32,10,0,1.02,(.05,0,-.05))
 def op_identita():
-    palco(); f=bpy.data.fonts.load(''+os.environ.get('FONT','InterTight-800.ttf')+''); cu=bpy.data.curves.new('A','FONT'); cu.body='A'; cu.font=f; cu.size=5.0; cu.extrude=.4; cu.bevel_depth=.09; cu.bevel_resolution=6; cu.offset=-.06; cu.align_x='CENTER'; cu.materials.append(op(RO)); o=link(bpy.data.objects.new('A',cu)); o.matrix_world=Matrix.Translation((-.3,0,-1.8))@Matrix.Rotation(math.pi/2,4,'X'); L=[o]
+    palco(); f=bpy.data.fonts.load('/tmp/id/it.ttf'); cu=bpy.data.curves.new('A','FONT'); cu.body='A'; cu.font=f; cu.size=5.0; cu.extrude=.4; cu.bevel_depth=.09; cu.bevel_resolution=6; cu.offset=-.06; cu.align_x='CENTER'; cu.materials.append(op(RO)); o=link(bpy.data.objects.new('A',cu)); o.matrix_world=Matrix.Translation((-.3,0,-1.8))@Matrix.Rotation(math.pi/2,4,'X'); L=[o]
     R=Matrix.Translation((1.75,-.8,.1))@Matrix.Scale(1.12,4)@Matrix.Rotation(math.radians(17),4,'Y'); pen=[cyl((0,0,-1.1),(0,0,1.25),.24,op(GI),n=6),cyl((0,0,1.25),(0,0,1.42),.25,op(LI),n=32),cyl((0,0,1.42),(0,0,1.72),.24,op(RS),n=32),cyl((0,0,-1.1),(0,0,-1.52),.235,op(CR),.085,n=32),cyl((0,0,-1.52),(0,0,-1.68),.085,op(NA),.02,n=24)]
     bpy.context.view_layer.update()
     for q in pen: q.matrix_world=R@q.matrix_world
@@ -620,6 +620,192 @@ def op_ristopulse():
             for d in(-.2,0,.2): tube([(x+d*.5,.7,.18),(x+d,.95,.16),(x+d,1.3,.16),(x+d,1.75,.22)],.055,m,3)
             bx((x,.86,.16),(.46,.3,.12),m,.05)
         else: bx((x,1.15,.17),(.36,1.35,.1),m,.045)
+
+# ===== Materie: un solo elemento (il cursore), sei lavorazioni
+CP=[((x-5)*.2,(y+9.5)*.2) for x,y in[(0,0),(0,-17),(3.9,-13.3),(6.5,-19.3),(9.3,-18.1),(6.75,-12.2),(12.1,-12.2)]]
+def sagoma(r=.16):
+    from shapely.geometry import Polygon
+    return Polygon(CP).buffer(-r,quad_segs=12).buffer(2*r,quad_segs=12).buffer(-r,quad_segs=12)
+def anello(g,step=None):
+    L=[g] if g.geom_type=='Polygon' else list(g.geoms); out=[]
+    for q in L:
+        if q.is_empty or q.area<.002: continue
+        e=q.exterior; n=max(24,int(e.length/(step or .03))); out.append([e.interpolate(k/n,normalized=True).coords[0] for k in range(n)][::(1 if e.is_ccw else -1)])
+    return out
+def prisma(Q,z0,z1,m,bev=.012,seg=2):
+    n=len(Q); o=mesh([(x,y,z) for z in(z0,z1) for x,y in Q],[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(k,(k+1)%n,(k+1)%n+n,k+n) for k in range(n)],m)
+    if bev: v=o.modifiers.new('b','BEVEL'); v.width=bev; v.segments=seg; v.limit_method='ANGLE'; v.angle_limit=math.radians(50)
+    return o
+def denso(m,h=.42,bev=.14,vox=.022,r=.16):
+    o=prisma(anello(sagoma(r))[0],-h,h,m,bev,5); rm=o.modifiers.new('r','REMESH'); rm.mode='VOXEL'; rm.voxel_size=vox
+    bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); me.materials.clear(); me.materials.append(m)
+    for q in me.polygons: q.use_smooth=True; q.material_index=0
+    return link(bpy.data.objects.new('d',me))
+def set_(bg,lens=118,ws=.5,view='Standard'):
+    s,c=setup(lens,view,world='FFFFFF' if bg!='0B0B0D' else '0B0B0D',ws=ws); cove(mat('050506' if bg=='0B0B0D' else bg,.95),y=14); c.location=(0,-15,8.4); look(c,(.05,0,1.93)); return s,c
+POSA=Matrix.Translation((.05,0,2.0))@Matrix.Rotation(math.radians(20),4,'Z')@Matrix.Rotation(math.radians(56),4,'X')@Matrix.Rotation(math.radians(-5),4,'Z')
+def metti(L): parent(L,POSA)
+def nodi(m): return m.node_tree,m.node_tree.nodes,m.node_tree.links,m.node_tree.nodes['Principled BSDF']
+def obj_co(N,Lk,sc):
+    t=N.new('ShaderNodeTexCoord'); p=N.new('ShaderNodeMapping'); p.inputs['Scale'].default_value=sc; Lk.new(t.outputs['Object'],p.inputs[0]); return p.outputs[0]
+def ramp(N,Lk,src,st):
+    r=N.new('ShaderNodeValToRGB'); Lk.new(src,r.inputs[0]); e=r.color_ramp.elements; e[0].position,e[1].position=st[0][0],st[-1][0]; e[0].color=(*hx(st[0][1]),1); e[1].color=(*hx(st[-1][1]),1)
+    for p,h in st[1:-1]: x=e.new(p); x.color=(*hx(h),1)
+    return r.outputs[0]
+def bump(N,Lk,src,B,st,di,prev=None):
+    q=N.new('ShaderNodeBump'); q.inputs['Strength'].default_value=st; q.inputs['Distance'].default_value=di; Lk.new(src,q.inputs['Height']); 
+    if prev: Lk.new(prev,q.inputs['Normal'])
+    Lk.new(q.outputs[0],B.inputs['Normal']); return q.outputs[0]
+def nz(N,Lk,co,sc,det=6,dis=0,rou=.55):
+    q=N.new('ShaderNodeTexNoise'); q.inputs['Scale'].default_value=sc; q.inputs['Detail'].default_value=det; q.inputs['Distortion'].default_value=dis; q.inputs['Roughness'].default_value=rou; Lk.new(co,q.inputs['Vector']); return q.outputs[0]
+def ma_marmo(): # bianco
+    set_('EFEFED',ws=.5); m=mat('0A0A0B',.3,.0); nt,N,K,B=nodi(m); co=obj_co(N,K,(1,1.5,1)); n1=nz(N,K,co,.62,7,.5,.5); n2=nz(N,K,co,1.5,10,.7,.55)
+    v1=ramp(N,K,n1,[(0,'08080A'),(.482,'0B0B0D'),(.495,'6E6E74'),(.5,'FFFFFF'),(.504,'8A8A90'),(.52,'0E0E10'),(1,'08080A')]); v2=ramp(N,K,n2,[(0,'000000'),(.49,'000000'),(.5,'77777C'),(.51,'000000'),(1,'000000')])
+    mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='ADD'; mx.inputs['Factor'].default_value=.35; K.new(v1,mx.inputs['A']); K.new(v2,mx.inputs['B']); K.new(mx.outputs['Result'],B.inputs['Base Color']); metti([denso(m,.42,.06,.016)])
+    area((-6.5,-1,7),(0,0,2),2.4,680,(1,1,1)); area((1.5,-7,9.5),(0,0,2),1.1,90,(1,1,1)); area((7,-3,6),(0,0,2),3,160,(1,1,1))
+def ma_carta(): # bianco
+    set_('EDEDEA',ws=.34); g=sagoma(.14); L=[]; random.seed(5); k=0; z=-.5; t=.05
+    def pa(h):
+        m=mat(h,.95); nt,N,K,B=nodi(m); co=obj_co(N,K,(1,1,1)); p=bump(N,K,nz(N,K,co,38,8),B,.35,.02); bump(N,K,nz(N,K,co,160,3),B,.25,.01,p); return m
+    W=[pa(h) for h in('FBFAF6','F3F1EB','FFFFFF')]; BL=pa('1230FF')
+    while True:
+        R=anello(g.buffer(-max(0,k-7)*.062,quad_segs=10)); 
+        if not R: break
+        for Q in R:
+            o=prisma(Q,z,z+t*.86,BL if k in(6,12) else W[k%3],.006,1); o.matrix_world=Matrix.Translation((random.uniform(-.012,.012),random.uniform(-.012,.012),0))@Matrix.Rotation(random.uniform(-.006,.006),4,'Z'); L.append(o)
+        k+=1; z+=t*1.02
+    metti(L); area((-7,-1.4,4.4),(0,0,2),.6,640,(1,.99,.97)); area((5,-8,9),(0,0,2),5,150,(.97,.98,1))
+def ma_metallo(): # nero
+    s,c=set_('0B0B0D',ws=1,view='AgX'); m=mat('E6E7EA',.16,0,metal=1); nt,N,K,B=nodi(m); co=obj_co(N,K,(1,1,1)); d=N.new('ShaderNodeMixRGB'); nn=N.new('ShaderNodeTexNoise'); nn.inputs['Scale'].default_value=2.2; K.new(co,nn.inputs['Vector']); d.inputs['Fac'].default_value=.12; K.new(co,d.inputs[1]); K.new(nn.outputs['Color'],d.inputs[2])
+    v=N.new('ShaderNodeTexVoronoi'); v.feature='SMOOTH_F1'; v.inputs['Scale'].default_value=2.7; v.inputs['Smoothness'].default_value=.6; K.new(d.outputs[0],v.inputs['Vector']); p=bump(N,K,v.outputs['Distance'],B,.62,.16); bump(N,K,nz(N,K,co,55,6),B,.1,.01,p); K.new(ramp(N,K,nz(N,K,co,7,6),[(0,'484848'),(1,'808080')]),B.inputs['Roughness']); metti([denso(m,.42,.16)])
+    area((5.6,-6,9.2),(0,0,2),3.4,95,(1,1,1)); area((1,-8,8),(0,0,2),3,60,(1,1,1)); area((7,-6,5),(0,0,2),2.5,150,(.16,.27,1)); area((6,-1,11),(0,0,2),2.5,130,(1,1,1)); area((-7,-1,6),(0,0,2),3,520,(1,1,1)); area((7,-3,5),(0,0,2),3,520,(.16,.27,1)); area((1,6,7),(0,0,2),3,500,(.6,.7,1))
+def ma_setole(): # nero
+    set_('0B0B0D',ws=1); o=denso(mat('050A3A',.9),.34,.16,.03); me=o.data; me.calc_loop_triangles(); random.seed(2); T=[(t.area,t) for t in me.loop_triangles]; tot=sum(x for x,_ in T); NB=90000; V=[];F=[];C=[]; VN=me.vertices
+    for A,t in T:
+        q=A/tot*NB; q=int(q)+(random.random()<q-int(q)); 
+        for _ in range(q):
+            u,v=random.random(),random.random(); 
+            if u+v>1: u,v=1-u,1-v
+            i,j,k=t.vertices; P=VN[i].co*(1-u-v)+VN[j].co*u+VN[k].co*v; n=(VN[i].normal*(1-u-v)+VN[j].normal*u+VN[k].normal*v).normalized()
+            fl=Vector((.55*noise.noise(P*1.1)-.15,.75+.4*noise.noise(P*.9+Vector((5,0,0))),.0)); D=(n*.62+fl*.75+Vector((random.gauss(0,.07),random.gauss(0,.07),random.gauss(0,.07)))).normalized(); l=random.uniform(.2,.33); a1=D.orthogonal().normalized(); a2=D.cross(a1); w=.0075; b0=len(V); M_=P+D*l*.55+n*.02; E_=P+D*l-n*.025
+            for c_,ww in((P,w),(M_,w*.8)):
+                for g in range(3): t_=2.094*g; V.append(tuple(c_+(a1*math.cos(t_)+a2*math.sin(t_))*ww))
+            V.append(tuple(E_)); C+=[0]*3+[.55]*3+[1]
+            for g in range(3): h=(g+1)%3; F+=[(b0+g,b0+h,b0+3+h,b0+3+g),(b0+3+g,b0+3+h,b0+6)]
+    m=mat('1230FF',.45); nt,N,K,B=nodi(m); h=mesh(V,F,m,smooth=True); at=h.data.attributes.new('t','FLOAT','POINT'); at.data.foreach_set('value',C); q=N.new('ShaderNodeAttribute'); q.attribute_name='t'; K.new(ramp(N,K,q.outputs['Fac'],[(0,'03082E'),(.45,'1230FF'),(.8,'4C66FF'),(1,'FFFFFF')]),B.inputs['Base Color']); metti([o,h])
+    area((-5,-2,8.5),(0,0,2),2,1050,(1,1,1)); area((6,1,5),(0,0,2),1.8,520,(.6,.7,1)); area((0,5,7),(0,0,2),3,650,(.7,.78,1)); area((2,-9,5),(0,0,2),3,130,(1,1,1))
+def ma_gesso(): # blu
+    set_('1230FF',ws=.55); m=mat('F1EFEA',.95); nt,N,K,B=nodi(m); co=obj_co(N,K,(1,1,1)); v=N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value=13; v.inputs['Randomness'].default_value=1; K.new(co,v.inputs['Vector']); po=ramp(N,K,v.outputs['Distance'],[(0,'000000'),(.1,'000000'),(.2,'FFFFFF'),(1,'FFFFFF')]); mk=ramp(N,K,nz(N,K,co,3.2,4),[(0,'FFFFFF'),(.46,'FFFFFF'),(.52,'000000'),(1,'000000')]); mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='LIGHTEN'; mx.inputs['Factor'].default_value=1; K.new(po,mx.inputs['A']); K.new(mk,mx.inputs['B'])
+    p=bump(N,K,mx.outputs['Result'],B,1,.06); p=bump(N,K,nz(N,K,co,6,12,.3,.72),B,.28,.04,p); bump(N,K,nz(N,K,co,55,8),B,.5,.025,p); K.new(ramp(N,K,nz(N,K,co,2.2,8),[(0,'CFCDC7'),(.5,'ECEAE4'),(1,'FAF9F5')]),B.inputs['Base Color'])
+    o=denso(m,.44,.07,.018)
+    from shapely.geometry import Point as Pt
+    GB=sagoma(.16).exterior
+    NN=[v_.normal.copy() for v_ in o.data.vertices]
+    for v_,n_ in zip(o.data.vertices,NN):
+        P=v_.co.copy(); d=.03*noise.noise(P*1.6)+.004*noise.noise(P*9); e=noise.noise(P*3.3+Vector((9,2,1))); ed=max(0,1-GB.distance(Pt(P.x,P.y))/.2)*min(1,max(0,(abs(P.z)-.1)/.25)+.35); d-=max(0,e+.02)*.2*ed+.01*ed; d*=.75; v_.co=P+n_*d
+    metti([o]); area((-7,-2,4.8),(0,0,2),.7,900,(1,.98,.95)); area((5,-7,8),(0,0,2),4,70,(.8,.86,1))
+def ma_rigato(): # blu su blu
+    set_('1230FF',ws=.5); m=mat('1230FF',.5,.15); g=sagoma(.2); L=[]; h=.4; r=.047; p=.088
+    L.append(prisma(anello(g.buffer(-.05))[0],-h,h-.02,m,0)); k=0
+    while True:
+        R=anello(g.buffer(-.05-k*p,quad_segs=12),.05)
+        if not R: break
+        for Q in R: L.append(tube([(x,y,h-.01+.0*k) for x,y in Q],r,m,4,True))
+        k+=1
+    Q=anello(g.buffer(-.03,quad_segs=12),.05)[0]
+    for j in range(1,10): L.append(tube([(x,y,h-.01-j*p) for x,y in Q],r,m,4,True))
+    metti(L); area((-7,-1.6,4.4),(0,0,2),.6,1500,(1,1,1)); area((5,-7,8),(0,0,2),4,80,(.8,.86,1))
+def ma_filo(): # nero
+    from shapely.geometry import LineString
+    from shapely import affinity
+    set_('0B0B0D',ws=1); random.seed(8); g=sagoma(.16); h=.3; core=mat('0A1A9A',.9); L=[prisma(anello(g.buffer(-.05))[0],-h+.03,h-.03,core,.05,3)]
+    def fm(c):
+        m=mat(c,.7,0,.3); nt,N,K,B=nodi(m); co=obj_co(N,K,(1,1,1)); bump(N,K,nz(N,K,co,120,2),B,.5,.01); return m
+    BI,BL=fm('EFEDE6'),fm('1230FF')
+    for lay,(ang,pit,rr,mm) in enumerate(((62,.036,.017,BL),(-38,.05,.016,BI),(14,.034,.0165,BI),(-9,.1,.016,BI))):
+        q=affinity.rotate(g,ang,origin=(0,0)); x0,y0,x1,y1=q.bounds; y=y0+.02; e=.012+.022*lay
+        while y<y1-.015:
+            a=random.gauss(0,.014); I=q.intersection(LineString([(x0-1,y-a),(x1+1,y+a)])); 
+            for sg in ([I] if I.geom_type=='LineString' else getattr(I,'geoms',[])):
+                if sg.is_empty or sg.length<.05: continue
+                (ax,ay),(bx_,by)=sg.coords[0],sg.coords[-1]; zt=h+e+random.uniform(-.006,.008); P=[]
+                for t in(.04,.3,.7,.96): P.append((ax+(bx_-ax)*t,ay+(by-ay)*t+random.gauss(0,.006),zt))
+                P+=[(bx_+e*.6,by,h*.72),(bx_+e,by,0),(bx_+e*.6,by,-h*.72)]+[(ax+(bx_-ax)*t,ay+(by-ay)*t,-zt) for t in(.96,.5,.04)]+[(ax-e*.6,ay,-h*.72),(ax-e,ay,0),(ax-e*.6,ay,h*.72)]
+                c_,s_=math.cos(math.radians(-ang)),math.sin(math.radians(-ang)); L.append(tube([(x*c_-y_*s_,x*s_+y_*c_,z) for x,y_,z in P],rr,mm,4,True))
+            y+=pit*random.uniform(.8,1.25)
+    bpy.context.view_layer.update(); metti(L)
+    area((-7,-1.8,5),(0,0,2),.9,950,(1,.98,.95)); area((6,1,4),(0,0,2),2,300,(.35,.48,1)); area((1,-9,8),(0,0,2),4,120,(1,1,1)); area((0,6,7),(0,0,2),3,300,(.6,.7,1))
+
+# ===== Serie "rigata": cinque forme semplici, tono su tono
+def _sm(g,r): return g.buffer(-r,quad_segs=16).buffer(2*r,quad_segs=16).buffer(-r,quad_segs=16)
+def forme():
+    from shapely.geometry import Polygon,Point,box as SB
+    from shapely import affinity
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    f=TTFont('/tmp/id/it.ttf'); gs=f.getGlyphSet(); pn=DecomposingRecordingPen(gs); gs['A'].draw(pn); C=[];cur=[]
+    for op_,ar in pn.value:
+        if op_=='moveTo': cur=[ar[0]]
+        elif op_ in('lineTo','qCurveTo','curveTo'): cur+=list(ar)
+        elif op_ in('closePath','endPath'): C.append(Polygon(cur))
+    C.sort(key=lambda q:-q.area); A=C[0]
+    for q in C[1:]: A=A.union(q)   # il carattere ha la traversa come pezzo separato
+    def fit(g,w):
+        x0,y0,x1,y1=g.bounds; k=w/max(x1-x0,y1-y0); g=affinity.translate(g,-(x0+x1)/2,-(y0+y1)/2); return affinity.scale(g,k,k,origin=(0,0))
+    cur_=fit(_sm(Polygon(CP),.16),2.9); play=fit(_sm(Polygon([(0,0),(0,2),(1.75,1)]),.2),2.5)
+    b=SB(-1.35,-.85,1.35,.85).buffer(0); b=_sm(b,.0) if 0 else SB(-1.0,-.5,1.0,.5).buffer(.36,quad_segs=16); t=Polygon([(-.85,-.6),(-.1,-.75),(-.98,-1.42)]); fum=fit(_sm(b.union(t),.07),2.75)
+    obb=SB(-.98,-.98,.98,.98).buffer(.24,quad_segs=16).difference(Point(0,0).buffer(.52,quad_segs=40))
+    dia=_sm(Point(-.62,.46).buffer(.92,quad_segs=40).union(Point(.62,-.46).buffer(.92,quad_segs=40)),.2)
+    rp=SB(-1.5,-.98,1.5,.98).buffer(.0)
+    return dict(obiettivo=obb,dialogo=dia,cerchio=Point(0,0).buffer(1.28,quad_segs=40),a=fit(_sm(fit(A,2.8),.05),2.75),cursore=cur_,play=play,fumetto=fum)
+def anelli(g,st):
+    L=[g] if g.geom_type=='Polygon' else list(getattr(g,'geoms',[])); R=[]
+    for q in L:
+        if q.is_empty or q.area<.0015: continue
+        for e in [q.exterior]+list(q.interiors):
+            n=max(20,int(e.length/st)); R.append([e.interpolate(k/n,normalized=True).coords[0] for k in range(n)])
+    return R
+def rigato(g,m,x,y,rz,h=.44,p=.088,r=.0475):
+    import mathutils.geometry as G; L=[]; z=h
+    inn=g.buffer(-.05); cu=bpy.data.curves.new('c','CURVE'); cu.dimensions='2D'; cu.fill_mode='BOTH'; cu.extrude=(z-.02)/2
+    for q in anelli(inn,.04): sp=cu.splines.new('POLY'); sp.points.add(len(q)-1); sp.use_cyclic_u=True; [setattr(a_,'co',(*b_,0,1)) for a_,b_ in zip(sp.points,q)]
+    cu.materials.append(m); o=link(bpy.data.objects.new('c',cu)); o.location=(0,0,(z-.02)/2); L.append(o); k=0
+    while k<40:
+        R=anelli(g.buffer(-.05-k*p,quad_segs=16),.05)
+        if not R: break
+        for Q in R: L.append(tube([(a_,b_,z) for a_,b_ in Q],r,m,4,True))
+        k+=1
+    for Q in anelli(g.buffer(-.045,quad_segs=16),.05):
+        for j in range(1,int(z/p)+1): L.append(tube([(a_,b_,z-j*p) for a_,b_ in Q],r,m,4,True))
+    parent(L,Matrix.Translation((x,y,0))@Matrix.Rotation(math.radians(rz),4,'Z'))
+def _serie(bg,ob,ws,key,spec,fill,rough=.5,coat=.12):
+    s,c=setup(70,world='FFFFFF',ws=ws); fm_=mat(bg,1); fm_.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.0; plane(0,60,fm_); m=mat(ob,rough,coat); F=forme()
+    for n,x,y,a_ in(('cerchio',-3.35,1.75,0),('a',.05,1.72,-6),('cursore',3.45,1.6,8),('obiettivo',-1.85,-1.72,-6),('dialogo',1.8,-1.72,0)): rigato(F[n],m,x,y,a_)
+    d=Vector((-9,4.8,5.6)); l=bpy.data.lights.new('s','SUN'); l.energy=key; l.angle=.045; o=link(bpy.data.objects.new('s',l)); o.location=d; look(o,(0,0,0))
+    area((-26,13,16),(0,0,0),5,spec,(1,1,1)); area((7,-9,14),(0,0,0),8,fill,(1,1,1)); c.location=(0,-5.2,22); look(c,(.14,-.36,0)); c.data.lens=74
+def rig_blu(): _serie('1230FF','1230FF',.34,2.75,1500,120)
+def rig_nero(): _serie('0B0B0D','0C0C0F',.36,2.6,15000,260,.36,.4)
+def rig_bianco(): _serie('F6F6F4','F8F8F6',.46,2.9,300,60,.7,0)
+# ===== Oggetti singoli su fondo trasparente, con l'ombra (per il sito)
+def _luce(key,spec,fill):
+    d=Vector((-9,4.8,5.6)); l=bpy.data.lights.new('s','SUN'); l.energy=key; l.angle=.045; o=link(bpy.data.objects.new('s',l)); o.location=d; look(o,(0,0,0))
+    area((-26,13,16),(0,0,0),5,spec,(1,1,1)); area((7,-9,14),(0,0,0),8,fill,(1,1,1))
+def _solo(w,nero=True):
+    s,c=setup(36*22.6/w,world='FFFFFF',ws=.36 if nero else .34); s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'; plane(0,60,mat('0B0B0D' if nero else '1230FF',1)).is_shadow_catcher=True
+    _luce(*((2.9,15000,300) if nero else (2.75,1500,120))); c.location=(0,-5.2,22); look(c,(.3,-.22,.2)); return mat('111115',.36,.4) if nero else mat('1230FF',.5,.12)
+def sg(n,rz,w=4.5,nero=True,mini=False): m=_solo(w,nero); rigato(forme()[n],m,0,0,rz,**(dict(p=.2,r=.108) if mini else {}))
+ROT=dict(cerchio=0,a=-6,cursore=8,obiettivo=-6,dialogo=0)
+for _n,_r in ROT.items():
+    globals()['sg_'+_n]=lambda n=_n,r=_r: sg(n,r); globals()['mi_'+_n]=lambda n=_n,r=_r: sg(n,r,4.1,True,True)
+def sg_blu(): sg('cursore',8,4.9,False)
+def sg_ristopulse(): # un calendario; in una casella, un piatto
+    from shapely.geometry import Point,box as SB
+    m=_solo(6.3); q=SB(-.4,-.4,.4,.4).buffer(.1,quad_segs=12)
+    for i in range(4):
+        for j in range(3):
+            x,y=(i-1.5)*1.16,(1-j)*1.16
+            if (i,j)==(2,1): rigato(Point(0,0).buffer(.53,quad_segs=40),m,x,y,0,h=.62)
+            else: rigato(q,m,x,y,0,h=.2)
 import time
 for n in sys.argv[1:]:
     t=time.time(); globals()[n](); render(f'{OUT}/{n}.png'); print('SEC',n,round(time.time()-t),flush=True)
