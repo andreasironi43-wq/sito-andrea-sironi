@@ -1,4 +1,4 @@
-import { site, paths, guide, models, method, services, projects, faqGeneral } from './content.mjs';
+import { site, paths, guide, everything, everythingShort, models, method, services, projects, faqGeneral } from './content.mjs';
 import { mark, page, picture, esc, contactCta, quickContacts, personLd, art, cursor, cursor3d } from './layout.mjs';
 
 const U = site.url;
@@ -210,6 +210,11 @@ export function home() {
       <p>${esc(p.short)}</p>
       <span class="more">Cosa comprende <span class="arr" aria-hidden="true">→</span></span>
     </a>`).join('')}</div>
+    <div class="tutto-h" data-rv>
+      <p class="label">Tutto quello che serve</p>
+      <p class="tutto-p">${everythingShort.map((x, i, a) => `<span>${esc(x)}${i < a.length - 1 ? ',' : '.'}</span>`).join(' ')} <b>Una regia sola.</b></p>
+      <a class="link" href="/servizi/#tutto">Vedi l'elenco completo →</a>
+    </div>
     <p class="trio-note" data-rv><strong>Non sai da quale partire?</strong> Mezz'ora insieme, gratis. <a href="/contatti/" data-where="home-trio">Chiedi la prima lettura&nbsp;→</a></p>
   </div>
 </section>
@@ -362,6 +367,16 @@ export function servicesIndex() {
     <ul class="guida-l" aria-labelledby="guida-t">${guide.map(([q, t, l, im]) => `<li><a href="${l}">${im ? `<img class="g-ico" src="/assets/media/${im.replace('rigato-', 'rigato-mini-')}.webp" width="240" height="216" alt="" loading="lazy" decoding="async">` : `<i class="g-ico g-cur">${mark(44)}</i>`}<span>${esc(q)}</span><b>${esc(t)} <span class="arr" aria-hidden="true">→</span></b></a></li>`).join('')}</ul>
   </div>
 </section>
+<section class="section tutto" id="tutto" aria-labelledby="tutto-t">
+  <div class="wrap">
+    <div class="section-head" data-rv>
+      <h2 class="h2" id="tutto-t">Tutta la comunicazione,<br><em>una regia sola.</em></h2>
+      <p class="lead">Dal nome all'insegna, dal sito al post di domani. Le parti creative le seguo io. Per stampa, allestimenti e lavorazioni particolari scelgo i fornitori e li coordino: tu parli sempre con me.</p>
+    </div>
+    <div class="tutto-g">${everything.map(([t, l], i) => `<div data-rv style="--d:${(i % 3) * 70}ms"><h3>${esc(t)}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+    <p class="body tutto-n" data-rv>Non ti serve tutto, e non subito. Nella prima conversazione capiamo da dove partire e cosa lasciare fuori.</p>
+  </div>
+</section>
 ${blocks}
 <section class="section has-orbs" aria-labelledby="mod-t">
   ${orbs([['cyan','os-l',0.2]])}
@@ -388,7 +403,7 @@ ${contactCta({ where: 'servizi-cta', title: 'Non sai da quale<br><em>percorso pa
   return page({
     path: '/servizi/', current: '/servizi/',
     title: 'Servizi: strategia, identità, sito e social | Andrea Sironi',
-    description: 'Tre percorsi per PMI, ristoranti e hotel in Brianza: strategia e posizionamento, identità e strumenti (sito, foto, video), comunicazione continuativa.',
+    description: 'Tutta la comunicazione per PMI, ristoranti e hotel in Brianza, con un solo referente: strategia, identità, sito, foto, video, stampa, social e campagne.',
     body,
     ld: [personLd(), crumbLd([['Home', '/'], ['Servizi', '/servizi/']]), faqLd(faqGeneral),
       ...paths.map((p) => ({ '@type': 'Service', name: `${p.name}: ${p.title}`, description: p.goal, provider: { '@id': `${U}/#andrea` }, url: `${U}/servizi/#${p.id}`, areaServed: 'Lombardia' }))],

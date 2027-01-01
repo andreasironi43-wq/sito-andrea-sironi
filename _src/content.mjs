@@ -84,7 +84,7 @@ export const paths = [
       ['Identità visiva', 'Logo, colori, caratteri e regole semplici per usarli sempre allo stesso modo.', '/servizi/identita-visiva/'],
       ['Sito web', 'Struttura, testi e grafica. Su WordPress, così lo aggiorni anche tu.', '/servizi/sito-web/'],
       ['Foto e video', 'Vengo da te e riprendo prodotti, ambienti e persone. I video sono brevi e verticali.', '/servizi/content-creator/'],
-      ['Materiali stampati', 'Brochure, menu, biglietti e cartelli, coerenti con tutto il resto.'],
+      ['Stampa e spazi', 'Brochure, menu, biglietti, packaging, insegne e vetrine, coerenti con tutto il resto.'],
     ],
     links: [],
     time: 'Dipende da cosa serve. Un sito richiede di solito da quattro a otto settimane, un servizio fotografico mezza giornata.',
@@ -120,6 +120,18 @@ export const paths = [
     example: 'Il locale è pieno nel fine settimana e vuoto il martedì. Decidiamo un motivo per venire il martedì, lo raccontiamo per qualche settimana e poi guardiamo se i coperti cambiano.',
   },
 ];
+
+// Tutto quello che serve alla comunicazione: elenco completo, per area.
+export const everything = [
+  ['Strategia', ['Analisi e posizionamento', 'Nome e messaggi', 'Tono di voce', 'Piano di comunicazione']],
+  ['Identità', ['Logo e marchio', 'Colori e caratteri', 'Linee guida', 'Packaging ed etichette']],
+  ['Web', ['Sito', 'Testi', 'Pagine per le campagne', 'Scheda Google']],
+  ['Immagini', ['Foto', 'Video brevi', 'Video istituzionali', 'Grafiche animate']],
+  ['Stampa e spazi', ['Brochure e cataloghi', 'Menu e biglietti', 'Insegne e vetrine', 'Allestimenti']],
+  ['Ogni mese', ['Social', 'Newsletter', 'Campagne a pagamento', 'Eventi e lanci']],
+];
+// Home: la stessa lista, in una frase sola.
+export const everythingShort = ['Logo', 'sito', 'testi', 'foto', 'video', 'social', 'newsletter', 'campagne', 'menu', 'brochure', 'insegne', 'packaging', 'eventi'];
 
 // "Se dici così, parti da qui": frasi del cliente → pagina giusta.
 export const guide = [
@@ -212,7 +224,7 @@ export const services = {
       ['Lo correggiamo insieme', 'Mi dici cosa ti convince e cosa no, e si arriva alla versione finale.'],
       ['Ti consegno tutto', 'File pronti per stampa, web e social, con le regole per usarli.'],
     ],
-    out: 'La stampa e la produzione delle insegne. Ti consegno i file pronti, tu scegli il fornitore.',
+    out: 'I costi di stampa e produzione, come insegne o packaging: li trovi a parte nella proposta. Se vuoi, al fornitore penso io.',
     outputs: ['Logo in tutti i formati', 'Colori e caratteri definiti', 'Materiali grafici concordati', 'Linee guida da condividere'],
     proof: 'p-stop',
     faq: [
@@ -432,7 +444,7 @@ export const faqGeneral = [
   ['Quanto costa?', 'Dipende da cosa serve: un posizionamento, un sito o la gestione di un anno sono lavori diversi. Dopo la prima conversazione ricevi una proposta scritta con attività, tempi e costo. Il budget per le campagne a pagamento resta separato dal mio compenso.'],
   ['Devo firmare un contratto lungo?', 'No. Si può partire da un lavoro singolo, con inizio e fine. Le collaborazioni continuative si fanno quando conviene a entrambi e si possono interrompere.'],
   ['In quanto tempo si vedono i risultati?', 'Le campagne a pagamento danno segnali in qualche settimana. Farsi riconoscere richiede mesi. Prima di iniziare decidiamo insieme cosa misurare.'],
-  ['Lavori da solo?', 'Sì: strategia, art direction e produzione le seguo io. Se un progetto richiede competenze che non ho, te lo dico prima di iniziare, non a lavoro avviato.'],
+  ['Lavori da solo?', 'Strategia, direzione creativa e contenuti li seguo io. Quando serve uno specialista, come uno stampatore, un allestitore o uno sviluppatore, lo scelgo e lo coordino io. Lo sai prima di iniziare, e continui a parlare solo con me.'],
   ['Lavori solo con ristoranti e hotel?', 'È il settore in cui ho lavorato di più, non l\'unico. Ho lavorato anche con aziende industriali e tecnologiche. Serve avere qualcosa da dire e la voglia di dirlo bene.'],
   ['Devo seguire tutto io?', 'No. Ti servono un\'ora all\'inizio per raccontarmi l\'azienda e pochi minuti per approvare. Il resto lo seguo io.'],
 ];
