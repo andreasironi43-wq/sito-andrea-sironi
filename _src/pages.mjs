@@ -1,4 +1,4 @@
-import { site, paths, guide, everything, everythingShort, models, method, services, projects, faqGeneral } from './content.mjs';
+import { site, paths, doors, route, everythingShort, models, method, services, projects, faqGeneral } from './content.mjs';
 import { mark, page, picture, esc, contactCta, quickContacts, personLd, art, cursor, cursor3d } from './layout.mjs';
 
 const U = site.url;
@@ -213,7 +213,7 @@ export function home() {
     <div class="tutto-h" data-rv>
       <p class="label">Tutto quello che serve</p>
       <p class="tutto-p">${everythingShort.map((x, i, a) => `<span>${esc(x)}${i < a.length - 1 ? ',' : '.'}</span>`).join(' ')} <b>Una regia sola.</b></p>
-      <a class="link" href="/servizi/#tutto">Vedi l'elenco completo →</a>
+      <a class="link" href="/servizi/">Vedi cosa comprende →</a>
     </div>
     <p class="trio-note" data-rv><strong>Non sai da quale partire?</strong> Mezz'ora insieme, gratis. <a href="/contatti/" data-where="home-trio">Chiedi la prima lettura&nbsp;→</a></p>
   </div>
@@ -331,74 +331,48 @@ ${contactCta({ where: 'home-cta', id: 'contatto' })}`;
 
 /* =========================================================== SERVIZI */
 export function servicesIndex() {
-  const blocks = paths.map((p) => `
-<section class="section srv" id="${p.id}" aria-labelledby="${p.id}-t">
+  const voce = ([t, sub, d, l]) => `<details><summary><span><b>${esc(t)}</b><i>${esc(sub)}</i></span></summary><p>${esc(d)}${l ? ` <a href="${l}" aria-label="Come funziona: ${esc(t)}">Come funziona&nbsp;→</a>` : ''}</p></details>`;
+  const blocks = doors.map((p, i) => `
+<section class="section porta ${i === 1 ? 'nero' : 'chiaro'}" id="${p.id}" aria-labelledby="${p.id}-t">
   <div class="wrap split">
     <div class="sticky" data-rv>
-      <p class="label tag">${esc(p.name)}</p>
-      <h2 class="h2" id="${p.id}-t">${esc(p.title)}</h2>
-      <p class="body srv-plain">${esc(p.plain)}</p>
+      <h2 class="h2" id="${p.id}-t">${esc(p.title)}<br><em>${esc(p.em)}</em></h2>
+      <p class="lead">${esc(p.text)}</p>
     </div>
     <div data-rv>
-      <h3 class="srv-h">Cosa faccio, in concreto</h3>
-      <div class="items">${p.parts.map(([t, d, l]) => `<div><h4>${l ? `<a href="${l}">${esc(t)} <span class="arr" aria-hidden="true">→</span></a>` : esc(t)}</h4><p>${esc(d)}</p></div>`).join('')}</div>
-      <p class="srv-es"><b>Per esempio.</b> ${esc(p.example)}</p>
-      <dl class="facts">
-        <div><dt>Cosa ti resta</dt><dd>${esc(p.outputs.map((o, i) => i ? o[0].toLowerCase() + o.slice(1) : o).join(', '))}.</dd></div>
-        <div><dt>Quanto dura</dt><dd>${esc(p.time)}</dd></div>
-        <div><dt>Cosa ti chiedo</dt><dd>${esc(p.you)}</dd></div>
-      </dl>
-      <div class="actions">
-        <a class="btn btn-primary" href="/contatti/?tipo=${p.id}">${esc(p.cta)} <span class="arr" aria-hidden="true">→</span></a>
-        ${p.links.map(([l, t]) => `<a class="btn btn-ghost" href="${l}">${esc(t)}</a>`).join('')}
-      </div>
+      ${p.groups.map(([t, l]) => `${t ? `<h3 class="porta-g">${esc(t)}</h3>` : ''}<div class="faq voci">${l.map(voce).join('')}</div>`).join('')}
+      <dl class="porta-f"><div><dt>Come funziona</dt><dd>${esc(p.how)}.</dd></div><div><dt>Cosa ti resta</dt><dd>${esc(p.keep)}.</dd></div></dl>
+      <a class="btn btn-primary" href="/contatti/?tipo=${p.id}">${esc(p.cta)} <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>`).join('');
 
   const body = `
 <section class="page-hero nero" aria-labelledby="h1">
-  ${orbs([['indigo','oh-1',0.4],['cyan','oh-2',0.2],['pink','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Servizi', '/servizi/']])}
-    <h1 class="h1" id="h1" data-rv>Tre percorsi, <em>un solo referente.</em></h1>
-    <p class="lead" data-rv style="--d:100ms">Strategia, identità e strumenti, gestione nel tempo. Puoi prendere un solo servizio o farli lavorare insieme: parli sempre con me.</p>
-    <h2 class="guida-h" id="guida-t">Se dici così, parti da qui</h2>
-    <ul class="guida-l" aria-labelledby="guida-t">${guide.map(([q, t, l, im]) => `<li><a href="${l}">${im ? `<img class="g-ico" src="/assets/media/${im.replace('rigato-', 'rigato-mini-')}.webp" width="240" height="216" alt="" loading="lazy" decoding="async">` : `<i class="g-ico g-cur">${mark(44)}</i>`}<span>${esc(q)}</span><b>${esc(t)} <span class="arr" aria-hidden="true">→</span></b></a></li>`).join('')}</ul>
-  </div>
-</section>
-<section class="section tutto" id="tutto" aria-labelledby="tutto-t">
-  <div class="wrap">
-    <div class="section-head" data-rv>
-      <h2 class="h2" id="tutto-t">Tutta la comunicazione,<br><em>una regia sola.</em></h2>
-      <p class="lead">Dal nome all'insegna, dal sito al post di domani. Le parti creative le seguo io. Per stampa, allestimenti e lavorazioni particolari scelgo i fornitori e li coordino: tu parli sempre con me.</p>
-    </div>
-    <div class="tutto-g">${everything.map(([t, l], i) => `<div data-rv style="--d:${(i % 3) * 70}ms"><h3>${esc(t)}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
-    <p class="body tutto-n" data-rv>Non ti serve tutto, e non subito. Nella prima conversazione capiamo da dove partire e cosa lasciare fuori.</p>
+    <h1 class="h1" id="h1" data-rv>Di cosa <em>hai bisogno?</em></h1>
+    <p class="lead" data-rv style="--d:100ms">Scegli la frase che ti somiglia. Parli sempre con me.</p>
+    <ul class="porte">${doors.map((p, i) => `<li data-rv style="--d:${i * 80}ms"><a href="#${p.id}"><picture><source media="(min-width:900px)" srcset="/assets/media/rigato-${p.img}.webp"><img src="/assets/media/rigato-mini-${p.img}.webp" width="240" height="216" alt="" decoding="async"></picture><b>${esc(p.quote)}</b><span>${esc(p.title.slice(0, -1))} <span class="arr" aria-hidden="true">→</span></span></a></li>`).join('')}</ul>
   </div>
 </section>
 ${blocks}
-<section class="section has-orbs" aria-labelledby="mod-t">
-  ${orbs([['cyan','os-l',0.2]])}
+<section class="section nero" aria-labelledby="mod-t">
   <div class="wrap">
     <div class="section-head" data-rv>
-      <p class="label tag" style="--t:var(--mint)">Come si lavora</p>
-      <h2 class="h2" id="mod-t">Tre modi di iniziare,<br><em>senza sorprese.</em></h2>
-      <p class="lead">Dopo la prima conversazione ricevi una proposta scritta: cosa faccio, in quanto tempo, quanto costa. Se qualcosa secondo me non ti serve, te lo dico invece di metterlo dentro.</p>
+      <h2 class="h2" id="mod-t">Quattro passi,<br><em>sempre gli stessi.</em></h2>
     </div>
-    ${modelsHtml}
+    <ol class="passi" data-rv>${route.map(([t, d], i) => `<li><span aria-hidden="true">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
   </div>
 </section>
-<section class="section has-orbs" aria-labelledby="faq-t">
-  ${orbs([['pink','os-r',0.3]])}
+<section class="section chiaro" aria-labelledby="faq-t">
   <div class="wrap split">
-    <div class="sticky" data-rv><p class="label tag" style="--t:var(--cyan)">Domande frequenti</p><h2 class="h2" id="faq-t">Risposte<br><em>senza giri di parole.</em></h2></div>
+    <div class="sticky" data-rv><h2 class="h2" id="faq-t">Risposte<br><em>senza giri di parole.</em></h2></div>
     <div data-rv>${faqHtml(faqGeneral)}</div>
   </div>
 </section>
-${storySection}
 
-${contactCta({ where: 'servizi-cta', title: 'Non sai da quale<br><em>percorso partire?</em>', text: 'È normale. Raccontami la situazione: nella prima conversazione capiamo insieme da dove conviene iniziare.' })}`;
+${contactCta({ where: 'servizi-cta', title: 'Nessuna delle tre?<br><em>Raccontamela tu.</em>', text: 'Scrivimi due righe sulla tua situazione: nella prima mezz\'ora, gratuita, capiamo insieme da dove conviene partire.' })}`;
 
   return page({
     path: '/servizi/', current: '/servizi/',
@@ -983,7 +957,7 @@ export function businesses() {
     ['Posizionamento', 'Cosa vi distingue, messo per iscritto.', '/servizi/strategie-marketing/'],
     ['Identità e materiali', 'Logo, brochure, cataloghi, presentazioni.', '/servizi/#identita'],
     ['Sito web', 'Spiega chi siete. Porta richieste.', '/servizi/sito-web/'],
-    ['Regia continuativa', 'Un referente, tutto l\'anno.', '/servizi/#regia'],
+    ['Ogni mese', 'Un referente, tutto l\'anno.', '/servizi/#regia'],
   ];
   const works = [
     [fl, 'Marchio e logotipo.', '/lavori/'],

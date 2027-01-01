@@ -185,18 +185,17 @@ console.log('telefono con animazioni attive');
     return [...found];
   });
   if (overlaps.length) fail('blocchi sovrapposti su telefono: ' + overlaps.join(' | ')); else ok('nessun blocco sovrapposto scorrendo la home');
-  // "Perché nel tempo": sezione normale; al passaggio i pallini si accendono in sequenza
+  // Servizi: tre porte che portano alla sezione giusta, voci chiuse che si aprono
   await mp.goto(base + '/servizi/', { waitUntil: 'networkidle' });
-  const dots = await mp.evaluate(async () => {
-    const st = document.querySelector('.story'), list = st.querySelector('.story-list');
-    const tall = st.offsetHeight / innerHeight;
-    list.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 2000));
-    const lit = [...list.querySelectorAll('.sdot')].filter((d) => getComputedStyle(d, '::before').backgroundColor !== 'rgba(0, 0, 0, 0)').length;
-    return { tall, lit, n: list.children.length, play: list.classList.contains('play') };
+  const porte = await mp.evaluate(() => {
+    const a = [...document.querySelectorAll('.porte a')], d = [...document.querySelectorAll('.voci details')];
+    const rotte = a.filter((x) => !document.querySelector(x.getAttribute('href'))).length, aperte = d.filter((x) => x.open).length;
+    d.forEach((x) => x.querySelector('summary').click());
+    const mute = d.filter((x) => !x.open || x.querySelector('p').offsetHeight < 20).length;
+    return { n: a.length, rotte, voci: d.length, aperte, mute, largo: document.documentElement.scrollWidth - innerWidth, basse: d.filter((x) => x.querySelector('summary').offsetHeight < 44).length };
   });
-  if (dots.tall > 1.6) fail(`"Perché nel tempo" è ancora fissata o troppo alta: ${dots.tall.toFixed(2)} schermate`);
-  else if (!dots.play || dots.lit !== dots.n) fail(`"Perché nel tempo": pallini accesi ${dots.lit}/${dots.n}`);
-  else ok(`"Perché nel tempo": ${dots.lit}/${dots.n} pallini accesi al passaggio, nessuno scorrimento bloccato`);
+  if (porte.n !== 3 || porte.rotte || porte.aperte || porte.mute || porte.basse || porte.largo > 0) fail('servizi, porte e voci: ' + JSON.stringify(porte));
+  else ok(`servizi: 3 porte, ${porte.voci} voci chiuse che si aprono tutte`);
 
   await mp.goto(base + '/', { waitUntil: 'networkidle' });
   // Metodo: una schermata sola, cinque fasi raggiungibili, nessun titolo tagliato

@@ -68,7 +68,7 @@ export const paths = [
   {
     id: 'identita',
     key: 'B',
-    name: 'Identità e strumenti',
+    name: 'Immagine e strumenti',
     title: 'Brand, sito, foto e video',
     problem: 'Logo, sito e materiali sono stati fatti in momenti diversi da persone diverse, e si vede.',
     who: 'Attività che aprono, cambiano pelle o hanno un sito e un\'immagine che non le rappresentano più.',
@@ -94,7 +94,7 @@ export const paths = [
   {
     id: 'regia',
     key: 'C',
-    name: 'Regia continuativa',
+    name: 'Ogni mese',
     title: 'Marketing e comunicazione nel tempo',
     problem: 'I social li aggiorna chi ha cinque minuti, le campagne partono all\'ultimo e nessuno tiene il filo.',
     who: 'Aziende e locali senza un ufficio marketing interno, che vogliono un referente unico.',
@@ -122,27 +122,58 @@ export const paths = [
   },
 ];
 
-// Tutto quello che serve alla comunicazione: elenco completo, per area.
-export const everything = [
-  ['Strategia', ['Analisi e posizionamento', 'Nome e messaggi', 'Tono di voce', 'Piano di comunicazione']],
-  ['Identità', ['Logo e marchio', 'Colori e caratteri', 'Linee guida', 'Packaging ed etichette']],
-  ['Web', ['Sito', 'Testi', 'Pagine per le campagne', 'Scheda Google']],
-  ['Immagini', ['Foto', 'Video brevi', 'Video istituzionali', 'Grafiche animate']],
-  ['Stampa e spazi', ['Brochure e cataloghi', 'Menu e biglietti', 'Insegne e vetrine', 'Allestimenti']],
-  ['Ogni mese', ['Social', 'Newsletter', 'Google Ads', 'Annunci social', 'Eventi e lanci']],
+// Pagina Servizi: tre porte. Il cliente riconosce la sua situazione, le voci stanno dentro.
+// Ogni voce: [titolo, cosa contiene (si legge da chiusa), dettaglio (si legge aperta), pagina].
+export const doors = [
+  {
+    id: 'direzione', img: 'strategie', quote: 'Non so da dove partire.', title: 'Direzione.', em: 'Prima si decide.',
+    text: 'Guardo la tua azienda da fuori e ti dico cosa vale la pena comunicare, a chi e con quali priorità.',
+    how: 'Progetto breve, da tre a sei settimane', keep: 'Una direzione scritta, da usare con me o con chiunque altro', cta: 'Parliamo della tua direzione',
+    groups: [['', [
+      ['Analisi e posizionamento', 'Settore, concorrenti, clienti', 'Studio chi hai intorno e chi ti sceglie. Ne esce una frase chiara che dice perché scegliere te e non un altro.', '/servizi/strategie-marketing/'],
+      ['Nome e messaggi', 'Cosa dire per primo', 'Il nome, se serve trovarlo o cambiarlo, e le poche cose che i clienti devono ricordare di te.'],
+      ['Tono di voce', 'Come parli ai clienti', 'Poche regole semplici, con esempi pronti da copiare.'],
+      ['Piano di comunicazione', 'Canali, tempi, budget', 'Quali canali usare, in che ordine e con quale budget. E quali lasciare perdere.'],
+    ]]],
+  },
+  {
+    id: 'identita', img: 'identita', quote: 'Devo sistemare o rifare.', title: 'Immagine e strumenti.', em: 'Tutto quello che si vede.',
+    text: 'Puoi chiedermi un pezzo solo o rifare tutto insieme. Parto da quello che hai già e tengo ciò che funziona.',
+    how: 'Progetto con inizio, fine e consegne scritte', keep: 'Tutto tuo: file, foto, video e accessi al sito', cta: 'Raccontami cosa ti serve',
+    groups: [['', [
+      ['Identità', 'Logo, linee guida, packaging', 'Logo e marchio, colori, caratteri e regole semplici per usarli sempre allo stesso modo. Anche su packaging ed etichette.', '/servizi/identita-visiva/'],
+      ['Sito web', 'Grafica, testi, scheda Google', 'Su WordPress, così lo aggiorni anche tu. Comprende struttura, testi e grafica. Se servono, anche pagine per le campagne e scheda Google.', '/servizi/sito-web/'],
+      ['Foto e video', 'Prodotti, ambienti, persone', 'Vengo da te e riprendo quello che fai. Foto, video brevi, video istituzionali e grafiche animate.', '/servizi/content-creator/'],
+      ['Stampa e spazi', 'Brochure, menu, insegne', 'Brochure, cataloghi, menu, biglietti, insegne, vetrine e allestimenti. Scelgo i fornitori e li coordino io.'],
+    ]]],
+  },
+  {
+    id: 'regia', img: 'social', quote: 'Devo farmi trovare, sempre.', title: 'Ogni mese.', em: 'Tu approvi, il resto va avanti.',
+    text: 'È come avere un responsabile della comunicazione senza assumerlo. Si parte da una base e si aggiunge solo quello che serve.',
+    how: 'Mese per mese, si può interrompere quando vuoi', keep: 'Un calendario condiviso e un riepilogo semplice', cta: 'Parliamo di una collaborazione',
+    groups: [['La base, sempre compresa', [
+      ['Piano del mese', 'Un calendario da approvare', 'Vedi prima cosa esce, quando e perché. Ti bastano pochi minuti.'],
+      ['Social', 'Instagram e Facebook', 'Preparo post, storie e testi, e li pubblico. Tengo d\'occhio i messaggi.', '/servizi/social-media-manager/'],
+      ['Riepilogo', 'Cosa ha funzionato', 'Ogni mese una pagina: cosa ha funzionato, cosa no e cosa cambiamo.'],
+    ]], ['Si aggiunge quando serve', [
+      ['Google Ads', 'Per chi ti sta cercando', 'Ti fai trovare da chi cerca proprio quello che offri, nella tua zona. Il budget lo decidiamo insieme.'],
+      ['Annunci social', 'Per chi non ti conosce', 'Annunci su Instagram e Facebook, per farti conoscere da chi non ti cerca ancora.'],
+      ['Newsletter', 'Per chi è già cliente', 'Una mail a chi ti conosce già, per farlo tornare.'],
+      ['Eventi e lanci', 'Per un momento preciso', 'Un\'apertura, una serata, un prodotto nuovo: idea, materiali e comunicazione prima, durante e dopo.'],
+    ]]],
+  },
 ];
+
+// Il percorso, uguale per tutti.
+export const route = [
+  ['Mezz\'ora insieme', 'Gratis, di persona o in videochiamata. Mi racconti il problema, ti dico cosa vedo.'],
+  ['Una pagina di proposta', 'Cosa faccio, in quanto tempo, quanto costa. I costi dei fornitori sono indicati a parte.'],
+  ['Un solo referente', 'Tu approvi in pochi minuti. Il resto lo seguo io, fornitori compresi.'],
+  ['Un riepilogo semplice', 'A fine progetto, oppure ogni mese: cosa ha funzionato e cosa cambiamo.'],
+];
+
 // Home: la stessa lista, in una frase sola.
 export const everythingShort = ['Logo', 'sito', 'testi', 'foto', 'video', 'social', 'newsletter', 'campagne', 'Google Ads', 'menu', 'brochure', 'insegne', 'packaging', 'eventi'];
-
-// "Se dici così, parti da qui": frasi del cliente → pagina giusta.
-export const guide = [
-  ['"Non so cosa ci distingue dagli altri"', 'Strategia', '/servizi/strategie-marketing/', 'rigato-strategie'],
-  ['"Logo e materiali sembrano di tre aziende diverse"', 'Identità visiva', '/servizi/identita-visiva/', 'rigato-identita'],
-  ['"Il sito è vecchio e da telefono si legge male"', 'Sito web', '/servizi/sito-web/', 'rigato-sito'],
-  ['"Dal vivo siamo belli, in foto no"', 'Foto e video', '/servizi/content-creator/', 'rigato-foto'],
-  ['"Sui social pubblichiamo quando capita"', 'Social e regia mensile', '/servizi/social-media-manager/', 'rigato-social'],
-  ['"Non lo so, so solo che così non va"', 'Prima lettura gratuita', '/contatti/'],
-];
 
 // Tre modi di iniziare.
 export const models = [
