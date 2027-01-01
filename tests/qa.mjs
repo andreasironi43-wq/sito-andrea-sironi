@@ -12,7 +12,7 @@ const AXE = process.env.AXE && existsSync(process.env.AXE) ? readFileSync(proces
 
 import { site as SITE_CFG } from '../_src/content.mjs';
 const SITE = SITE_CFG.url;
-const PAGES = ['/', '/servizi/', '/servizi/strategie-marketing/', '/servizi/sito-web/', '/servizi/content-creator/',
+const PAGES = ['/', '/servizi/', '/servizi/strategie-marketing/', '/servizi/identita-visiva/', '/servizi/sito-web/', '/servizi/content-creator/',
   '/servizi/social-media-manager/', ...(SITE_CFG.showClients ? ['/lavori/', '/lavori/carlambroeus/', '/lavori/brut-merate/', '/lavori/p-stop/'] : []),
   '/chi-sono/', '/ristoranti/', '/pmi/', '/contatti/', '/privacy-policy/', '/cookie-policy/', '/404.html',
   '/ristoranti/check-up/', '/ristoranti/check-up/grazie/'];

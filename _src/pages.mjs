@@ -1,4 +1,4 @@
-import { site, paths, models, method, services, projects, faqGeneral } from './content.mjs';
+import { site, paths, guide, models, method, services, projects, faqGeneral } from './content.mjs';
 import { page, picture, esc, contactCta, quickContacts, personLd, art, cursor, cursor3d } from './layout.mjs';
 
 const U = site.url;
@@ -205,9 +205,9 @@ export function home() {
     </div>
     <div class="trio">${paths.map((p, i) => `<a class="glass trio-card ${['chiaro', 'blu', 'nero'][i]}" href="/servizi/#${p.id}" style="--c:${['#4C9DFF', 'var(--indigo)', 'var(--purple)'][i]};--d:${i * 90}ms" data-rv>
       ${art(`serie-${p.id}`, 1200, 864, 'trio-img', '(min-width:900px) 32vw, 92vw')}
-      <span class="label">${esc(p.title)}</span>
-      <h3>${esc(p.name)}</h3>
-      <p>${esc(p.problem)}</p>
+      <span class="label">${esc(p.name)}</span>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.short)}</p>
       <span class="more">Cosa comprende <span class="arr" aria-hidden="true">→</span></span>
     </a>`).join('')}</div>
     <p class="trio-note" data-rv><strong>Non sai da quale partire?</strong> Mezz'ora insieme, gratis. <a href="/contatti/" data-where="home-trio">Chiedi la prima lettura&nbsp;→</a></p>
@@ -327,28 +327,26 @@ ${contactCta({ where: 'home-cta', id: 'contatto' })}`;
 /* =========================================================== SERVIZI */
 export function servicesIndex() {
   const blocks = paths.map((p) => `
-<section class="section has-orbs" id="${p.id}" aria-labelledby="${p.id}-t">
-  ${orbs([['purple','os-r',0.45]])}
+<section class="section srv" id="${p.id}" aria-labelledby="${p.id}-t">
   <div class="wrap split">
     <div class="sticky" data-rv>
-      <p class="label tag" style="--t:${color(p.color)}">Percorso ${p.key}</p>
-      <h2 class="h2" id="${p.id}-t">${esc(p.name)}<br><em>${esc(p.title.toLowerCase())}.</em></h2>
-      <p class="body" style="margin-top:20px">${esc(p.goal)}</p>
-      <div class="actions" style="margin-top:28px">
-        <a class="btn btn-ghost" href="${p.link}">${esc(p.linkLabel)} <span class="arr" aria-hidden="true">→</span></a>
-        ${p.link2 ? `<a class="btn btn-ghost" href="${p.link2}">${esc(p.link2Label)} <span class="arr" aria-hidden="true">→</span></a>` : ''}
-      </div>
+      <p class="label tag">${esc(p.name)}</p>
+      <h2 class="h2" id="${p.id}-t">${esc(p.title)}</h2>
+      <p class="body srv-plain">${esc(p.plain)}</p>
     </div>
-    <div data-rv style="--c:${color(p.color)}">
+    <div data-rv>
+      <h3 class="srv-h">Cosa faccio, in concreto</h3>
+      <div class="items">${p.parts.map(([t, d, l]) => `<div><h4>${l ? `<a href="${l}">${esc(t)} <span class="arr" aria-hidden="true">→</span></a>` : esc(t)}</h4><p>${esc(d)}</p></div>`).join('')}</div>
+      <p class="srv-es"><b>Per esempio.</b> ${esc(p.example)}</p>
       <dl class="facts">
-        <div><dt class="label">Il problema</dt><dd>${esc(p.problem)}</dd></div>
-        <div><dt class="label">Per chi</dt><dd>${esc(p.who)}</dd></div>
-        <div><dt class="label">Obiettivo</dt><dd>${esc(p.goal)}</dd></div>
-        <div><dt class="label">Cosa comprende</dt><dd>${p.includes.map(esc).join(' · ')}</dd></div>
-        <div><dt class="label">Cosa ricevi</dt><dd>${p.outputs.map(esc).join(' · ')}</dd></div>
-        <div><dt class="label">Come</dt><dd>${esc(p.mode)}</dd></div>
+        <div><dt>Cosa ti resta</dt><dd>${esc(p.outputs.map((o, i) => i ? o[0].toLowerCase() + o.slice(1) : o).join(', '))}.</dd></div>
+        <div><dt>Quanto dura</dt><dd>${esc(p.time)}</dd></div>
+        <div><dt>Cosa ti chiedo</dt><dd>${esc(p.you)}</dd></div>
       </dl>
-      <p style="margin-top:24px"><a class="link" href="/contatti/?tipo=${p.id}">${esc(p.cta)} →</a></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/contatti/?tipo=${p.id}">${esc(p.cta)} <span class="arr" aria-hidden="true">→</span></a>
+        ${p.links.map(([l, t]) => `<a class="btn btn-ghost" href="${l}">${esc(t)}</a>`).join('')}
+      </div>
     </div>
   </div>
 </section>`).join('');
@@ -359,9 +357,9 @@ export function servicesIndex() {
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Servizi', '/servizi/']])}
     <h1 class="h1" id="h1" data-rv>Tre percorsi, <em>un solo referente.</em></h1>
-    <p class="lead" data-rv style="--d:100ms">Non serve sapere come si chiamano le cose. Guarda quale problema assomiglia di più al tuo: da lì si parte. Si può entrare da qualsiasi percorso, e spesso uno porta all'altro.</p>
-    <h2 class="sr-only">I tre percorsi</h2>
-    <div class="paths" style="margin-top:clamp(48px,6vw,72px)">${paths.map((p) => pathCard(p)).join('')}</div>
+    <p class="lead" data-rv style="--d:100ms">Strategia, identità e strumenti, gestione nel tempo. Puoi prendere un solo servizio o farli lavorare insieme: parli sempre con me.</p>
+    <h2 class="guida-h" id="guida-t">Se dici così, parti da qui</h2>
+    <ul class="guida-l" aria-labelledby="guida-t">${guide.map(([q, t, l]) => `<li><a href="${l}"><span>${esc(q)}</span><b>${esc(t)} <span class="arr" aria-hidden="true">→</span></b></a></li>`).join('')}</ul>
   </div>
 </section>
 ${blocks}
@@ -435,6 +433,14 @@ export function servicePage(slug) {
       <p class="label" style="margin:40px 0 8px">Cosa ricevi</p>
       <ul class="outputs" style="--c:${color(p.color)}">${s.outputs.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
     </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-t">
+  <div class="wrap">
+    <div class="section-head" data-rv><p class="label tag">Come si svolge</p><h2 class="h2" id="how-t">Dall'inizio<br><em>alla consegna.</em></h2></div>
+    <ol class="passi" data-rv>${s.steps.map(([t, d], i) => `<li><span aria-hidden="true">${i + 1}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
+    <p class="fuori" data-rv><b>Cosa non è compreso.</b> ${esc(s.out)}</p>
   </div>
 </section>
 
