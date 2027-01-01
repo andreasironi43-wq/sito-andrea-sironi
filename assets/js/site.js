@@ -186,38 +186,152 @@
 
   }
 
-  /* ---------- apertura: le trombe si girano nella stessa direzione ----------
-     Una volta al caricamento, poi di nuovo se torni in cima. Senza movimento resta l'immagine finale. */
-  var film = document.querySelector('.hero-film');
-  if (film) (function () {
-    var still = function () { film.poster = film.getAttribute('data-end'); film.removeAttribute('preload'); film.innerHTML = ''; film.load(); };
-    if (!motion || !('IntersectionObserver' in window)) { still(); return; }
-    var gone = true, t;
-    new IntersectionObserver(function (en) {
-      var v = en[0].intersectionRatio;
-      if (v > 0.5 && gone) {
-        gone = false; film.currentTime = 0; clearTimeout(t);
-        t = setTimeout(function () { var p = film.play(); if (p && p.catch) p.catch(function (e) { if (e.name === 'NotAllowedError') still(); }); }, 250);
-      } else if (v === 0) gone = true;
-    }, { threshold: [0, 0.55] }).observe(film);
+  /* ---------- il cursore in 3D ----------
+     Una piccola scena WebGL scritta a mano: 1.564 triangoli (assets/media/cursore.bin, da _src/render3d)
+     illuminati da un'immagine (matcap). Nessuna libreria. Senza WebGL si disegna la sagoma piatta. */
+  var D2R = Math.PI / 180, TIP = [-0.95, 1.82, 0], FIT = 1 / 2.55, CAM = 9, cur3d = [];
+  function rot(y, p, r) { // Ry · Rx · Rz, in colonne
+    var cy = Math.cos(y), sy = Math.sin(y), cp = Math.cos(p), sp = Math.sin(p), cr = Math.cos(r), sr = Math.sin(r);
+    return [cy * cr + sy * sp * sr, cp * sr, -sy * cr + cy * sp * sr, -cy * sr + sy * sp * cr, cp * cr, sy * sr + cy * sp * cr, sy * cp, -sp, cy * cp];
+  }
+  function project(m, v) {
+    var x = m[0] * v[0] + m[3] * v[1] + m[6] * v[2], y = m[1] * v[0] + m[4] * v[1] + m[7] * v[2], z = m[2] * v[0] + m[5] * v[1] + m[8] * v[2];
+    var s = CAM / (CAM - z) * FIT; return [x * s, y * s];
+  }
+  function Cursor3D(cv, skin) {
+    var size = 0, gl = null, pr, n = 0, ready = false, self = this, dark = skin === 'bianco';
+    this.cv = cv; this.pose = [0.5, -0.42, 0.06]; this.last = '';
+    this.tip = function (pose) { var t = project(rot.apply(null, pose), TIP), c = cv.clientWidth; return [(t[0] * 0.5 + 0.5) * c, (0.5 - t[1] * 0.5) * c]; };
+    this.draw = function (pose) {
+      this.pose = pose;
+      var c = cv.clientWidth, px = Math.round(c * Math.min(2, window.devicePixelRatio || 1));
+      if (!px) return;
+      if (px !== size) { size = cv.width = cv.height = px; this.last = ''; }
+      var key = pose[0].toFixed(3) + pose[1].toFixed(3) + pose[2].toFixed(3) + ready; if (key === this.last) return; this.last = key;
+      var m = rot.apply(null, pose);
+      if (gl) {
+        if (!ready) return;
+        gl.viewport(0, 0, px, px); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniformMatrix3fv(pr.m, false, m); gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0);
+      } else {
+        var g = cv.getContext('2d'); if (!g) return;
+        g.clearRect(0, 0, px, px); g.beginPath();
+        [[0, 0], [0, -17], [3.9, -13.3], [6.5, -19.3], [9.3, -18.1], [6.75, -12.2], [12.1, -12.2]].forEach(function (p, i) {
+          var q = project(m, [(p[0] - 5) * 0.2, (p[1] + 9.5) * 0.2, 0]); g[i ? 'lineTo' : 'moveTo']((q[0] * 0.5 + 0.5) * px, (0.5 - q[1] * 0.5) * px);
+        });
+        g.closePath(); g.lineJoin = 'round'; g.lineWidth = px * 0.03; g.fillStyle = g.strokeStyle = dark ? '#fff' : '#1230FF'; g.fill(); g.stroke();
+      }
+    };
+    try { gl = window.fetch && cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    if (!gl) return;
+    var sh = function (t, src) { var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    var setup = function () {
+      var p = gl.createProgram();
+      gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec3 p,n;uniform mat3 m;varying vec3 N,P;void main(){vec3 q=m*(p*2.4);N=m*n;P=q;float w=(' + CAM.toFixed(1) + '-q.z)/' + CAM.toFixed(1) + ';gl_Position=vec4(q.xy*' + FIT.toFixed(5) + ',-q.z*.2*w,w);}'));
+      gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec3 N,P;uniform sampler2D t;void main(){vec3 n=normalize(normalize(N)+vec3(P.xy*.27,0.));gl_FragColor=vec4(texture2D(t,n.xy*.49+.5).rgb,1.);}'));
+      gl.linkProgram(p); gl.useProgram(p); pr = { m: gl.getUniformLocation(p, 'm') };
+      gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
+      var img = new Image();
+      Promise.all([
+        fetch('/assets/media/cursore.bin').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }),
+        new Promise(function (ok, no) { img.onload = ok; img.onerror = no; img.src = '/assets/media/cursore-' + skin + '.webp'; })
+      ]).then(function (a) {
+        var h = new Uint32Array(a[0], 0, 2), nv = h[0], vb = new Int16Array(a[0], 8, nv * 6), ib = new Uint16Array(a[0], 8 + nv * 12, h[1]); n = h[1];
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, vb, gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ib, gl.STATIC_DRAW);
+        [['p', 0], ['n', 6]].forEach(function (q) { var l = gl.getAttribLocation(p, q[0]); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.SHORT, true, 12, q[1]); });
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+        [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
+        ready = true; self.last = ''; self.draw(self.pose); cv.classList.add('ok');
+      }).catch(function () { cv.classList.add('ko'); });
+    };
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); ready = false; });
+    cv.addEventListener('webglcontextrestored', setup);
+    setup();
+  }
+  // verso dove guarda chi visita: puntatore su computer, dito e scorrimento su telefono
+  var lookAt = { x: 0, y: 0, s: 0 }, lastY = window.scrollY;
+  window.addEventListener('pointermove', function (e) { lookAt.x = e.clientX / window.innerWidth * 2 - 1; lookAt.y = e.clientY / window.innerHeight * 2 - 1; }, { passive: true });
+  window.addEventListener('scroll', function () { lookAt.s = Math.max(-1, Math.min(1, lookAt.s + (window.scrollY - lastY) * 0.006)); lastY = window.scrollY; }, { passive: true });
+  function whileVisible(el, fn) { // fn(ms) a ogni fotogramma, solo se el è sullo schermo
+    var on = false, id = 0, loop = function (t) { if (!on) return; fn(t); id = requestAnimationFrame(loop); };
+    new IntersectionObserver(function (en) { var v = en[en.length - 1].isIntersecting; if (v === on) return; on = v; cancelAnimationFrame(id); if (on) id = requestAnimationFrame(loop); }, { rootMargin: '10% 0px' }).observe(el);
+  }
+
+  /* Apertura: "direzione" è storta, il cursore la prende e la raddrizza. Un tocco sulla parola la storta di nuovo. */
+  var cz = document.querySelector('[data-cz]');
+  if (cz) (function () {
+    var inn = cz.querySelector('.cz-in'), h1 = cz.querySelector('.cz-h'), box = cz.querySelector('.cz-box'), stem = cz.querySelector('.cz-stem'), deg = cz.querySelector('.cz-deg'), tag = cz.querySelector('.cz-tag');
+    var c3 = new Cursor3D(cz.querySelector('.cz-cur'), 'blu'), REST = [0.5, -0.42, 0.06], START = 9;
+    var ang = START, pos = null, pv = null, pose = REST.slice(), seg = [], t0 = 0, lastDeg = '', drop = null;
+    function handle(a) { // punta della maniglia, con la parola ruotata di a gradi attorno al bordo sinistro
+      var ox = h1.offsetLeft + box.offsetLeft, oy = h1.offsetTop + box.offsetTop, h = box.offsetHeight, x = stem.offsetLeft, y = h / 2 + stem.offsetHeight, r = a * D2R;
+      return [ox + x * Math.cos(r) - y * Math.sin(r), oy + h / 2 + x * Math.sin(r) + y * Math.cos(r)];
+    }
+    function setAng(a) {
+      ang = a; box.style.transform = 'rotate(' + a.toFixed(2) + 'deg)';
+      var d = Math.abs(Math.round(a)) + '°'; if (d !== lastDeg) { deg.textContent = lastDeg = d; }
+    }
+    function place(p, ps) {
+      var t = c3.tip(ps); c3.draw(ps);
+      c3.cv.style.transform = 'translate3d(' + (p[0] - t[0]).toFixed(1) + 'px,' + (p[1] - t[1]).toFixed(1) + 'px,0)';
+      var w = c3.cv.clientWidth; tag.style.transform = 'translate3d(' + (p[0] + w * 0.58).toFixed(1) + 'px,' + (p[1] + w * 0.66).toFixed(1) + 'px,0)';
+    }
+    if (!motion || !('IntersectionObserver' in window)) {
+      setAng(0); cz.classList.add('pick', 'done'); var st = function () { place(handle(0), REST); }; st();
+      window.addEventListener('resize', st); if (document.fonts && document.fonts.ready) document.fonts.ready.then(st); return;
+    }
+    var out = function (k) { return 1 - Math.pow(1 - k, 3); }, io_ = function (k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+    var back = function (k) { var q = k - 1; return 1 + 2.1 * q * q * q + 1.1 * q * q; };
+    function fix(from) { // arriva, afferra, raddrizza
+      seg.push([from ? 900 : 420, function (k) { var a = from || drop, b = handle(ang), e = out(k); pos = [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e]; if (k > 0.75) cz.classList.add('pick'); }]);
+      seg.push([240, function () { pos = handle(ang); }]);
+      var a0; seg.push([950, function (k) { if (a0 === undefined) a0 = ang; setAng(a0 * (1 - back(io_(k)))); pos = handle(ang); if (k === 1) { setAng(0); cz.classList.add('done'); } }]);
+    }
+    setAng(START);
+    seg.push([350, function () { pos = null; }]); 
+    fix([window.innerWidth * 1.15, window.innerHeight * 0.95]);
+    box.addEventListener('click', function () {
+      if (seg.length) return;
+      cz.classList.remove('done', 'pick');
+      var to = (Math.random() < 0.35 ? -1 : 1) * (6 + Math.random() * 6), p0 = pos.slice();
+      seg.push([420, function (k) { setAng(to * back(k)); var e = out(k); pos = drop = [p0[0] + 46 * e, p0[1] + 54 * e]; }]);
+      seg.push([260, function () { pos = drop; }]);
+      fix(null);
+    });
+    whileVisible(cz, function (t) {
+      if (!t0) t0 = t;
+      while (seg.length) { var k = Math.min(1, (t - t0) / seg[0][0]); seg[0][1](k); if (k < 1) break; t0 = t; seg.shift(); }
+      if (!seg.length) { t0 = t; pos = handle(ang); }
+      if (!pos) return;
+      c3.cv.classList.add('go'); tag.classList.add('go');
+      var vx = pv ? pos[0] - pv[0] : 0, vy = pv ? pos[1] - pv[1] : 0; pv = pos.slice(); lookAt.s *= 0.93;
+      var lim = function (v) { return Math.max(-0.55, Math.min(0.55, v)); };
+      var goal = [REST[0] + lookAt.x * 0.34 + lim(vx * 0.03) + Math.sin(t / 1700) * 0.07, REST[1] + lookAt.y * 0.24 + lim(vy * 0.03) + lookAt.s * 0.5 + Math.cos(t / 2100) * 0.05, REST[2] - ang * D2R * 0.9];
+      for (var i = 0; i < 3; i++) pose[i] += (goal[i] - pose[i]) * 0.11;
+      place(pos, pose);
+    });
   })();
 
-  /* ---------- luce della pagina e parole che si accendono ---------- */
-  var amb = document.querySelectorAll('.amb i');
-  if (amb.length) (function () {
-    var stops = [[100, 210, 255], [76, 157, 255], [139, 124, 255], [255, 127, 168], [255, 164, 92]];
-    var dot = document.querySelector('.brand-dot'), says = [].slice.call(document.querySelectorAll('[data-scrub]'));
-    var wait = false, lastO = [];
+  /* Contatti: lo stesso cursore, bianco, guarda verso di te */
+  document.querySelectorAll('.cta-cur').forEach(function (cv) {
+    var c = new Cursor3D(cv, 'bianco'), base = [-0.5, -0.3, 0.02], pose = base.slice();
+    if (!motion || !('IntersectionObserver' in window)) { c.draw(base); window.addEventListener('resize', function () { c.draw(base); }); return; }
+    whileVisible(cv, function (t) {
+      var r = cv.getBoundingClientRect(), p = (r.top + r.height / 2) / window.innerHeight - 0.5;
+      var goal = [base[0] + lookAt.x * 0.3 + p * 1.3 + Math.sin(t / 1600) * 0.08, base[1] + lookAt.y * 0.15 - p * 0.7, base[2] + Math.sin(t / 2300) * 0.04];
+      for (var i = 0; i < 3; i++) pose[i] += (goal[i] - pose[i]) * 0.08;
+      c.draw(pose);
+    });
+  });
+
+  /* ---------- parole che si accendono ---------- */
+  var says = [].slice.call(document.querySelectorAll('[data-scrub]'));
+  if (says.length && motion) (function () {
+    var wait = false;
     function paint() {
-      wait = false;
-      var vh = window.innerHeight, y = window.scrollY, max = Math.max(1, doc.scrollHeight - vh);
-      var x = Math.min(1, Math.max(0, y / max)) * (amb.length - 1), i = Math.min(amb.length - 2, Math.floor(x)), f = x - i;
-      amb.forEach(function (el, n) {
-        var o = (n === i ? 1 - f : n === i + 1 ? f : 0).toFixed(2);
-        if (lastO[n] !== o) { lastO[n] = o; el.style.opacity = o; }
-      });
-      if (dot) dot.style.setProperty('--now', 'rgb(' + stops[i].map(function (c, k) { return Math.round(c + (stops[i + 1][k] - c) * f); }).join(',') + ')');
-      if (!motion) return;
+      wait = false; var vh = window.innerHeight;
       says.forEach(function (el) {
         var r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
         var ws = el.querySelectorAll('.w'), p = (vh * 0.86 - r.top) / (vh * 0.34 + r.height * 0.5);
@@ -225,9 +339,7 @@
       });
     }
     var ask = function () { if (!wait) { wait = true; requestAnimationFrame(paint); } };
-    window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
-    paint();
+    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask); paint();
   })();
 
   /* ---------- Metodo: cinque fasi in una schermata ----------

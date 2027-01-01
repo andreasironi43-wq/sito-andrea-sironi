@@ -14,10 +14,14 @@ export function picture({ base, alt, w, h, eager = false, high = false, sizes = 
   return `<picture data-px-img><source type="image/webp" srcset="${srcset}" sizes="${sizes}"><img src="${base}.jpg" alt="${esc(alt)}" width="${w}" height="${h}" ${load} decoding="async" sizes="${sizes}"></picture>`;
 }
 
-// Immagini 3D della serie "trombe" (sorgenti in _src/render3d). Decorative: alt vuoto.
+// Immagini 3D della serie "cursore" (sorgenti in _src/render3d). Decorative: alt vuoto.
 export const art = (name, w, h, cls = '', sizes = '100vw') => `<img class="art ${cls}" src="/assets/media/${name}.webp" srcset="/assets/media/${name}-640.webp 640w, /assets/media/${name}.webp ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`;
 
-export const mark = (size = 26) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true" focusable="false"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64D2FF"/><stop offset=".45" stop-color="#0A84FF"/><stop offset="1" stop-color="#BF5AF2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#mg)"/><path d="M14 46 26.5 16h3L42 46" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 35h17" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+// Il cursore "Andrea": piccolo nelle sezioni, in 3D (WebGL, vedi site.js) in apertura e sui contatti.
+export const cursor = (cls = '') => `<span class="cur ${cls}" aria-hidden="true"><svg viewBox="0 0 24 26" width="24" height="26"><path d="M3 2.5v18.2l4.9-4.5 3.2 7.2 3.6-1.6-3.2-7.1 6.6-.5z" fill="currentColor" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><b>Andrea</b></span>`;
+export const cursor3d = (cls = '', skin = 'blu') => `<canvas class="cur3d ${cls}" data-cur3d="${skin}" aria-hidden="true"></canvas>`;
+
+export const mark = (size = 26) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#1230FF"/><path d="M19 11v39l10.400-9.600 6.900 15.400 7.700-3.400-6.900-15.200 14.100-1.100z" fill="#fff"/></svg>`;
 
 const icons = {
   mail: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
@@ -35,7 +39,7 @@ export function quickContacts(where) {
 
 export function contactCta({ title = 'Raccontami<br><em>dove vuoi arrivare.</em>', text = 'Scrivimi due righe sul progetto. Ti propongo una prima conversazione di mezz\'ora, gratuita: ti dico cosa vedo e cosa farei.', where = 'cta', id = '' } = {}) {
   return `<section class="section"${id ? ` id="${id}"` : ''} aria-labelledby="cta-t"><div class="wrap"><div class="contact-cta" data-rv>
-  ${art('contatto', 1440, 1200, 'cta-img', '(min-width:900px) 50vw, 100vw')}
+  ${cursor3d('cta-cur', 'bianco')}
   <p class="label tag" style="--t:var(--amber)">Iniziamo</p>
   <h2 class="h2" id="cta-t">${title}</h2>
   <p class="lead">${text}</p>
@@ -129,7 +133,7 @@ export function personLd() {
 }
 
 // Pagina completa.
-export function page({ path, title, description, body, current, noindex = false, ld = [], ogImage = '/og/andrea-sironi.jpg', bodyClass = '', dockHref = '/contatti/', dockLabel = 'Raccontami il progetto', light = false, bare = null }) {
+export function page({ path, title, description, body, current, noindex = false, ld = [], ogImage = '/og/andrea-sironi.jpg', bodyClass = '', dockHref = '/contatti/', dockLabel = 'Raccontami il progetto', light = true, bare = null }) {
   const url = site.url + path;
   const graph = ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : '';
   const analytics = site.analytics === 'vercel'
@@ -144,7 +148,7 @@ export function page({ path, title, description, body, current, noindex = false,
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
-<meta name="theme-color" content="${light ? '#ffffff' : '#000000'}">
+<meta name="theme-color" content="${light ? '#F6F6F4' : '#000000'}">
 <meta name="color-scheme" content="${light ? 'light' : 'dark'}">
 <meta name="author" content="Andrea Sironi">
 <meta property="og:type" content="website">
@@ -169,7 +173,7 @@ export function page({ path, title, description, body, current, noindex = false,
 ${graph}
 ${analytics}
 </head>
-<body${bodyClass || light ? ` class="${[bodyClass, light ? 'theme-light' : ''].filter(Boolean).join(' ')}"` : ''}>
+<body${bodyClass || light ? ` class="${[bodyClass, light ? 'theme-light theme-min' : ''].filter(Boolean).join(' ')}"` : ''}>
 ${light ? '' : '<div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'}${bare ? bareHeader(bare) : header(current)}
 ${bodyClass.includes('is-case') ? '<div class="read-progress" aria-hidden="true"><i></i></div>' : ''}
 <main id="main" tabindex="-1">

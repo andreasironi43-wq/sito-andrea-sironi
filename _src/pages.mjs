@@ -1,6 +1,5 @@
 import { site, paths, models, method, services, projects, faqGeneral } from './content.mjs';
-import { spectrum } from './spectrum.mjs';
-import { page, picture, esc, contactCta, quickContacts, personLd, art } from './layout.mjs';
+import { page, picture, esc, contactCta, quickContacts, personLd, art, cursor, cursor3d } from './layout.mjs';
 
 const U = site.url;
 // Clienti visibili o no: si decide con site.showClients in content.mjs.
@@ -74,12 +73,23 @@ const problemsFull = [
 // Sfondo del Metodo: due luci per fase (colori dalla palette del sito, posizioni dal prototipo).
 // Metodo: cinque fasi. `out` è ciò che resta in mano al cliente (stesse voci dei percorsi).
 const methodSteps = [
-  { t: 'Analisi', c: '#64d2ff', p: 'Guardo come comunichi oggi, cosa fanno i concorrenti e perché i clienti scelgono te.', out: 'Un documento di analisi' },
-  { t: 'Strategia', c: '#4c9dff', p: 'Decidiamo cosa dire, a chi e in che ordine. Tutto il resto parte da qui.', out: 'Posizionamento e priorità, per iscritto' },
-  { t: 'Identità', c: '#a58bff', p: 'La direzione prende forma: come appari e come parli, ovunque ti incontrino.', out: 'Linee guida e materiali grafici' },
-  { t: 'Produzione', c: '#ff7fa8', p: 'Sito, foto, video, social e campagne nascono dalla stessa idea.', out: 'Strumenti pronti da usare' },
-  { t: 'Ottimizzazione', c: '#ffa45c', p: 'Guardiamo insieme cosa ha funzionato e correggiamo. Poi si riparte, con più informazioni.', out: 'Un report semplice da leggere' },
+  { t: 'Analisi', c: '#1230FF', p: 'Guardo come comunichi oggi, cosa fanno i concorrenti e perché i clienti scelgono te.', out: 'Un documento di analisi' },
+  { t: 'Strategia', c: '#1230FF', p: 'Decidiamo cosa dire, a chi e in che ordine. Tutto il resto parte da qui.', out: 'Posizionamento e priorità, per iscritto' },
+  { t: 'Identità', c: '#1230FF', p: 'La direzione prende forma: come appari e come parli, ovunque ti incontrino.', out: 'Linee guida e materiali grafici' },
+  { t: 'Produzione', c: '#1230FF', p: 'Sito, foto, video, social e campagne nascono dalla stessa idea.', out: 'Strumenti pronti da usare' },
+  { t: 'Ottimizzazione', c: '#1230FF', p: 'Guardiamo insieme cosa ha funzionato e correggiamo. Poi si riparte, con più informazioni.', out: 'Un report semplice da leggere' },
 ];
+
+// Le figure del Metodo: la stessa parola, una fase alla volta. Solo testo e CSS.
+const D = '<span class="dw">direzione</span>';
+const hs = '<i class="cz-hs"><u></u><u></u><u></u><u></u></i>';
+const methodArt = [
+  `<svg class="d-arc" viewBox="0 0 100 60"><path d="M8 30H94" stroke-dasharray="1.6 1.6"/><path d="M80 30a72 72 0 0 1-.9 11.400"/></svg><span class="d-st">${D}</span><span class="d-deg">9° fuori asse</span>`,
+  `<span class="d-go">${D}</span><span class="d-st">${D}</span><span class="d-line"></span>${cursor('d-cur')}`,
+  `<span class="d-sel">${D}${hs}</span><span class="d-bar"><b>Aa</b><i></i><i></i><i></i><em></em></span>${cursor('d-cur')}`,
+  `<span class="d-f f1"><s></s>${D}</span><span class="d-f f2">${D}</span><span class="d-f f3">${D}</span><span class="d-f f4">${D}</span>`,
+  `<span class="d-v v1">${D}<b>prima</b></span><span class="d-v v2">${D}<b>dopo</b>${hs}</span>${cursor('d-cur')}`,
+].map((h, i) => `<div class="art dm dm${i + 1}${i ? '' : ' on'}">${h}</div>`).join('');
 
 // Sezione Metodo (unica versione, usata in home e in Chi sono): una sola schermata, senza scorrimento bloccato.
 const methodStage = (head = '') => `<section class="method section has-orbs" id="metodo" data-method aria-label="Metodo di lavoro: cinque fasi">
@@ -87,7 +97,7 @@ const methodStage = (head = '') => `<section class="method section has-orbs" id=
   <div class="wrap">
     ${head}
     <div class="glass mt" style="--c:${methodSteps[0].c}" data-rv>
-      <div class="mt-art" aria-hidden="true">${methodSteps.map((st, i) => art(`metodo-${i + 1}`, 1080, 912, i ? '' : 'on', '(min-width:900px) 46vw, 92vw')).join('')}</div>
+      <div class="mt-art" aria-hidden="true">${methodArt}</div>
       <div class="mt-nav" role="group" aria-label="Fasi del metodo">${methodSteps.map((st, i) => `<button type="button" aria-label="Fase ${i + 1}: ${st.t}"${i ? '' : ' aria-current="step"'}><i aria-hidden="true"></i><span aria-hidden="true">${st.t}</span></button>`).join('')}</div>
       <ol class="mt-steps">${methodSteps.map((st, i) => `<li class="mt-step${i ? '' : ' on'}" data-c="${st.c}" style="--c:${st.c}">
         <h3>${st.t}</h3>
@@ -155,49 +165,34 @@ const storySection = `<section class="story" id="perche" aria-labelledby="band-t
 </section>`;
 
 // Titolo le cui parole si accendono con lo scorrimento.
-// Con `tint` ogni parola prende il suo tratto di spettro (vale anche su iPhone, dove lo sfondo fisso non c'è).
-const scrub = (t, tint) => t.split(' ').map((w, i, all) => `<span class="w"${tint ? ` style="--g1:${spectrum((i / all.length) * 0.85)};--g2:${spectrum(((i + 1) / all.length) * 0.85)}"` : ''}>${esc(w)}</span>`).join(' ');
+const scrub = (t) => t.split(' ').map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
 
 export function home() {
   const body = `
-<section class="hero hx" aria-labelledby="h1">
-  ${orbs([['indigo', 'o-a', 0.45], ['blue', 'o-b', 0.25], ['pink', 'o-c', 0.6], ['cyan', 'o-d', 0.15]])}
-  <div class="wrap hx-grid">
-    <div class="hx-text" data-px="-0.1">
-      <p class="label" data-rv><span class="dot" aria-hidden="true"></span>Art director e marketing strategist · ${site.city}, Brianza</p>
-      <h1 class="display" id="h1" data-rv style="--d:80ms">Do una direzione alla comunicazione della tua azienda. <span class="grad">Poi la realizzo.</span></h1>
-      <p class="lead" data-rv style="--d:160ms">Sono Andrea Sironi. Aiuto PMI, ristoranti e hotel a decidere <strong>cosa dire, a chi e con quali priorità</strong> — e lo traduco in identità, contenuti, sito e campagne. La stessa persona dalla strategia all'ultimo post.</p>
-      <div class="actions" data-rv style="--d:240ms">
+<section class="hero cz" aria-labelledby="h1" data-cz>
+  <div class="wrap cz-in">
+    <p class="cz-top">Art director e marketing strategist · ${site.city}, Brianza</p>
+    <h1 class="cz-h" id="h1"><span class="cz-a">Do una</span> <span class="cz-box"><span class="cz-word">direzione</span><i class="cz-hs" aria-hidden="true"><u></u><u></u><u></u><u></u></i><span class="cz-stem" aria-hidden="true"></span><span class="cz-deg" aria-hidden="true">0°</span></span></h1>
+    ${cursor3d('cz-cur')}<span class="cz-tag" aria-hidden="true">Andrea</span>
+    <div class="cz-foot">
+      <p class="cz-b">Poi la realizzo.</p>
+      <p class="cz-p">Decido con PMI, ristoranti e hotel <strong>cosa dire, a chi e con quali priorità</strong>. Poi lo trasformo in identità, sito, contenuti e campagne.</p>
+      <div class="actions">
         <a class="btn btn-primary" href="/contatti/">Raccontami il progetto <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-glass" href="/servizi/">Come lavoro</a>
+        <a class="btn btn-ghost" href="/servizi/">Come lavoro</a>
       </div>
-      <p class="reassure" data-rv style="--d:280ms"><span class="dot" aria-hidden="true"></span>La prima conversazione è gratuita e non impegna. Parli direttamente con me.</p>
     </div>
-    <div class="hx-scene"><video class="hero-film" width="880" height="880" muted playsinline preload="auto" poster="/assets/media/apertura-inizio.webp" data-end="/assets/media/apertura-fine.webp" aria-hidden="true"><source src="/assets/media/apertura.mp4" type="video/mp4"></video></div>
-    <dl class="proof glass-lite" data-rv style="--d:320ms">
-      <div><dt class="label">Formazione</dt><dd>NABA Milano, Art Direction &amp; Graphic Design</dd></div>
-      ${SC ? `<div><dt class="label">Ha lavorato con</dt><dd>${cases.map((c) => `<a href="/lavori/${c.slug}/">${esc(c.short)}</a>`).join(', ')}, AL.SIL., Flytech</dd></div>` : ''}
-      <div><dt class="label">Dove</dt><dd>Brianza, Lecco, Monza, Como, Milano e a distanza</dd></div>
-    </dl>
   </div>
 </section>
-
-<div class="mq-wrap">
-  ${orbs([['purple', 'o-e', 0.3], ['cyan', 'o-f', -0.2]])}
-  <div class="marquee" aria-hidden="true">
-    <p data-marquee="-1">Strategia<i></i>Identità<i></i>Fotografia<i></i>Siti web<i></i>Social<i></i>Campagne<i></i>Strategia<i></i>Identità</p>
-    <p data-marquee="1">Ospitalità<i></i>Ristorazione<i></i>Industria<i></i>Tecnologia<i></i>Brianza<i></i>Milano<i></i>Ospitalità<i></i>Ristorazione</p>
-  </div>
-</div>
 
 <section class="section has-orbs situ" aria-labelledby="pb-t">
   ${orbs([['cyan', 'os-r', 0.35], ['pink', 'os-l', 0.2]])}
   <div class="wrap">
     <div class="say" data-scrub>
       <p class="label tag" style="--t:var(--cyan)">Il punto di partenza</p>
-      <h2 id="pb-t">${scrub('Molte aziende comunicano tanto.')} <span class="say-b">${scrub('Poche comunicano in una direzione.', true)}</span></h2>
+      <h2 id="pb-t">${scrub('Molte aziende comunicano tanto.')} <span class="say-b">${scrub('Poche comunicano in una direzione.')}</span></h2>
     </div>
-    <ul class="soft situ-list" data-rv>${problemsFull.map((pb, i) => `<li style="--c:${['var(--cyan)', '#4C9DFF', 'var(--indigo)'][i]}"><h3>${esc(pb.t)}</h3><p>${esc(pb.short)}</p></li>`).join('')}</ul>
+    <div class="allinea" data-rv><span class="guida" aria-hidden="true"></span>${cursor('al-cur')}<ul class="situ-list">${problemsFull.map((pb) => `<li><h3>${esc(pb.t)}</h3><p>${esc(pb.short)}</p></li>`).join('')}</ul></div>
   </div>
 </section>
 
@@ -209,7 +204,7 @@ export function home() {
       <h2 class="h2" id="paths-t">Tre percorsi.<br><em>Si entra da quello che serve.</em></h2>
     </div>
     <div class="trio">${paths.map((p, i) => `<a class="glass trio-card" href="/servizi/#${p.id}" style="--c:${['#4C9DFF', 'var(--indigo)', 'var(--purple)'][i]};--d:${i * 90}ms" data-rv>
-      ${art(`percorso-${p.id}`, 1200, 864, 'trio-img', '(min-width:900px) 32vw, 92vw')}
+      ${art(`serie-${p.id}`, 1200, 864, 'trio-img', '(min-width:900px) 32vw, 92vw')}
       <span class="label">${esc(p.title)}</span>
       <h3>${esc(p.name)}</h3>
       <p>${esc(p.problem)}</p>
@@ -291,7 +286,7 @@ ${cases.map((c, i) => `<section class="panel panel-work has-orbs" aria-labelledb
   ${orbs([['mint', 'os-l', 0.3], ['blue', 'os-r', 0.25]])}
   <div class="wrap">
     <div class="glass rp-card" style="--c:var(--pink)" data-rv>
-      ${art('ristopulse', 1200, 960, 'rp-img', '(min-width:900px) 50vw, 92vw')}
+      ${art('serie-ristopulse', 1200, 864, 'rp-img', '(min-width:900px) 50vw, 92vw')}
       <div>
         <p class="label tag" style="--t:var(--pink)">Progetto in sviluppo</p>
         <h2 class="h2" id="rp-t">RistoPulse.<br><em>Un problema ricorrente, un progetto per risolverlo.</em></h2>

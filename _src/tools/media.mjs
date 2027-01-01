@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const base = process.argv[2] || 'http://localhost:8080';
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
-const mark = (s) => `<svg viewBox="0 0 64 64" width="${s}" height="${s}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64D2FF"/><stop offset=".45" stop-color="#0A84FF"/><stop offset="1" stop-color="#BF5AF2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M14 46 26.5 16h3L42 46" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 35h17" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>`;
+const mark = (s) => `<svg viewBox="0 0 64 64" width="${s}" height="${s}"><rect width="64" height="64" rx="15" fill="#1230FF"/><path d="M19 11v39l10.400-9.600 6.900 15.400 7.700-3.400-6.900-15.200 14.100-1.100z" fill="#fff"/></svg>`;
 writeFileSync(join(root, 'favicon.svg'), mark(64).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
 
 const shot = async (html, w, h, file, type = 'png') => {
@@ -24,15 +24,19 @@ const shot = async (html, w, h, file, type = 'png') => {
 };
 const fonts = `<style>@font-face{font-family:IT;font-weight:100 900;src:url(${base}/assets/fonts/inter-tight-latin-wght-normal.woff2)}@font-face{font-family:JB;src:url(${base}/assets/fonts/jetbrains-mono-latin-500-normal.woff2)}html,body{margin:0}</style>`;
 
-await shot(`${fonts}<div style="width:180px;height:180px">${mark(180).replace('rx="16"', 'rx="0"')}</div>`, 180, 180, 'apple-touch-icon.png');
+await shot(`${fonts}<div style="width:180px;height:180px">${mark(180).replace('rx="15"', 'rx="0"')}</div>`, 180, 180, 'apple-touch-icon.png');
 await shot(`${fonts}<div style="width:32px;height:32px">${mark(32)}</div>`, 32, 32, '_src/tools/favicon-32.png');
 
-await shot(`${fonts}<div style="width:1200px;height:630px;background:#000;color:#F5F5F7;font-family:IT;position:relative;overflow:hidden">
-  <img src="${base}/assets/media/apertura-fine.webp" style="position:absolute;right:0;top:-10px;width:650px;height:650px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%)">
-  <div style="position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:16px;font-size:26px;font-weight:600;letter-spacing:-.02em">${mark(44)}Andrea Sironi</div>
-  <div style="position:absolute;left:80px;width:720px;top:176px;font-size:78px;line-height:.98;font-weight:680;letter-spacing:-.045em">Do una direzione<br>alla comunicazione.<br><span style="background:linear-gradient(100deg,#64D2FF,#7D7AFF 45%,#FF7FA8 90%);-webkit-background-clip:text;color:transparent">Poi la realizzo.</span></div>
-  <div style="position:absolute;left:80px;bottom:64px;font-family:JB;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#98989F">Art director e marketing strategist</div>
-</div>`, 1200, 630, 'og/andrea-sironi.jpg', 'jpeg');
+// Immagine social: l'apertura della home, ferma sul momento in cui la parola è dritta.
+{
+  const o = await browser.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
+  await o.goto(base + '/');
+  await o.addStyleTag({ content: '.nav .menu,.nav-cta,.burger,.cz-p,.cz .actions{display:none!important}.nav{background:none!important}.cz{--f:168px!important}.cz-stem{left:80%!important}.cz-deg{left:calc(80% - 12px)!important}.cz-in{min-height:630px!important;padding-top:66px!important;padding-bottom:44px!important}.cz-h{margin-top:8px!important}.cz-cur{width:225px!important}.cz-tag{display:none}' });
+  await o.evaluate(() => document.fonts.ready); await o.setViewportSize({ width: 1201, height: 630 }); await o.setViewportSize({ width: 1200, height: 630 });
+  await o.waitForTimeout(1500);
+  await o.screenshot({ path: join(root, 'og/andrea-sironi.jpg'), type: 'jpeg', quality: 90 });
+  await o.close();
+}
 
 // Screenshot reale della homepage del prototipo IPM (lavoro di Andrea, nello stesso repository).
 const p = await browser.newPage({ viewport: { width: 600, height: 750 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
