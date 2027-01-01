@@ -1,6 +1,6 @@
 import { site, paths, models, method, services, projects, faqGeneral } from './content.mjs';
-import { dots, arrow, ring, calendar, pulse, spectrum } from './dots.mjs';
-import { page, picture, esc, contactCta, quickContacts, personLd } from './layout.mjs';
+import { spectrum } from './spectrum.mjs';
+import { page, picture, esc, contactCta, quickContacts, personLd, art } from './layout.mjs';
 
 const U = site.url;
 // Clienti visibili o no: si decide con site.showClients in content.mjs.
@@ -80,8 +80,6 @@ const methodSteps = [
   { t: 'Produzione', c: '#ff7fa8', p: 'Sito, foto, video, social e campagne nascono dalla stessa idea.', out: 'Strumenti pronti da usare' },
   { t: 'Ottimizzazione', c: '#ffa45c', p: 'Guardiamo insieme cosa ha funzionato e correggiamo. Poi si riparte, con più informazioni.', out: 'Un report semplice da leggere' },
 ];
-// Gli stessi 40 punti in cinque disposizioni: sparsi, freccia, segno, formati, crescita.
-const methodDots = [[[18,61],[23,204],[27,113],[39,146],[44,183],[45,80],[46,220],[51,104],[63,21],[70,122],[72,67],[72,167],[74,212],[78,98],[87,141],[100,32],[104,199],[108,65],[124,110],[138,39],[143,190],[146,132],[148,75],[165,149],[168,30],[177,109],[187,78],[197,180],[204,144],[215,27],[228,210],[236,100],[239,73],[257,162],[269,141],[279,60],[280,113],[290,191],[296,152],[297,215]],[[89,170],[52,196],[70,183],[61,190],[79,177],[98,164],[107,157],[116,151],[174,39],[125,145],[134,138],[143,132],[152,125],[162,119],[171,112],[185,40],[180,106],[189,99],[198,93],[196,41],[241,134],[207,87],[207,42],[244,123],[218,43],[216,80],[225,74],[247,112],[249,101],[229,45],[252,91],[254,80],[235,67],[257,69],[259,59],[262,48],[244,61],[253,54],[251,47],[240,46]],[[92,167],[106,181],[83,149],[122,193],[79,130],[127,146],[119,129],[142,158],[180,40],[119,111],[160,162],[127,94],[178,158],[201,111],[193,94],[198,47],[178,82],[201,129],[228,73],[214,59],[241,130],[237,91],[160,38],[241,110],[160,78],[193,146],[237,149],[227,167],[214,181],[140,40],[142,82],[198,193],[122,47],[106,59],[180,200],[93,73],[83,91],[160,202],[79,110],[140,200]],[[90,174],[112,174],[68,174],[134,174],[46,130],[156,174],[112,86],[178,174],[178,64],[134,86],[200,152],[156,86],[200,174],[200,108],[200,86],[200,64],[178,86],[200,130],[231,108],[156,64],[231,130],[253,108],[134,64],[275,108],[112,64],[231,152],[231,174],[253,174],[275,174],[90,64],[90,86],[275,152],[68,64],[68,86],[275,130],[46,64],[46,86],[46,174],[46,108],[46,152]],[[83,168],[122,168],[83,187],[122,187],[44,187],[161,168],[122,149],[161,187],[200,92],[161,130],[200,149],[200,111],[200,168],[200,130],[239,92],[239,73],[161,149],[239,130],[239,111],[239,54],[239,149],[278,111],[200,187],[278,92],[122,206],[239,168],[239,187],[278,168],[278,187],[83,206],[44,206],[278,149],[161,206],[200,206],[278,130],[278,73],[239,206],[278,206],[278,54],[278,35]]];
 
 // Sezione Metodo (unica versione, usata in home e in Chi sono): una sola schermata, senza scorrimento bloccato.
 const methodStage = (head = '') => `<section class="method section has-orbs" id="metodo" data-method aria-label="Metodo di lavoro: cinque fasi">
@@ -89,7 +87,7 @@ const methodStage = (head = '') => `<section class="method section has-orbs" id=
   <div class="wrap">
     ${head}
     <div class="glass mt" style="--c:${methodSteps[0].c}" data-rv>
-      <div class="mt-art" aria-hidden="true"><svg viewBox="0 0 320 240" data-dots-set='${JSON.stringify(methodDots)}'>${methodDots[2].map(([x, y]) => `<circle r="4.6" style="transform:translate(${x}px,${y}px)"/>`).join('')}</svg></div>
+      <div class="mt-art" aria-hidden="true">${methodSteps.map((st, i) => art(`metodo-${i + 1}`, 1080, 912, i ? '' : 'on', '(min-width:900px) 46vw, 92vw')).join('')}</div>
       <div class="mt-nav" role="group" aria-label="Fasi del metodo">${methodSteps.map((st, i) => `<button type="button" aria-label="Fase ${i + 1}: ${st.t}"${i ? '' : ' aria-current="step"'}><i aria-hidden="true"></i><span aria-hidden="true">${st.t}</span></button>`).join('')}</div>
       <ol class="mt-steps">${methodSteps.map((st, i) => `<li class="mt-step${i ? '' : ' on'}" data-c="${st.c}" style="--c:${st.c}">
         <h3>${st.t}</h3>
@@ -156,23 +154,6 @@ const storySection = `<section class="story" id="perche" aria-labelledby="band-t
   </div>
 </section>`;
 
-// Apertura: punti sparsi che diventano una freccia ("Do una direzione"). Solo CSS: --a posizione sparsa, --b finale.
-const heroDots = dots(arrow(48, 372, 364, 56, 19, 8, 3), { w: 420, h: 420, r: 5.2, cls: 'dir-hero hide-m', seed: 11 })
-  + dots(arrow(8, 52, 338, 52, 11, 5, 2), { w: 350, h: 104, r: 3.3, cls: 'dir-hero only-m', seed: 5 });
-// Una figura per ogni percorso: freccia, segno, calendario.
-const pathDots = {
-  direzione: dots(arrow(10, 50, 176, 50, 12, 4, 1), { w: 190, h: 100, r: 3.6, seed: 3, color: 'var(--c)' }),
-  identita: dots([...ring(50, 50, 42, 20), ...ring(50, 50, 20, 10)], { w: 190, h: 100, r: 3.6, seed: 9, color: 'var(--c)' }),
-  regia: dots(calendar(8, 14, 24, 7, 4, [1, 3, 5]), { w: 190, h: 100, r: 3.9, seed: 21, color: 'var(--c)' }),
-};
-// Le tre situazioni restano in disordine: direzioni diverse, bersaglio mancato, ritmo irregolare.
-const flat = (a, b, c, d) => arrow(a, b, c, d, 9.5, 1, 1);
-const situDots = [
-  dots([...flat(26, 9, 84, 9), ...flat(64, 33, 6, 33), ...flat(26, 57, 84, 57)], { w: 90, h: 66, r: 2.7, seed: 2, color: 'var(--c)' }),
-  dots([...ring(36, 33, 26, 18), ...ring(36, 33, 11, 8), [78, 10, 0.9], [84, 40, 0.95], [72, 58, 1]], { w: 90, h: 66, r: 2.7, seed: 4, color: 'var(--c)' }),
-  dots([5, 4, 1, 0, 0, 3, 0, 1].flatMap((n, c) => Array.from({ length: Math.max(n, 1) }, (_, k) => [6 + c * 11, 60 - k * 11, c / 8, n ? 0 : 1])), { w: 90, h: 66, r: 2.7, seed: 6, color: 'var(--c)' }),
-];
-const pulseDots = dots(pulse(360, 96, 58), { w: 360, h: 96, r: 2.6, cls: 'dir-pulse', from: (p) => [p[0], 60], delay: 1100 });
 // Titolo le cui parole si accendono con lo scorrimento.
 // Con `tint` ogni parola prende il suo tratto di spettro (vale anche su iPhone, dove lo sfondo fisso non c'è).
 const scrub = (t, tint) => t.split(' ').map((w, i, all) => `<span class="w"${tint ? ` style="--g1:${spectrum((i / all.length) * 0.85)};--g2:${spectrum(((i + 1) / all.length) * 0.85)}"` : ''}>${esc(w)}</span>`).join(' ');
@@ -192,7 +173,7 @@ export function home() {
       </div>
       <p class="reassure" data-rv style="--d:280ms"><span class="dot" aria-hidden="true"></span>La prima conversazione è gratuita e non impegna. Parli direttamente con me.</p>
     </div>
-    <div class="hx-scene">${heroDots}</div>
+    <div class="hx-scene"><video class="hero-film" width="880" height="880" muted playsinline preload="auto" poster="/assets/media/apertura-inizio.webp" data-end="/assets/media/apertura-fine.webp" aria-hidden="true"><source src="/assets/media/apertura.mp4" type="video/mp4"></video></div>
     <dl class="proof glass-lite" data-rv style="--d:320ms">
       <div><dt class="label">Formazione</dt><dd>NABA Milano, Art Direction &amp; Graphic Design</dd></div>
       ${SC ? `<div><dt class="label">Ha lavorato con</dt><dd>${cases.map((c) => `<a href="/lavori/${c.slug}/">${esc(c.short)}</a>`).join(', ')}, AL.SIL., Flytech</dd></div>` : ''}
@@ -216,7 +197,7 @@ export function home() {
       <p class="label tag" style="--t:var(--cyan)">Il punto di partenza</p>
       <h2 id="pb-t">${scrub('Molte aziende comunicano tanto.')} <span class="say-b">${scrub('Poche comunicano in una direzione.', true)}</span></h2>
     </div>
-    <ul class="soft situ-list has-dots" data-rv>${problemsFull.map((pb, i) => `<li style="--c:${['var(--cyan)', '#4C9DFF', 'var(--indigo)'][i]}">${situDots[i]}<h3>${esc(pb.t)}</h3><p>${esc(pb.short)}</p></li>`).join('')}</ul>
+    <ul class="soft situ-list" data-rv>${problemsFull.map((pb, i) => `<li style="--c:${['var(--cyan)', '#4C9DFF', 'var(--indigo)'][i]}"><h3>${esc(pb.t)}</h3><p>${esc(pb.short)}</p></li>`).join('')}</ul>
   </div>
 </section>
 
@@ -228,7 +209,7 @@ export function home() {
       <h2 class="h2" id="paths-t">Tre percorsi.<br><em>Si entra da quello che serve.</em></h2>
     </div>
     <div class="trio">${paths.map((p, i) => `<a class="glass trio-card" href="/servizi/#${p.id}" style="--c:${['#4C9DFF', 'var(--indigo)', 'var(--purple)'][i]};--d:${i * 90}ms" data-rv>
-      ${pathDots[p.id]}
+      ${art(`percorso-${p.id}`, 1200, 864, 'trio-img', '(min-width:900px) 32vw, 92vw')}
       <span class="label">${esc(p.title)}</span>
       <h3>${esc(p.name)}</h3>
       <p>${esc(p.problem)}</p>
@@ -310,13 +291,13 @@ ${cases.map((c, i) => `<section class="panel panel-work has-orbs" aria-labelledb
   ${orbs([['mint', 'os-l', 0.3], ['blue', 'os-r', 0.25]])}
   <div class="wrap">
     <div class="glass rp-card" style="--c:var(--pink)" data-rv>
+      ${art('ristopulse', 1200, 960, 'rp-img', '(min-width:900px) 50vw, 92vw')}
       <div>
         <p class="label tag" style="--t:var(--pink)">Progetto in sviluppo</p>
         <h2 class="h2" id="rp-t">RistoPulse.<br><em>Un problema ricorrente, un progetto per risolverlo.</em></h2>
       </div>
       <div>
         <p class="body">Nei ristoranti la comunicazione si ferma quando il lavoro aumenta. Sto progettando una piattaforma che la tiene viva, dalle prime idee all'interfaccia.</p>
-        ${pulseDots}
         <ul class="ticks"><li>Post e storie preparati e programmati</li><li>Un calendario unico, sempre sotto controllo</li><li>Menù digitale e pronto per la stampa</li></ul>
       </div>
     </div>

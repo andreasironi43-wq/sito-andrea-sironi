@@ -14,6 +14,9 @@ export function picture({ base, alt, w, h, eager = false, high = false, sizes = 
   return `<picture data-px-img><source type="image/webp" srcset="${srcset}" sizes="${sizes}"><img src="${base}.jpg" alt="${esc(alt)}" width="${w}" height="${h}" ${load} decoding="async" sizes="${sizes}"></picture>`;
 }
 
+// Immagini 3D della serie "trombe" (sorgenti in _src/render3d). Decorative: alt vuoto.
+export const art = (name, w, h, cls = '', sizes = '100vw') => `<img class="art ${cls}" src="/assets/media/${name}.webp" srcset="/assets/media/${name}-640.webp 640w, /assets/media/${name}.webp ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`;
+
 export const mark = (size = 26) => `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true" focusable="false"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64D2FF"/><stop offset=".45" stop-color="#0A84FF"/><stop offset="1" stop-color="#BF5AF2"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#mg)"/><path d="M14 46 26.5 16h3L42 46" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 35h17" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>`;
 
 const icons = {
@@ -32,6 +35,7 @@ export function quickContacts(where) {
 
 export function contactCta({ title = 'Raccontami<br><em>dove vuoi arrivare.</em>', text = 'Scrivimi due righe sul progetto. Ti propongo una prima conversazione di mezz\'ora, gratuita: ti dico cosa vedo e cosa farei.', where = 'cta', id = '' } = {}) {
   return `<section class="section"${id ? ` id="${id}"` : ''} aria-labelledby="cta-t"><div class="wrap"><div class="contact-cta" data-rv>
+  ${art('contatto', 1440, 1200, 'cta-img', '(min-width:900px) 50vw, 100vw')}
   <p class="label tag" style="--t:var(--amber)">Iniziamo</p>
   <h2 class="h2" id="cta-t">${title}</h2>
   <p class="lead">${text}</p>

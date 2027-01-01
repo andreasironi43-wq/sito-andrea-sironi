@@ -186,25 +186,28 @@
 
   }
 
-  /* ---------- punti: ogni figura si compone quando entra in vista ---------- */
-  var figs = document.querySelectorAll('[data-dir]');
-  if (motion && 'IntersectionObserver' in window) {
-    var ioF = new IntersectionObserver(function (en) {
-      en.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        ioF.unobserve(e.target);
-        setTimeout(function () { e.target.classList.add('play'); }, e.target.classList.contains('dir-hero') ? 800 : 250);
-      });
-    }, { threshold: 0.6 });
-    figs.forEach(function (f) { ioF.observe(f); });
-  } else figs.forEach(function (f) { f.classList.add('play'); });
+  /* ---------- apertura: le trombe si girano nella stessa direzione ----------
+     Una volta al caricamento, poi di nuovo se torni in cima. Senza movimento resta l'immagine finale. */
+  var film = document.querySelector('.hero-film');
+  if (film) (function () {
+    var still = function () { film.poster = film.getAttribute('data-end'); film.removeAttribute('preload'); film.innerHTML = ''; film.load(); };
+    if (!motion || !('IntersectionObserver' in window)) { still(); return; }
+    var gone = true, t;
+    new IntersectionObserver(function (en) {
+      var v = en[0].intersectionRatio;
+      if (v > 0.5 && gone) {
+        gone = false; film.currentTime = 0; clearTimeout(t);
+        t = setTimeout(function () { var p = film.play(); if (p && p.catch) p.catch(function (e) { if (e.name === 'NotAllowedError') still(); }); }, 250);
+      } else if (v === 0) gone = true;
+    }, { threshold: [0, 0.55] }).observe(film);
+  })();
 
-  /* ---------- luce della pagina, parole che si accendono, freccia che parte ---------- */
+  /* ---------- luce della pagina e parole che si accendono ---------- */
   var amb = document.querySelectorAll('.amb i');
   if (amb.length) (function () {
     var stops = [[100, 210, 255], [76, 157, 255], [139, 124, 255], [255, 127, 168], [255, 164, 92]];
     var dot = document.querySelector('.brand-dot'), says = [].slice.call(document.querySelectorAll('[data-scrub]'));
-    var hero = [].slice.call(document.querySelectorAll('.dir-hero')), wait = false, lastO = [];
+    var wait = false, lastO = [];
     function paint() {
       wait = false;
       var vh = window.innerHeight, y = window.scrollY, max = Math.max(1, doc.scrollHeight - vh);
@@ -220,10 +223,6 @@
         var ws = el.querySelectorAll('.w'), p = (vh * 0.86 - r.top) / (vh * 0.34 + r.height * 0.5);
         ws.forEach(function (w, n) { w.classList.toggle('lit', p * ws.length > n + 0.5); });
       });
-      if (y < vh * 1.2) hero.forEach(function (h) {
-        var k = Math.min(1, y / (vh * 0.75)), side = h.classList.contains('only-m');
-        h.style.transform = 'translate3d(' + (k * k * (side ? 420 : 260)).toFixed(1) + 'px,' + (side ? 0 : -k * k * 260).toFixed(1) + 'px,0)';
-      });
     }
     var ask = function () { if (!wait) { wait = true; requestAnimationFrame(paint); } };
     window.addEventListener('scroll', ask, { passive: true });
@@ -231,39 +230,14 @@
     paint();
   })();
 
-  /* la freccia grande si apre al passaggio del cursore (solo mouse) */
-  var big = document.querySelector('.dir-hero.hide-m');
-  if (big && motion && window.matchMedia('(hover: hover)').matches) (function () {
-    var cs = [].slice.call(big.querySelectorAll('circle')).map(function (c) {
-      var m = c.style.getPropertyValue('--b').match(/-?[\d.]+/g); return { el: c, x: +m[0], y: +m[1], on: false };
-    });
-    setTimeout(function () { big.classList.add('free'); }, 4200);
-    big.parentNode.addEventListener('pointermove', function (e) {
-      if (!big.classList.contains('free')) return;
-      var r = big.getBoundingClientRect(), k = 420 / r.width, px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
-      cs.forEach(function (c) {
-        var dx = c.x - px, dy = c.y - py, d = Math.hypot(dx, dy) || 1, near = d < 78;
-        if (near) { var q = (78 - d) * 0.6; c.el.style.transform = 'translate(' + (c.x + dx / d * q).toFixed(1) + 'px,' + (c.y + dy / d * q).toFixed(1) + 'px)'; }
-        else if (c.on) c.el.style.transform = '';
-        c.on = near;
-      });
-    }, { passive: true });
-    big.parentNode.addEventListener('pointerleave', function () { cs.forEach(function (c) { c.el.style.transform = ''; c.on = false; }); });
-  })();
-
   /* ---------- Metodo: cinque fasi in una schermata ----------
      Avanza da solo una volta quando è in vista; un tocco, uno scorrimento laterale o "Pausa" lo ferma. */
   document.querySelectorAll('[data-method] .mt').forEach(function (mt) {
-    var svg = mt.querySelector('svg'), sets = JSON.parse(svg.getAttribute('data-dots-set'));
-    var circles = svg.querySelectorAll('circle'), tabs = mt.querySelectorAll('.mt-nav button'), steps = mt.querySelectorAll('.mt-step');
+    var pics = mt.querySelectorAll('.mt-art .art'), tabs = mt.querySelectorAll('.mt-nav button'), steps = mt.querySelectorAll('.mt-step');
     var play = mt.querySelector('.mt-play'), next = mt.querySelector('.mt-next'), N = steps.length, cur = 0;
     function go(i) {
       cur = (i + N) % N;
-      circles.forEach(function (c, n) {
-        var q = sets[cur][n];
-        c.style.transitionDelay = motion ? (n * 9) + 'ms' : '0ms';
-        c.style.transform = 'translate(' + q[0] + 'px,' + q[1] + 'px)';
-      });
+      pics.forEach(function (p, n) { p.loading = 'eager'; p.classList.toggle('on', n === cur); });
       steps.forEach(function (s, n) { s.classList.toggle('on', n === cur); });
       tabs.forEach(function (t, n) {
         t.classList.toggle('done', n < cur);

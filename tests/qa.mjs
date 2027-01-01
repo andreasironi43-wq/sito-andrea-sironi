@@ -171,7 +171,7 @@ console.log('telefono con animazioni attive');
     const H = document.body.scrollHeight;
     for (let y = 0; y < H; y += innerHeight * 0.5) {
       scrollTo(0, y); await new Promise((r) => setTimeout(r, 120));
-      const els = [...document.querySelectorAll('main section, main > div, .scrub-card, .pull, .panel-card, .band-card, .work-ph, .soft, .glass')]
+      const els = [...document.querySelectorAll('main section, main > div, .hx-grid > :not(.hx-scene), .scrub-card, .pull, .panel-card, .band-card, .work-ph, .soft, .glass')]
         .filter((e) => e.offsetParent && parseFloat(getComputedStyle(e).opacity) > 0.99);
       const rs = els.map((e) => [e, e.getBoundingClientRect()]);
       for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {

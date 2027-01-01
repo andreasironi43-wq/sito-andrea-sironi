@@ -28,10 +28,10 @@ await shot(`${fonts}<div style="width:180px;height:180px">${mark(180).replace('r
 await shot(`${fonts}<div style="width:32px;height:32px">${mark(32)}</div>`, 32, 32, '_src/tools/favicon-32.png');
 
 await shot(`${fonts}<div style="width:1200px;height:630px;background:#000;color:#F5F5F7;font-family:IT;position:relative;overflow:hidden">
-  <div style="position:absolute;inset:-30% -20% auto -10%;height:640px;filter:blur(60px);opacity:.9;background:radial-gradient(36% 40% at 22% 34%,rgba(94,92,230,.6),transparent 70%),radial-gradient(32% 36% at 80% 22%,rgba(191,90,242,.45),transparent 70%),radial-gradient(40% 42% at 56% 66%,rgba(10,132,255,.45),transparent 72%)"></div>
+  <img src="${base}/assets/media/apertura-fine.webp" style="position:absolute;right:0;top:-10px;width:650px;height:650px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%)">
   <div style="position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:16px;font-size:26px;font-weight:600;letter-spacing:-.02em">${mark(44)}Andrea Sironi</div>
-  <div style="position:absolute;left:80px;right:80px;top:200px;font-size:76px;line-height:.98;font-weight:680;letter-spacing:-.045em">Do una direzione alla comunicazione.<br><span style="background:linear-gradient(100deg,#64D2FF,#0A84FF 30%,#7D7AFF 62%,#BF5AF2);-webkit-background-clip:text;color:transparent">Poi la realizzo.</span></div>
-  <div style="position:absolute;left:80px;bottom:64px;font-family:JB;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#98989F">Art director e marketing strategist · Brianza · Lecco · Monza · Milano</div>
+  <div style="position:absolute;left:80px;width:720px;top:176px;font-size:78px;line-height:.98;font-weight:680;letter-spacing:-.045em">Do una direzione<br>alla comunicazione.<br><span style="background:linear-gradient(100deg,#64D2FF,#7D7AFF 45%,#FF7FA8 90%);-webkit-background-clip:text;color:transparent">Poi la realizzo.</span></div>
+  <div style="position:absolute;left:80px;bottom:64px;font-family:JB;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#98989F">Art director e marketing strategist</div>
 </div>`, 1200, 630, 'og/andrea-sironi.jpg', 'jpeg');
 
 // Screenshot reale della homepage del prototipo IPM (lavoro di Andrea, nello stesso repository).
