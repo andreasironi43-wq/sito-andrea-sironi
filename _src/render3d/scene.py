@@ -421,24 +421,24 @@ def st_direzione():
     W=mat('FFFFFF',.5); z=1.135; L+=[tube([(-.46,0,z),(0,0,z-.015),(.44,0,z)],.055,W,3),tube([(.14,.32,z),(.3,.16,z),(.46,0,z)],.055,W,3),tube([(.14,-.32,z),(.3,-.16,z),(.46,0,z)],.055,W,3)]
     parent(L,M); area((-5,-1,6.5),(0,0,.8),2,300,(1,1,1)); area((5,-7,5),(0,0,.8),4,90,(1,1,1)); c.location=(0,-12.5,10.5); look(c,(0,0,.42))
 def st_identita():
-    s,c=studio('EFEFF2',80,.7); f=bpy.data.fonts.load(''+os.environ.get('FONT','InterTight-800.ttf')+''); cu=bpy.data.curves.new('A','FONT'); cu.body='A'; cu.font=f; cu.size=4.15; cu.extrude=.26; cu.bevel_depth=.07; cu.bevel_resolution=5; cu.offset=-.05; cu.align_x='CENTER'; cu.materials.append(mat(BLU,.16,.9))
+    s,c=studio('1230FF',80,.62); f=bpy.data.fonts.load(''+os.environ.get('FONT','InterTight-800.ttf')+''); cu=bpy.data.curves.new('A','FONT'); cu.body='A'; cu.font=f; cu.size=4.15; cu.extrude=.26; cu.bevel_depth=.07; cu.bevel_resolution=5; cu.offset=-.05; cu.align_x='CENTER'; cu.materials.append(mat('F6F7FF',.2,.8))
     o=link(bpy.data.objects.new('A',cu)); M=Matrix.Translation((0,0,.45))@Matrix.Rotation(math.radians(-24),4,'Z'); o.matrix_world=M@Matrix.Translation((0,0,-.1))@Matrix.Rotation(math.pi/2,4,'X')
-    w=1.72; z0,z1=-.28,2.86; B=mat(BLU,.4,.3); W=mat('FFFFFF',.4,.3); L=[]
+    w=1.72; z0,z1=-.28,2.86; B=mat('FFFFFF',.4,.3); W=mat('FFFFFF',.4,.3); L=[]
     for a,b in(((-w,z0),(w,z0)),((w,z0),(w,z1)),((w,z1),(-w,z1)),((-w,z1),(-w,z0))): L.append(cyl((a[0],0,a[1]),(b[0],0,b[1]),.02,B))
     for x in(-w,0,w):
         for z in(z0,(z0+z1)/2,z1):
             if x==0 and z==(z0+z1)/2: continue
             L.append(box((x,0,z),(.17,.17,.17),W,.02))
             
-    parent(L,M); area((-5,-5,8),(0,0,1.6),3,480,(1,1,1)); area((6,-5,4),(0,0,1.6),2.5,150,(1,1,1)); c.location=(0,-15,4.6); look(c,(0,0,1.62))
+    parent(L,M); area((-5,-5,8),(0,0,1.6),3,420,(1,1,1)); area((6,-5,4),(0,0,1.6),2.5,150,(1,1,1)); c.location=(0,-15,4.6); look(c,(0,0,1.62))
 def st_regia():
     global studio
-    st=studio; studio=lambda bg,lens,ws=.75: st('EFEFF2',50,.72)
+    st=studio; studio=lambda bg,lens,ws=.75: st('09090B',50,.42)
     finestre(); studio=st; c=bpy.context.scene.camera; c.data.shift_y=0; look(c,(0,0,2.6)); c.data.lens=72
     for o in bpy.context.scene.objects:
         if o.name.startswith('s') and o.type=='MESH': o.data.materials.clear(); o.data.materials.append(mat('FFFFFF',.25,.8))
 def st_ristopulse():
-    s,c=studio('D6D6DD',72,.52); W=mat('FBFBFB',.2,.7); n=180;V=[];F=[]
+    s,c=studio('0A0A0C',72,.34); W=mat('FBFBFB',.2,.7); n=180;V=[];F=[]
     P=[(0,.10),(1.25,.10),(1.38,.13),(1.5,.2),(2.0,.3),(2.08,.33),(2.1,.37),(2.07,.395),(1.98,.38),(1.48,.27),(1.36,.19),(1.2,.165),(0,.165)]
     for r,z in P:
         for j in range(n): a=2*math.pi*j/n; V.append((r*math.cos(a),r*math.sin(a),z))
@@ -446,6 +446,29 @@ def st_ristopulse():
         for j in range(n): k=(j+1)%n; F.append((i*n+j,i*n+k,(i+1)*n+k,(i+1)*n+j))
     p=mesh(V,F,W,smooth=True); p.modifiers.new('s','SUBSURF').render_levels=1
     o=cur_mesh(mat(BLU,.16,.9)); o.matrix_world=Matrix.Translation((.05,-.1,.5))@Matrix.Rotation(math.radians(-8),4,'Z')@Matrix.Scale(.62,4)
+    def posata(x,den):
+        m=mat('D9DADF',.18,0,metal=1)
+        tube([(x,-1.9,.08),(x,-.6,.1),(x,.3,.12),(x,.75,.16)],.065,m,3)
+        if den:
+            for d in(-.17,-.057,.057,.17): tube([(x+d*.5,.7,.16),(x+d,.95,.13),(x+d,1.3,.14),(x+d,1.75,.2)],.036,m,3)
+            box((x,.86,.14),(.36,.28,.06),m,.03)
+        else: box((x,1.15,.15),(.3,1.35,.04),m,.02)
+    posata(-2.65,True); posata(2.65,False)
+    area((-5,2,7),(0,0,.3),3,330,(1,1,1)); area((5,-6,6),(0,0,.3),4,110,(1,1,1)); c.location=(0,-9.5,12); look(c,(0,0,.1))
+def st_ristopulse2():
+    s,c=studio('DCDCE2',72,.56); W=mat('FBFBFB',.2,.7); n=180;V=[];F=[]
+    P=[(0,.10),(1.25,.10),(1.38,.13),(1.5,.2),(2.0,.3),(2.08,.33),(2.1,.37),(2.07,.395),(1.98,.38),(1.48,.27),(1.36,.19),(1.2,.165),(0,.165)]
+    for r,z in P:
+        for j in range(n): a=2*math.pi*j/n; V.append((r*math.cos(a),r*math.sin(a),z))
+    for i in range(len(P)-1):
+        for j in range(n): k=(j+1)%n; F.append((i*n+j,i*n+k,(i+1)*n+k,(i+1)*n+j))
+    p=mesh(V,F,W,smooth=True); p.modifiers.new('s','SUBSURF').render_levels=1
+    M=Matrix.Translation((0,0,.47))@Matrix.Rotation(math.radians(-14),4,'Z'); R=lambda o,t:sq(7)(o,t)
+    def lastra(w,h,z0,z1,m):
+        f=lambda o,t:(sq(6)(o,t)[0]*w,sq(6)(o,t)[1]*h); q=rings(f,[(.97,z0),(1,z0+.03),(1,z1-.03),(.97,z1)],m); q.matrix_world=M@q.matrix_world
+    lastra(.62,1.2,-.07,.07,mat(BLU,.22,.8)); lastra(.56,1.13,.07,.078,mat('F7F8FF',.25,.5))
+    for x,y,w,h,hh in((-.14,.78,.22,.07,BLU),(0,.28,.44,.3,'C9D1FF'),(-.14,-.2,.22,.045,'B9BCC8'),(-.06,-.36,.3,.045,'D5D7DF'),(0,-.78,.44,.1,BLU)):
+        q=box(None,(w*2,h*2,.012),mat(hh,.4),.004,M@Matrix.Translation((x if x else 0,y,.085)))
     def posata(x,den):
         m=mat('D9DADF',.18,0,metal=1)
         tube([(x,-1.9,.08),(x,-.6,.1),(x,.3,.12),(x,.75,.16)],.065,m,3)

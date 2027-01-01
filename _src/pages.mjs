@@ -143,7 +143,7 @@ const intro = (id, tag, tagColor, title, lead, orbList) => `<section class="intr
 </section>`;
 
 // Sezione "Perché nel tempo": pagina Servizi.
-const storySection = `<section class="story nero" id="perche" aria-labelledby="band-t">
+const storySection = `<section class="story" id="perche" aria-labelledby="band-t">
   <div class="story-pin">
     <span class="orb o-m" style="--c:var(--purple)" aria-hidden="true"></span><span class="orb o-n" style="--c:var(--pink)" aria-hidden="true"></span>
     <div class="wrap story-grid">
@@ -185,14 +185,14 @@ export function home() {
   </div>
 </section>
 
-<section class="section has-orbs situ nero" aria-labelledby="pb-t">
+<section class="section has-orbs situ" aria-labelledby="pb-t">
   ${orbs([['cyan', 'os-r', 0.35], ['pink', 'os-l', 0.2]])}
   <div class="wrap">
     <div class="say" data-scrub>
       <p class="label tag" style="--t:var(--cyan)">Il punto di partenza</p>
       <h2 id="pb-t">${scrub('Molte aziende comunicano tanto.')} <span class="say-b">${scrub('Poche comunicano in una direzione.')}</span></h2>
     </div>
-    <div class="allinea" data-rv><span class="guida" aria-hidden="true"></span>${cursor('al-cur')}<ul class="situ-list">${problemsFull.map((pb) => `<li><h3>${esc(pb.t)}</h3><p>${esc(pb.short)}</p></li>`).join('')}</ul></div>
+    <div class="allinea" data-rv><span class="guida" aria-hidden="true"></span><ul class="situ-list">${problemsFull.map((pb) => `<li><h3>${esc(pb.t)}</h3><p>${esc(pb.short)}</p></li>`).join('')}</ul></div>
   </div>
 </section>
 
@@ -213,7 +213,7 @@ export function home() {
   </div>
 </section>
 
-<section class="cta-band has-orbs blu" aria-labelledby="first-t">
+<section class="cta-band has-orbs" aria-labelledby="first-t">
   ${orbs([['mint', 'os-r', 0.3]])}
   <div class="wrap"><div class="band-card" style="--c:var(--purple)" data-rv>
     <p class="label" style="color:var(--purple)">Il primo passo</p>
@@ -282,7 +282,7 @@ ${cases.map((c, i) => `<section class="panel panel-work has-orbs" aria-labelledb
 </section>
 </div>
 
-` : ''}<section class="section has-orbs nero" id="ristopulse" aria-labelledby="rp-t">
+` : ''}<section class="section has-orbs" id="ristopulse" aria-labelledby="rp-t">
   ${orbs([['mint', 'os-l', 0.3], ['blue', 'os-r', 0.25]])}
   <div class="wrap">
     <div class="glass rp-card" style="--c:var(--pink)" data-rv>
@@ -364,7 +364,7 @@ export function servicesIndex() {
 </section>`).join('');
 
   const body = `
-<section class="page-hero nero" aria-labelledby="h1">
+<section class="page-hero blu" aria-labelledby="h1">
   ${orbs([['indigo','oh-1',0.4],['cyan','oh-2',0.2],['pink','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Servizi', '/servizi/']])}
@@ -414,7 +414,7 @@ export function servicePage(slug) {
   const others_ = Object.entries(services).filter(([k]) => k !== slug);
   const path = `/servizi/${slug}/`;
   const body = `
-<section class="page-hero nero" aria-labelledby="h1">
+<section class="page-hero blu" aria-labelledby="h1">
   ${orbs([['blue','oh-1',0.4],['purple','oh-2',0.2],['cyan','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Servizi', '/servizi/'], [s.h1, path]])}
@@ -485,7 +485,7 @@ ${contactCta({ where: `servizio-${slug}` })}`;
 /* =========================================================== LAVORI */
 export function worksIndex() {
   const body = `
-<section class="page-hero nero" aria-labelledby="h1">
+<section class="page-hero blu" aria-labelledby="h1">
   ${orbs([['purple','oh-1',0.4],['pink','oh-2',0.2],['blue','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Lavori', '/lavori/']])}
@@ -829,7 +829,7 @@ export function restaurants() {
     [pc, 'Un bar che cambia volto quattro volte al giorno: format grafico ricorrente per i piatti, foto in luce naturale per sala e bar, piano editoriale.'],
   ];
   const body = `
-<section class="hero hx lp-hero nero" aria-labelledby="h1">
+<section class="hero hx lp-hero blu" aria-labelledby="h1">
   ${orbs([['pink', 'o-a', 0.45], ['purple', 'o-b', 0.25], ['cyan', 'o-d', 0.15]])}
   <div class="wrap hx-grid">
     <div class="hx-text">
@@ -985,7 +985,7 @@ export function businesses() {
     ['Chi segue il lavoro?', 'Io, dall\'inizio alla fine. Parlate sempre con chi fa il lavoro.'],
   ];
   const body = `
-<section class="a-hero nero" aria-labelledby="h1">
+<section class="a-hero blu" aria-labelledby="h1">
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Per PMI', '/pmi/']])}
     <p class="a-eyebrow" data-rv>Per PMI · Brianza, Lecco, Monza, Milano</p>

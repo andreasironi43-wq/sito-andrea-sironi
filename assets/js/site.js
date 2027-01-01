@@ -222,10 +222,6 @@
         g.closePath(); g.lineJoin = 'round'; g.lineWidth = px * 0.03; g.fillStyle = g.strokeStyle = skin === 'bianco' ? '#fff' : '#1230FF'; g.fill(); g.stroke();
       }
     };
-    this.skin = function (name) { // cambia la luce del cursore: blu o bianco
-      if (name === skin) return; skin = name; self.last = '';
-      if (gl && ready) { if (tex[name]) gl.bindTexture(gl.TEXTURE_2D, tex[name]); else load(name).then(function (img) { upload(name, img); self.last = ''; }); }
-    };
     var load = function (name) { return new Promise(function (ok, no) { var img = new Image(); img.onload = function () { ok(img); }; img.onerror = no; img.src = '/assets/media/cursore-' + name + '.webp'; }); };
     var upload = function (name, img) {
       tex[name] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex[name]); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -316,8 +312,6 @@
     box.addEventListener('click', function () {
       if (seg.length) return;
       cz.classList.remove('done', 'pick');
-      var tones = ['blu', 'nero', 'chiaro'], now = tones.findIndex(function (n) { return cz.classList.contains(n); }), nx = tones[(now + 1) % 3]; // a ogni tocco cambia anche lo sfondo
-      cz.classList.remove(tones[now]); cz.classList.add(nx); c3.skin(nx === 'blu' ? 'bianco' : 'blu'); syncTone();
       var to = (Math.random() < 0.35 ? -1 : 1) * (6 + Math.random() * 6), p0 = pos.slice();
       seg.push([420, function (k) { setAng(to * back(k)); var e = out(k); pos = drop = [p0[0] + 46 * e, p0[1] + 54 * e]; }]);
       seg.push([260, function () { pos = drop; }]);

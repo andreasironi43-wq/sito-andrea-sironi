@@ -1357,7 +1357,7 @@ html:not(.motion) .cz-cur,html:not(.motion) .cz-tag{visibility:visible!important
 /* testata */
 .theme-min .nav{transition:background-color .35s linear,color .35s linear}
 .theme-min .nav.chiaro{background:rgba(246,246,244,.86)}.theme-min .nav.nero{background:rgba(11,11,13,.84)}.theme-min .nav.blu{background:rgba(18,48,255,.88)}
-.theme-min .nav:not(.scrolled):is(.nero,.blu){background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.theme-min .nav:not(.scrolled):is(.nero,.blu){background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 .theme-min .nav.scrolled{border-bottom-color:transparent;box-shadow:none}
 .theme-min.menu-open .nav{--text:#fff;--sel:#fff;background:#1230FF;color:#fff}
 .theme-min .sheet ul a[aria-current="page"]{color:#B3BDFF}
@@ -1389,6 +1389,11 @@ html:not(.motion) .cz-cur,html:not(.motion) .cz-tag{visibility:visible!important
 @media (min-width:900px){.theme-min .rp-card .rp-img{margin:0;width:100%;height:auto;align-self:center;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
   .theme-min .cta-sec .cta-cur{width:min(36vw,470px);top:-4%;right:2%}}
 .theme-min .snode:not(:last-child)::before{background:var(--hairline)}
-.theme-min .nero .rp-card.glass{background:none}
+.theme-min .rp-card.glass{background:none}
 .theme-min .nero .ticks li::before{color:var(--b);border-color:var(--b)}
 .theme-min :is(.nero,.blu,.chiaro) .grad{background:var(--b);-webkit-background-clip:text;background-clip:text}
+
+/* ritmo scelto: si apre e si chiude in blu, il Metodo è l'unica fascia nera, il resto respira */
+.theme-min .band-card{background:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,64px)}
+.theme-min .cta-band{padding-block:clamp(56px,8vw,112px) 0}
+.theme-min .rp-card .rp-img{border-radius:var(--r-lg);margin:0;width:100%;-webkit-mask-image:none!important;mask-image:none!important}
