@@ -210,17 +210,8 @@ export function home() {
       <p>${esc(p.problem)}</p>
       <span class="more">Cosa comprende <span class="arr" aria-hidden="true">→</span></span>
     </a>`).join('')}</div>
+    <p class="trio-note" data-rv><strong>Non sai da quale partire?</strong> Mezz'ora insieme, gratis. <a href="/contatti/" data-where="home-trio">Chiedi la prima lettura&nbsp;→</a></p>
   </div>
-</section>
-
-<section class="cta-band has-orbs" aria-labelledby="first-t">
-  ${orbs([['mint', 'os-r', 0.3]])}
-  <div class="wrap"><div class="band-card" style="--c:var(--purple)" data-rv>
-    <p class="label" style="color:var(--purple)">Il primo passo</p>
-    <h2 class="h3 band-title" id="first-t">Non sai da quale percorso partire?</h2>
-    <p>Mezz'ora, di persona in Brianza o in videochiamata. Mi racconti la situazione, ti dico cosa vedo e cosa farei. Non si paga e non impegna.</p>
-    <a class="btn btn-primary" href="/contatti/" data-where="home-band">Chiedi la prima lettura <span class="arr" aria-hidden="true">→</span></a>
-  </div></div>
 </section>
 
 ${methodStage(`<div class="section-head" data-rv>
@@ -246,8 +237,7 @@ ${methodStage(`<div class="section-head" data-rv>
 
 <section class="panel has-orbs" aria-labelledby="me-t">
   ${orbs([['blue', 'o-q', 0.4], ['purple', 'os-r', 0.2]])}
-  <div class="wrap profile">
-    <figure class="pull soft" style="--c:var(--indigo)" data-rv data-px="0.1"><blockquote>Un posizionamento che resta su carta <span class="grad">non cambia niente.</span></blockquote><figcaption class="label">Andrea Sironi · ${site.city}, Brianza</figcaption></figure>
+  <div class="wrap profile profile-solo">
     <div data-rv data-px="-0.04">
       <p class="label tag" style="--t:var(--pink)">Chi sono</p>
       <h2 class="h2" id="me-t">Art director per formazione.<br><em>Strategist per metodo.</em></h2>

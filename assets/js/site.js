@@ -293,7 +293,7 @@
     function place(p, ps) {
       var t = c3.tip(ps); c3.draw(ps);
       c3.cv.style.transform = 'translate3d(' + (p[0] - t[0]).toFixed(1) + 'px,' + (p[1] - t[1]).toFixed(1) + 'px,0)';
-      var w = c3.cv.clientWidth; tag.style.transform = 'translate3d(' + (p[0] + w * 0.58).toFixed(1) + 'px,' + (p[1] + w * 0.66).toFixed(1) + 'px,0)';
+      var w = c3.cv.clientWidth; tag.style.transform = 'translate3d(' + (p[0] + w * (window.innerWidth < 900 ? 0.58 : 0.64)).toFixed(1) + 'px,' + (p[1] + w * (window.innerWidth < 900 ? 0.66 : 0.3)).toFixed(1) + 'px,0)';
     }
     if (!motion || !('IntersectionObserver' in window)) {
       setAng(0); cz.classList.add('pick', 'done'); var st = function () { place(handle(0), REST); }; st();

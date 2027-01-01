@@ -221,13 +221,14 @@ console.log('telefono con animazioni attive');
   await mctx.close();
 }
 
-console.log('home desktop');
-{
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+console.log('apertura');
+// (prima: ogni punto a tutta altezza. Regola tolta a gennaio 2027, quando la home è stata accorciata)
+for (const [width, height] of [[1440, 900], [1280, 680], [390, 664]]) {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  const panels = await page.evaluate(() => [...document.querySelectorAll('.panel')].filter((p) => p.offsetParent).map((p) => p.getBoundingClientRect().height));
-  if (panels.length < 2 || panels.some((h) => h < 880)) fail('desktop, schermate per punto: ' + JSON.stringify(panels.map(Math.round)));
-  else ok(`${panels.length} schermate a tutta altezza su desktop`);
+  const r = await page.evaluate(() => { const q = (s) => document.querySelector(s).getBoundingClientRect(); return { btn: q('.cz .btn-primary').bottom, box: q('.cz-box').right, w: innerWidth }; });
+  if (r.btn > height + 1 || r.box > r.w) fail(`apertura ${width}×${height}: pulsante a ${Math.round(r.btn)}px, parola fino a ${Math.round(r.box)}px`);
+  else ok(`${width}×${height}: pulsante e parola interi nella prima schermata`);
   await page.close();
 }
 
@@ -263,8 +264,8 @@ console.log('telefono');
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   // home su telefono: compatta, con il primo passo (prima lettura gratuita) presto
   const home = await page.evaluate(() => ({ screens: document.body.scrollHeight / innerHeight, width: innerWidth,
-    first: (document.querySelector('#first-t').getBoundingClientRect().top + scrollY) / innerHeight,
-    example: ((document.querySelector('.example') || document.querySelector('#first-t')).getBoundingClientRect().top + scrollY) / innerHeight }));
+    first: (document.querySelector('.trio-note').getBoundingClientRect().top + scrollY) / innerHeight,
+    example: ((document.querySelector('.example') || document.querySelector('.trio-note')).getBoundingClientRect().top + scrollY) / innerHeight }));
   const rails = await page.evaluate(() => document.querySelectorAll('[data-rail]').length);
   if (rails) fail(`caroselli orizzontali ancora presenti: ${rails}`);
   if (home.width !== 390) fail(`la pagina si allarga oltre lo schermo: ${home.width}px`);
