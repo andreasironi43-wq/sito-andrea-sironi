@@ -1457,3 +1457,26 @@ html:not(.motion) .cz-cur,html:not(.motion) .cz-tag{visibility:visible!important
 .fuori{background:none;border:1px solid var(--hairline-strong);margin-top:14px}
 @media (max-width:639px){.srv .facts > div{grid-template-columns:1fr;gap:3px}}
 @media (min-width:900px){.guida-l{grid-template-columns:1fr 1fr;column-gap:48px}.passi{grid-template-columns:repeat(4,1fr)}.passi li{padding:26px 24px 30px}.passi li > span{margin-bottom:56px}.srv .sticky{align-self:start}}
+
+/* ---------- serie "opaca": oggetti 3D colorati su nero. Il colore sta negli oggetti, l'interfaccia resta nera, bianca e blu ---------- */
+.theme-min .trio-card.nero .trio-img{-webkit-mask-image:none;mask-image:none;width:min(100%,330px);height:auto;object-fit:contain;margin:22px auto 20px;padding:0}
+.sh-img{width:min(84vw,360px);height:auto;margin:2px auto 22px}
+.js.motion .sh-img{animation:su .9s var(--ease) both,galla 7s ease-in-out .9s infinite}
+@keyframes su{from{opacity:0;transform:translateY(34px) rotate(-5deg)}}
+@keyframes galla{50%{transform:translateY(-10px) rotate(1.2deg)}}
+.guida-l a{display:grid;grid-template-columns:72px 1fr;column-gap:16px;align-content:center;padding:13px 0}
+.g-ico{grid-row:1/3;width:72px;height:65px;align-self:center;object-fit:contain}
+.g-cur{display:grid;place-items:center}
+.guida-l a > span{align-self:end}.guida-l b{align-self:start}
+.theme-min .rp-card .rp-img{background:#0B0B0D;padding:clamp(18px,4vw,44px)}
+.page-hero .wrap{position:relative}
+@media (min-width:900px){
+  .sh .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:48px}
+  .sh .wrap > *{grid-column:1}.sh .wrap > .sh-img{grid-column:2;grid-row:1/7;align-self:center;width:100%;max-width:600px;margin:0 0 0 auto}
+  .sh .h1{font-size:clamp(3rem,4.9vw,4.9rem)}
+  .theme-min .trio-card.nero .trio-img{width:100%;margin:30px 0 26px}
+}
+.sh .h1 em{display:block}
+.theme-min .page-hero.sh{padding-top:calc(var(--nav) + 18px)}
+@media (max-width:639px){.sh-img{width:min(74vw,300px);margin-bottom:12px}}
+@media (min-width:900px){.theme-min .page-hero.sh{padding-top:calc(var(--nav) + 40px)}.sh .h1{font-size:clamp(2.8rem,4.3vw,4.6rem)}}

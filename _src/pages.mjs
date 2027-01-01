@@ -1,5 +1,5 @@
 import { site, paths, guide, models, method, services, projects, faqGeneral } from './content.mjs';
-import { page, picture, esc, contactCta, quickContacts, personLd, art, cursor, cursor3d } from './layout.mjs';
+import { mark, page, picture, esc, contactCta, quickContacts, personLd, art, cursor, cursor3d } from './layout.mjs';
 
 const U = site.url;
 // Clienti visibili o no: si decide con site.showClients in content.mjs.
@@ -203,8 +203,8 @@ export function home() {
       <p class="label tag" style="--t:var(--blue)">Come posso aiutarti</p>
       <h2 class="h2" id="paths-t">Tre percorsi.<br><em>Si entra da quello che serve.</em></h2>
     </div>
-    <div class="trio">${paths.map((p, i) => `<a class="glass trio-card ${['chiaro', 'blu', 'nero'][i]}" href="/servizi/#${p.id}" style="--c:${['#4C9DFF', 'var(--indigo)', 'var(--purple)'][i]};--d:${i * 90}ms" data-rv>
-      ${art(`serie-${p.id}`, 1200, 864, 'trio-img', '(min-width:900px) 32vw, 92vw')}
+    <div class="trio">${paths.map((p, i) => `<a class="glass trio-card nero" href="/servizi/#${p.id}" style="--c:${['#4C9DFF', 'var(--indigo)', 'var(--purple)'][i]};--d:${i * 90}ms" data-rv>
+      ${art(['opaco-strategie', 'opaco-identita', 'opaco-social'][i], 1000, 900, 'trio-img', '(min-width:900px) 32vw, 92vw')}
       <span class="label">${esc(p.name)}</span>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.short)}</p>
@@ -276,7 +276,7 @@ ${cases.map((c, i) => `<section class="panel panel-work has-orbs" aria-labelledb
   ${orbs([['mint', 'os-l', 0.3], ['blue', 'os-r', 0.25]])}
   <div class="wrap">
     <div class="glass rp-card" style="--c:var(--pink)" data-rv>
-      ${art('serie-ristopulse', 1200, 864, 'rp-img', '(min-width:900px) 50vw, 92vw')}
+      ${art('opaco-ristopulse', 1200, 760, 'rp-img', '(min-width:900px) 50vw, 92vw')}
       <div>
         <p class="label tag" style="--t:var(--pink)">Progetto in sviluppo</p>
         <h2 class="h2" id="rp-t">RistoPulse.<br><em>Un problema ricorrente, un progetto per risolverlo.</em></h2>
@@ -352,14 +352,14 @@ export function servicesIndex() {
 </section>`).join('');
 
   const body = `
-<section class="page-hero blu" aria-labelledby="h1">
+<section class="page-hero nero" aria-labelledby="h1">
   ${orbs([['indigo','oh-1',0.4],['cyan','oh-2',0.2],['pink','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Servizi', '/servizi/']])}
     <h1 class="h1" id="h1" data-rv>Tre percorsi, <em>un solo referente.</em></h1>
     <p class="lead" data-rv style="--d:100ms">Strategia, identità e strumenti, gestione nel tempo. Puoi prendere un solo servizio o farli lavorare insieme: parli sempre con me.</p>
     <h2 class="guida-h" id="guida-t">Se dici così, parti da qui</h2>
-    <ul class="guida-l" aria-labelledby="guida-t">${guide.map(([q, t, l]) => `<li><a href="${l}"><span>${esc(q)}</span><b>${esc(t)} <span class="arr" aria-hidden="true">→</span></b></a></li>`).join('')}</ul>
+    <ul class="guida-l" aria-labelledby="guida-t">${guide.map(([q, t, l, im]) => `<li><a href="${l}">${im ? art(im, 1000, 900, 'g-ico', '84px') : `<i class="g-ico g-cur">${mark(44)}</i>`}<span>${esc(q)}</span><b>${esc(t)} <span class="arr" aria-hidden="true">→</span></b></a></li>`).join('')}</ul>
   </div>
 </section>
 ${blocks}
@@ -402,12 +402,13 @@ export function servicePage(slug) {
   const others_ = Object.entries(services).filter(([k]) => k !== slug);
   const path = `/servizi/${slug}/`;
   const body = `
-<section class="page-hero blu" aria-labelledby="h1">
+<section class="page-hero nero sh" aria-labelledby="h1">
   ${orbs([['blue','oh-1',0.4],['purple','oh-2',0.2],['cyan','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Servizi', '/servizi/'], [s.h1, path]])}
-    <p class="label tag" style="--t:${color(p.color)}" data-rv>Percorso ${p.key} · ${esc(p.name)}</p>
-    <h1 class="h1" id="h1" data-rv>${esc(s.h1)}. <em>${esc(s.lead)}</em></h1>
+    ${art(s.img, 1000, 900, 'sh-img', '(min-width:900px) 46vw, 88vw').replace('loading="lazy"', 'fetchpriority="high"')}
+    <p class="label tag" data-rv>${s.role ? esc(s.h1) : `Percorso ${p.key} · ${esc(p.name)}`}</p>
+    <h1 class="h1" id="h1" data-rv>${esc(s.role || s.h1)}. <em>${esc(s.lead)}</em></h1>
     <p class="lead" data-rv style="--d:100ms">${esc(s.intro)}</p>
     <div class="actions" data-rv style="--d:180ms">
       <a class="btn btn-primary" href="/contatti/?tipo=${p.id}">${esc(p.cta)} <span class="arr" aria-hidden="true">→</span></a>

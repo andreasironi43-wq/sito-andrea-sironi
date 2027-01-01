@@ -123,11 +123,11 @@ export const paths = [
 
 // "Se dici così, parti da qui": frasi del cliente → pagina giusta.
 export const guide = [
-  ['"Non so cosa ci distingue dagli altri"', 'Strategia', '/servizi/strategie-marketing/'],
-  ['"Logo e materiali sembrano di tre aziende diverse"', 'Identità visiva', '/servizi/identita-visiva/'],
-  ['"Il sito è vecchio e da telefono si legge male"', 'Sito web', '/servizi/sito-web/'],
-  ['"Dal vivo siamo belli, in foto no"', 'Foto e video', '/servizi/content-creator/'],
-  ['"Sui social pubblichiamo quando capita"', 'Social e regia mensile', '/servizi/social-media-manager/'],
+  ['"Non so cosa ci distingue dagli altri"', 'Strategia', '/servizi/strategie-marketing/', 'opaco-strategie'],
+  ['"Logo e materiali sembrano di tre aziende diverse"', 'Identità visiva', '/servizi/identita-visiva/', 'opaco-identita'],
+  ['"Il sito è vecchio e da telefono si legge male"', 'Sito web', '/servizi/sito-web/', 'opaco-sito'],
+  ['"Dal vivo siamo belli, in foto no"', 'Foto e video', '/servizi/content-creator/', 'opaco-foto'],
+  ['"Sui social pubblichiamo quando capita"', 'Social e regia mensile', '/servizi/social-media-manager/', 'opaco-social'],
   ['"Non lo so, so solo che così non va"', 'Prima lettura gratuita', '/contatti/'],
 ];
 
@@ -149,6 +149,8 @@ export const method = [
 // Servizi con pagina SEO dedicata.
 export const services = {
   'strategie-marketing': {
+    img: 'opaco-strategie',
+    role: 'Marketing strategist',
     path: 'direzione',
     seoTitle: 'Consulente marketing e posizionamento in Brianza | Andrea Sironi',
     description: 'Strategia di marketing e posizionamento per PMI, ristoranti e hotel tra Lecco, Monza e Milano: analisi, differenziazione, priorità di investimento.',
@@ -185,6 +187,7 @@ export const services = {
     ],
   },
   'identita-visiva': {
+    img: 'opaco-identita',
     path: 'identita',
     seoTitle: 'Logo e identità visiva per aziende e locali | Lecco, Monza, Brianza',
     description: 'Logo, colori, caratteri e materiali coordinati per PMI, ristoranti e hotel in Brianza: un\'immagine riconoscibile, con regole semplici per usarla.',
@@ -220,6 +223,7 @@ export const services = {
     ],
   },
   'sito-web': {
+    img: 'opaco-sito',
     path: 'identita',
     seoTitle: 'Realizzazione siti web per aziende e locali | Lecco, Monza, Brianza',
     description: 'Siti web su WordPress per ristoranti, hotel e PMI in Brianza: struttura, testi, immagini, prenotazioni e SEO di base. Modificabili da te.',
@@ -256,6 +260,8 @@ export const services = {
     ],
   },
   'content-creator': {
+    img: 'opaco-foto',
+    role: 'Content creator',
     path: 'identita',
     seoTitle: 'Foto e video per ristoranti, hotel e aziende | Content creator in Brianza',
     description: 'Fotografia e video brevi per locali, hotel e aziende tra Lecco, Monza e Milano: piatti, ambienti, persone ed eventi, pronti per social, sito e menu.',
@@ -292,6 +298,7 @@ export const services = {
     ],
   },
   'social-media-manager': {
+    img: 'opaco-social',
     path: 'regia',
     seoTitle: 'Social media manager per ristoranti e aziende | Lecco, Monza, Brianza',
     description: 'Gestione di Instagram e Facebook per ristoranti, hotel e PMI in Brianza: piano editoriale, contenuti, testi, campagne Meta e report. Seguito da una sola persona.',

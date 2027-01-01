@@ -478,6 +478,148 @@ def st_ristopulse2():
         else: box((x,1.15,.15),(.3,1.35,.04),m,.02)
     posata(-2.65,True); posata(2.65,False)
     area((-5,2,7),(0,0,.3),3,330,(1,1,1)); area((5,-6,6),(0,0,.3),4,110,(1,1,1)); c.location=(0,-9.5,12); look(c,(0,0,.1))
+
+# ===== Stili per Marketing strategist (bussola) e Content creator (fotocamera)
+NS=72; BS=3
+def lathe(P,m,n=None,smooth=True):
+    n=n or NS; V=[];F=[]
+    for r,z in P:
+        for j in range(n): t=2*math.pi*j/n; V.append((r*math.cos(t),r*math.sin(t),z))
+    for i in range(len(P)-1):
+        for j in range(n): k=(j+1)%n; F.append((i*n+j,i*n+k,(i+1)*n+k,(i+1)*n+j))
+    o=mesh(V,F,m,smooth=smooth); o['part']=1; return o
+def bx(c,s,m,bev=.05):
+    o=box(c,s,m,bev); o.modifiers['b'].segments=BS; o['part']=1
+    if BS>2:
+        for p in o.data.polygons: p.use_smooth=True
+        o.modifiers.new('wn','WEIGHTED_NORMAL').keep_sharp=False
+    return o
+def torus(c,R,r,m,rot=(0,0,0)):
+    bpy.ops.mesh.primitive_torus_add(location=c,rotation=rot,major_radius=R,minor_radius=r,major_segments=NS,minor_segments=14 if BS>2 else 6); o=bpy.context.object; o.data.materials.append(m)
+    for p in o.data.polygons: p.use_smooth=True
+    o['part']=1; return o
+def bussola(M):
+    L=[lathe([(0,0),(1.85,0),(1.97,.04),(2.03,.14),(2.03,.46),(1.99,.56),(1.9,.6),(1.8,.58),(1.75,.5),(1.73,.3),(0,.3)],M['body'])]
+    for k in range(24):
+        big=k%6==0; t=math.radians(k*15); r=1.46 if big else 1.55; o=bx(None or (0,0,0),(.055 if big else .03,.3 if big else .13,.03),M['det'],.005); o.matrix_world=Matrix.Rotation(t,4,'Z')@Matrix.Translation((0,r,.32)); L.append(o)
+    c=cur_mesh(M['acc'],.17); c.matrix_world=Matrix.Translation((.05,-.02,.62))@Matrix.Rotation(math.radians(-64),4,'Z')@Matrix.Scale(.6,4); c['acc']=1; L.append(c)
+    L+=[torus((0,2.38,.3),.34,.075,M['body2']),bx((0,2.06,.3),(.4,.24,.3),M['body2'],.05)]
+    return L
+def fotocamera(M):
+    X=math.pi/2; L=[bx((0,0,0),(4.0,1.15,2.35),M['body'],.24),bx((0,.03,1.28),(1.5,.95,.5),M['body'],.14),bx((-1.72,-.28,-.1),(.62,1.0,2.0),M['body2'],.2),bx((0,.03,1.58),(.5,.55,.08),M['det'],.01)]
+    l=lathe([(0,0),(1.13,0),(1.16,.05),(1.16,.3),(1.1,.34),(1.1,.42),(1.14,.46),(1.14,.86),(1.1,.92),(1.0,.96),(1.0,1.3),(.97,1.36),(.9,1.38),(.84,1.34),(.8,1.1),(.62,.95),(0,.95)],M['body2']); l.rotation_euler=(X,0,0); l.location=(.25,-.5,-.08); L.append(l)
+    t=torus((.25,-1.86,-.08),.9,.045,M['acc'],(X,0,0)); t['acc']=1; L.append(t)
+    g=lathe([(.79*math.cos(q),.24*math.sin(q)) for q in [math.pi/2*i/12 for i in range(13)]],M['lens']); g.rotation_euler=(X,0,0); g.location=(.25,-1.5,-.08); L.append(g)
+    for k in range(36):
+        if M.get('nogrip'): break
+        t=2*math.pi*k/36; o=bx((0,0,0),(.07,.05,.3),M['body'],.01); o.matrix_world=Matrix.Translation((.25,-.5,-.08))@Matrix.Rotation(X,4,'X')@Matrix.Rotation(t,4,'Z')@Matrix.Translation((0,1.15,.66)); L.append(o)
+    b=cyl((-1.5,-.1,1.15),(-1.5,-.1,1.34),.2,M['acc']); b['acc']=1; L+=[b]; d=cyl((1.35,0,1.15),(1.35,0,1.42),.36,M['body2']); d['part']=1; L.append(d)
+    return L
+def posa(which,M):
+    bpy.context.view_layer.update()
+    if which=='s':
+        L=bussola(M); parent(L,Matrix.Translation((0,0,2.3))@Matrix.Rotation(math.radians(24),4,'Z')@Matrix.Rotation(math.radians(52),4,'X')@Matrix.Translation((0,-.2,-.3)))
+    else:
+        L=fotocamera(M); parent(L,Matrix.Translation((.1,0,2.35))@Matrix.Rotation(math.radians(8),4,'X')@Matrix.Rotation(math.radians(-32),4,'Z')@Matrix.Scale(.92,4))
+    return L
+def cam(c,z=3.4): c.location=(0,-15,z+1.2); look(c,(0,0,2.3)); c.data.shift_y=-.18
+def sA(w): # nero lucido
+    s,c=setup(56,world='0B0B0D',ws=1); K=mat('08080A',.13,1); K2=mat('0C0C0F',.38,.5)
+    posa(w,dict(body=K,body2=K2,acc=mat(BLU,.16,.9),det=mat('E8E9F0',.35,.3),lens=mat('05060F',.03,1)))
+    area((-5,-2,8),(0,0,2.3),2.2,900,(1,1,1)); area((5.5,.5,4.5),(0,0,2.3),1.6,520,(.72,.78,1)); area((0,4,6),(0,0,2.3),3,900,(.3,.42,1)); area((-1,-4,9),(0,0,2.3),5,260,(1,1,1)); area((1,-8,-1),(0,0,2.3),3,70,(.7,.78,1)); cam(c)
+def sB(w): # vetro blu
+    s,c=setup(56,world='0B0B0D',ws=1); s.cycles.max_bounces=18; s.cycles.transmission_bounces=16
+    def gl(h,r=.04,ior=1.28):
+        m=mat(h,r); b=m.node_tree.nodes['Principled BSDF']; b.inputs['Transmission Weight'].default_value=1; b.inputs['IOR'].default_value=ior; return m
+    G=gl('AFBBFF'); G2=gl('5A72FF',.12); posa(w,dict(body=G,body2=G2,acc=mat('FFFFFF',.2,.8),det=mat('FFFFFF',emit=1.5),lens=gl('3D57FF',.02,1.5)))
+    for p,r,e in(((-1.6,3.4,3.6),1.5,2.6),((1.9,3.2,1.2),1.1,1.6)): 
+        q=cyl(Vector(p),Vector(p)+Vector((0,.1,0)),r,mat(BLU,emit=e),n=90)
+    area((-4,-3,8),(0,0,2.3),1.6,500,(1,1,1)); area((5,-2,5),(0,0,2.3),1.2,260,(.8,.86,1)); area((0,3,-2),(0,0,2.3),3,260,(.25,.38,1)); cam(c)
+def sC(w): # filo
+    global NS,BS
+    NS,BS=40,1; s,c=setup(56,world='0B0B0D',ws=1); k=mat('000000',1); nb=k.node_tree.nodes['Principled BSDF']; nb.inputs['Emission Color'].default_value=(*hx('0B0B0D'),1); nb.inputs['Emission Strength'].default_value=1; nb.inputs['Specular IOR Level'].default_value=0
+    L=posa(w,dict(body=k,body2=k,acc=mat(BLU,.2,.7),det=mat('FFFFFF',emit=1),lens=k,nogrip=1)); W=mat('FFFFFF',emit=.95); dg=bpy.context.evaluated_depsgraph_get()
+    for o in L:
+        if o.get('acc') or not o.get('part') or (o.data.materials[0] not in (k,)): continue
+        d=o.copy(); d.data=o.data.copy(); link(d); d.data.materials.clear(); d.data.materials.append(W); w_=d.modifiers.new('w','WIREFRAME'); w_.thickness=.012; w_.use_even_offset=False; w_.offset=1
+    area((-4,-5,8),(0,0,2.3),3,500,(1,1,1)); area((4,-5,4),(0,0,2.3),3,200,(1,1,1)); cam(c); NS,BS=72,3
+def sD(w): # set cinematografico
+    s,c=setup(56,'AgX',world='05060A',ws=.5); W=mat('E9E8E4',.75); cove(mat('1A1B22',.7),y=9)
+    L=posa(w,dict(body=W,body2=W,acc=mat(BLU,.25,.7),det=mat('3A3B44',.6),lens=mat('0A0B12',.05,1)))
+    lo=min((o.matrix_world@Vector(v)).z for o in L for v in o.bound_box); T=Matrix.Translation((0,0,.95-lo)); 
+    for o in L: o.matrix_world=T@o.matrix_world
+    cyl((0,0,0),(0,0,.95),1.7,mat('101116',.5,.3),n=120)
+    l=bpy.data.lights.new('sp','SPOT'); l.energy=5200; l.spot_size=math.radians(25); l.spot_blend=.12; l.shadow_soft_size=.06; l.color=(1,.95,.88); o=link(bpy.data.objects.new('sp',l)); o.location=(-6.5,-5,11.5); look(o,(0,0,1.9))
+    area((6,5,5),(0,0,2.2),2.5,420,(.12,.24,1)); area((-7,6,3),(0,0,2),2,200,(.15,.25,1))
+    v=bpy.data.materials.new('v'); v.use_nodes=True; nt=v.node_tree; nt.nodes.clear(); pv=nt.nodes.new('ShaderNodeVolumeScatter'); pv.inputs['Density'].default_value=.014; pv.inputs['Anisotropy'].default_value=.3; ou=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(pv.outputs[0],ou.inputs['Volume']); box((0,0,6),(30,17,13),v,.0)
+    c.location=(0,-16,4.6); look(c,(0,0,2.5)); c.data.shift_y=-.18; c.data.lens=54
+for _k in 'ABCD':
+    for _w in 'sc': globals()['st%s_%s'%(_k,_w)]=(lambda f,w:(lambda:f(w)))(globals()['s'+_k],_w)
+
+# ===== Serie "opaca": oggetti colorati e opachi, sfondo trasparente (900x900 o simili)
+RO,GI,RS,VE,LI,CR,NA='FF4B1F','FFC21A','FF8CC6','00A870','B5A0FF','FFF0DA','17184A'
+def op(h,r=.82): return mat(h,r,0,.12)
+def solido(P,d,m,bev=.06,seg=5):
+    import bmesh; n=len(P); V=[(x,y*0+z,0) for x,y,z in []]; V=[(x,yy,z) for yy in(-d/2,d/2) for x,z in P]
+    o=mesh(V,[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(k,k+n,(k+1)%n+n,(k+1)%n) for k in range(n)],m); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(o.data)
+    v=o.modifiers.new('b','BEVEL'); v.width=bev; v.segments=seg; v.limit_method='ANGLE'; v.angle_limit=math.radians(40)
+    for p in o.data.polygons: p.use_smooth=True
+    o.modifiers.new('w','WEIGHTED_NORMAL').keep_sharp=False; return o
+def tondo(w,h,r,c=(0,0),n=12):
+    Q=[]
+    for sx,sz,t0 in((1,1,0),(-1,1,90),(-1,-1,180),(1,-1,270)):
+        for k in range(n+1): t=math.radians(t0+90*k/n); Q.append((c[0]+sx*(w/2-r)+r*math.cos(t),c[1]+sz*(h/2-r)+r*math.sin(t)))
+    return Q
+def lastra(w,h,r,d,m,c=(0,0),y=0,bev=.05):
+    o=solido(tondo(w,h,r,c),d,m,bev); o.location.y=y; return o
+def disco(c,r,d,m,y=0):
+    o=solido([(c[0]+r*math.cos(2*math.pi*k/64),c[1]+r*math.sin(2*math.pi*k/64)) for k in range(64)],d,m,.07); o.location.y=y; return o
+def palco(lens=88):
+    s,c=setup(lens,world='FFFFFF',ws=.62); s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'
+    area((-5,-5,7),(0,0,0),3.2,620,(1,.98,.95)); area((6,-5,1),(0,0,0),3,150,(.9,.94,1)); area((1,5,6),(0,0,0),4,260,(1,1,1)); c.location=(0,-15,1.2); look(c,(0,0,0)); return s,c
+def gira(L,rz,rx=8,ry=0,sc=1,t=(0,0,0)): parent(L,Matrix.Translation(t)@Matrix.Rotation(math.radians(rx),4,'X')@Matrix.Rotation(math.radians(rz),4,'Z')@Matrix.Rotation(math.radians(ry),4,'Y')@Matrix.Scale(sc,4))
+def op_strategie():
+    palco(); L=bussola(dict(body=op(RO),body2=op(GI),acc=op(BLU,.7),det=op(NA))); L.append(cyl((0,0,.24),(0,0,.312),1.72,op(CR),n=96))
+    parent(L,Matrix.Translation((0,0,-.25))@Matrix.Rotation(math.radians(24),4,'Z')@Matrix.Rotation(math.radians(56),4,'X')@Matrix.Translation((0,-.1,-.3)))
+def op_foto():
+    palco(); L=fotocamera(dict(body=op(RS),body2=op(GI),acc=op(RO),det=op(CR),lens=op(BLU,.55)))
+    L[2].data.materials[0]=op(VE); L[-1].data.materials[0]=op(LI); gira(L,-32,10,0,1.02,(.05,0,-.05))
+def op_identita():
+    palco(); f=bpy.data.fonts.load(''+os.environ.get('FONT','InterTight-800.ttf')+''); cu=bpy.data.curves.new('A','FONT'); cu.body='A'; cu.font=f; cu.size=5.0; cu.extrude=.4; cu.bevel_depth=.09; cu.bevel_resolution=6; cu.offset=-.06; cu.align_x='CENTER'; cu.materials.append(op(RO)); o=link(bpy.data.objects.new('A',cu)); o.matrix_world=Matrix.Translation((-.3,0,-1.8))@Matrix.Rotation(math.pi/2,4,'X'); L=[o]
+    R=Matrix.Translation((1.75,-.8,.1))@Matrix.Scale(1.12,4)@Matrix.Rotation(math.radians(17),4,'Y'); pen=[cyl((0,0,-1.1),(0,0,1.25),.24,op(GI),n=6),cyl((0,0,1.25),(0,0,1.42),.25,op(LI),n=32),cyl((0,0,1.42),(0,0,1.72),.24,op(RS),n=32),cyl((0,0,-1.1),(0,0,-1.52),.235,op(CR),.085,n=32),cyl((0,0,-1.52),(0,0,-1.68),.085,op(NA),.02,n=24)]
+    bpy.context.view_layer.update()
+    for q in pen: q.matrix_world=R@q.matrix_world
+    L+=pen; L+=[disco((-1.75,1.5),.48,.26,op(BLU),-.25),disco((-1.95,.35),.36,.26,op(VE),-.5),disco((-2.05,-.5),.28,.26,op(RS),-.62)]
+    gira(L,-20,8,0,1.06,(.05,0,.05))
+def op_sito():
+    palco(); L=[lastra(4.3,3.1,.26,.34,op(CR)),lastra(4.3,.62,.26,.4,op(VE),(0,1.24),-.02)]
+    L+=[disco((-1.78+k*.3,1.24),.1,.12,op(h),-.24) for k,h in enumerate((RO,GI,CR))]
+    L+=[lastra(1.75,1.5,.16,.24,op(RS),(-1.0,-.1),-.27),lastra(1.55,.26,.13,.16,op(NA),(1.05,.5),-.24),lastra(1.55,.16,.08,.14,op(LI),(1.05,.12),-.23),lastra(1.2,.16,.08,.14,op(LI),(.875,-.14),-.23),lastra(1.05,.44,.22,.24,op(RO),(.8,-.68),-.27),lastra(3.6,.2,.1,.14,op(GI),(-.05,-1.2),-.23),disco((-1.35,.2),.2,.18,op(GI),-.44)]
+    L.append(solido([(-1.8,-.78),(-1.25,-.1),(-.95,-.42),(-.62,.02),(-.2,-.78)],.16,op(VE),.05)); L[-1].location.y=-.43
+    k=cur_mesh(op(BLU,.7)); k.matrix_world=Matrix.Translation((2.1,-.95,-1.5))@Matrix.Rotation(math.radians(90),4,'X')@Matrix.Scale(.56,4); L.append(k); gira(L,-27,9,0,.94,(-.1,0,.42))
+def cuore(c,sz): 
+    Q=[]
+    for k in range(60): t=2*math.pi*k/60; Q.append((c[0]+sz*16*math.sin(t)**3/16,c[1]+sz*(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/16))
+    return Q
+def op_social():
+    palco(); L=[lastra(2.2,4.1,.4,.4,op(BLU)),lastra(1.92,3.8,.28,.1,op(CR),(0,0),-.2,.03),lastra(1.66,1.66,.18,.16,op(GI),(0,.52),-.29),disco((-.62,1.62),.17,.12,op(RS),-.27),lastra(.9,.13,.065,.08,op(NA),(.1,1.62),-.26),lastra(1.66,.15,.07,.08,op(LI),(0,-.62),-.26),lastra(1.1,.15,.07,.08,op(LI),(-.28,-.88),-.26)]
+    L+=[lastra(.74,.5,.14,.12,op(h),(-.46+k*.92,-1.42),-.28) for k,h in enumerate((VE,RS))]
+    q=solido([(-.28,.14),(-.28,.9),(.4,.52)],.22,op(RO),.08); q.location.y=-.46; L.append(q)
+    h=solido(cuore((1.42,1.05),.56),.34,op(RO),.12); h.location.y=-.75; L.append(h)
+    b=solido(tondo(1.5,.86,.3,(-1.42,-.62)),.32,op(VE),.1); b.location.y=-.8; t=solido([(-1.2,-.92),(-.72,-.92),(-.84,-1.36)],.3,op(VE),.05); t.location.y=-.8; L+=[b,t]
+    L+=[disco((-1.42+d,-.62),.1,.12,op(CR),-1.0) for d in(-.36,0,.36)]
+    gira(L,-24,8,0,1.0,(0,0,0))
+def op_ristopulse():
+    s,c=palco(); c.location=(0,-9.5,11.5); look(c,(0,0,.1)); c.data.lens=76
+    lathe([(0,.10),(1.25,.10),(1.38,.13),(1.5,.2),(2.0,.3),(2.08,.33),(2.1,.37),(2.07,.395),(1.98,.38),(1.48,.27),(1.36,.19),(1.2,.165),(0,.165)],op(GI)); torus((0,0,.36),1.99,.045,op(RO))
+    M=Matrix.Translation((0,0,.3))@Matrix.Rotation(math.radians(-14),4,'Z')@Matrix.Rotation(math.radians(-90),4,'X'); L=[lastra(1.25,2.35,.24,.24,op(BLU)),lastra(1.06,2.15,.16,.08,op(CR),(0,0),-.13,.02),lastra(.84,.7,.1,.1,op(RS),(0,.5),-.18,.03),lastra(.84,.12,.06,.06,op(NA),(0,-.04),-.17,.02),lastra(.6,.1,.05,.06,op(LI),(-.12,-.24),-.17,.02),lastra(.84,.28,.14,.1,op(RO),(0,-.74),-.18,.03)]; parent(L,M)
+    m=op(VE)
+    for x,den in((-2.7,1),(2.7,0)):
+        tube([(x,-1.9,.1),(x,-.6,.12),(x,.3,.14),(x,.75,.18)],.1,m,3)
+        if den:
+            for d in(-.2,0,.2): tube([(x+d*.5,.7,.18),(x+d,.95,.16),(x+d,1.3,.16),(x+d,1.75,.22)],.055,m,3)
+            bx((x,.86,.16),(.46,.3,.12),m,.05)
+        else: bx((x,1.15,.17),(.36,1.35,.1),m,.045)
 import time
 for n in sys.argv[1:]:
     t=time.time(); globals()[n](); render(f'{OUT}/{n}.png'); print('SEC',n,round(time.time()-t),flush=True)
