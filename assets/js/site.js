@@ -199,7 +199,7 @@
     var s = CAM / (CAM - z) * FIT; return [x * s, y * s];
   }
   function Cursor3D(cv, skin) {
-    var size = 0, gl = null, pr, n = 0, ready = false, self = this, dark = skin === 'bianco';
+    var size = 0, gl = null, pr, n = 0, ready = false, self = this, tex = {};
     this.cv = cv; this.pose = [0.5, -0.42, 0.06]; this.last = '';
     this.tip = function (pose) { var t = project(rot.apply(null, pose), TIP), c = cv.clientWidth; return [(t[0] * 0.5 + 0.5) * c, (0.5 - t[1] * 0.5) * c]; };
     this.draw = function (pose) {
@@ -219,8 +219,19 @@
         [[0, 0], [0, -17], [3.9, -13.3], [6.5, -19.3], [9.3, -18.1], [6.75, -12.2], [12.1, -12.2]].forEach(function (p, i) {
           var q = project(m, [(p[0] - 5) * 0.2, (p[1] + 9.5) * 0.2, 0]); g[i ? 'lineTo' : 'moveTo']((q[0] * 0.5 + 0.5) * px, (0.5 - q[1] * 0.5) * px);
         });
-        g.closePath(); g.lineJoin = 'round'; g.lineWidth = px * 0.03; g.fillStyle = g.strokeStyle = dark ? '#fff' : '#1230FF'; g.fill(); g.stroke();
+        g.closePath(); g.lineJoin = 'round'; g.lineWidth = px * 0.03; g.fillStyle = g.strokeStyle = skin === 'bianco' ? '#fff' : '#1230FF'; g.fill(); g.stroke();
       }
+    };
+    this.skin = function (name) { // cambia la luce del cursore: blu o bianco
+      if (name === skin) return; skin = name; self.last = '';
+      if (gl && ready) { if (tex[name]) gl.bindTexture(gl.TEXTURE_2D, tex[name]); else load(name).then(function (img) { upload(name, img); self.last = ''; }); }
+    };
+    var load = function (name) { return new Promise(function (ok, no) { var img = new Image(); img.onload = function () { ok(img); }; img.onerror = no; img.src = '/assets/media/cursore-' + name + '.webp'; }); };
+    var upload = function (name, img) {
+      tex[name] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex[name]); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
+      if (skin !== name && tex[skin]) gl.bindTexture(gl.TEXTURE_2D, tex[skin]);
     };
     try { gl = window.fetch && cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) { gl = null; }
     if (!gl) return;
@@ -231,18 +242,16 @@
       gl.attachShader(p, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec3 N,P;uniform sampler2D t;void main(){vec3 n=normalize(normalize(N)+vec3(P.xy*.27,0.));gl_FragColor=vec4(texture2D(t,n.xy*.49+.5).rgb,1.);}'));
       gl.linkProgram(p); gl.useProgram(p); pr = { m: gl.getUniformLocation(p, 'm') };
       gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
-      var img = new Image();
+      tex = {}; var first = skin;
       Promise.all([
         fetch('/assets/media/cursore.bin').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }),
-        new Promise(function (ok, no) { img.onload = ok; img.onerror = no; img.src = '/assets/media/cursore-' + skin + '.webp'; })
+        load(first)
       ]).then(function (a) {
         var h = new Uint32Array(a[0], 0, 2), nv = h[0], vb = new Int16Array(a[0], 8, nv * 6), ib = new Uint16Array(a[0], 8 + nv * 12, h[1]); n = h[1];
         gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, vb, gl.STATIC_DRAW);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ib, gl.STATIC_DRAW);
         [['p', 0], ['n', 6]].forEach(function (q) { var l = gl.getAttribLocation(p, q[0]); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.SHORT, true, 12, q[1]); });
-        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-        [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
+        upload(first, a[1]);
         ready = true; self.last = ''; self.draw(self.pose); cv.classList.add('ok');
       }).catch(function () { cv.classList.add('ko'); });
     };
@@ -259,11 +268,23 @@
     new IntersectionObserver(function (en) { var v = en[en.length - 1].isIntersecting; if (v === on) return; on = v; cancelAnimationFrame(id); if (on) id = requestAnimationFrame(loop); }, { rootMargin: '10% 0px' }).observe(el);
   }
 
+  /* La testata (e la barra del browser su iPhone) prende il colore della fascia che ha sotto */
+  var bands = [].slice.call(document.querySelectorAll('main > .blu, main > .nero, body > .foot')), head = document.querySelector('.nav'), theme = document.querySelector('meta[name="theme-color"]'), tone = '';
+  function syncTone() {
+    var y = head ? head.offsetHeight / 2 : 30, t = 'chiaro';
+    bands.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) t = b.classList.contains('blu') ? 'blu' : b.classList.contains('nero') ? 'nero' : 'chiaro'; });
+    if (t === tone || !head) return;
+    head.classList.remove('blu', 'nero', 'chiaro'); head.classList.add(t); tone = t;
+    if (theme) theme.content = { blu: '#1230FF', nero: '#0B0B0D', chiaro: '#F6F6F4' }[t];
+  }
+  var toneWait = false, askTone = function () { if (!toneWait) { toneWait = true; requestAnimationFrame(function () { toneWait = false; syncTone(); }); } };
+  window.addEventListener('scroll', askTone, { passive: true }); window.addEventListener('resize', askTone); syncTone();
+
   /* Apertura: "direzione" è storta, il cursore la prende e la raddrizza. Un tocco sulla parola la storta di nuovo. */
   var cz = document.querySelector('[data-cz]');
   if (cz) (function () {
     var inn = cz.querySelector('.cz-in'), h1 = cz.querySelector('.cz-h'), box = cz.querySelector('.cz-box'), stem = cz.querySelector('.cz-stem'), deg = cz.querySelector('.cz-deg'), tag = cz.querySelector('.cz-tag');
-    var c3 = new Cursor3D(cz.querySelector('.cz-cur'), 'blu'), REST = [0.5, -0.42, 0.06], START = 9;
+    var c3 = new Cursor3D(cz.querySelector('.cz-cur'), cz.classList.contains('blu') ? 'bianco' : 'blu'), REST = [0.5, -0.42, 0.06], START = 9;
     var ang = START, pos = null, pv = null, pose = REST.slice(), seg = [], t0 = 0, lastDeg = '', drop = null;
     function handle(a) { // punta della maniglia, con la parola ruotata di a gradi attorno al bordo sinistro
       var ox = h1.offsetLeft + box.offsetLeft, oy = h1.offsetTop + box.offsetTop, h = box.offsetHeight, x = stem.offsetLeft, y = h / 2 + stem.offsetHeight, r = a * D2R;
@@ -295,6 +316,8 @@
     box.addEventListener('click', function () {
       if (seg.length) return;
       cz.classList.remove('done', 'pick');
+      var tones = ['blu', 'nero', 'chiaro'], now = tones.findIndex(function (n) { return cz.classList.contains(n); }), nx = tones[(now + 1) % 3]; // a ogni tocco cambia anche lo sfondo
+      cz.classList.remove(tones[now]); cz.classList.add(nx); c3.skin(nx === 'blu' ? 'bianco' : 'blu'); syncTone();
       var to = (Math.random() < 0.35 ? -1 : 1) * (6 + Math.random() * 6), p0 = pos.slice();
       seg.push([420, function (k) { setAng(to * back(k)); var e = out(k); pos = drop = [p0[0] + 46 * e, p0[1] + 54 * e]; }]);
       seg.push([260, function () { pos = drop; }]);

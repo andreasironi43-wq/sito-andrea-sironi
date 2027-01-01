@@ -92,7 +92,7 @@ const methodArt = [
 ].map((h, i) => `<div class="art dm dm${i + 1}${i ? '' : ' on'}">${h}</div>`).join('');
 
 // Sezione Metodo (unica versione, usata in home e in Chi sono): una sola schermata, senza scorrimento bloccato.
-const methodStage = (head = '') => `<section class="method section has-orbs" id="metodo" data-method aria-label="Metodo di lavoro: cinque fasi">
+const methodStage = (head = '') => `<section class="method section has-orbs nero" id="metodo" data-method aria-label="Metodo di lavoro: cinque fasi">
   ${orbs([['indigo', 'os-l', 0.3], ['cyan', 'os-r', 0.3]])}
   <div class="wrap">
     ${head}
@@ -143,7 +143,7 @@ const intro = (id, tag, tagColor, title, lead, orbList) => `<section class="intr
 </section>`;
 
 // Sezione "Perché nel tempo": pagina Servizi.
-const storySection = `<section class="story" id="perche" aria-labelledby="band-t">
+const storySection = `<section class="story nero" id="perche" aria-labelledby="band-t">
   <div class="story-pin">
     <span class="orb o-m" style="--c:var(--purple)" aria-hidden="true"></span><span class="orb o-n" style="--c:var(--pink)" aria-hidden="true"></span>
     <div class="wrap story-grid">
@@ -169,11 +169,11 @@ const scrub = (t) => t.split(' ').map((w) => `<span class="w">${esc(w)}</span>`)
 
 export function home() {
   const body = `
-<section class="hero cz" aria-labelledby="h1" data-cz>
+<section class="hero cz blu" aria-labelledby="h1" data-cz>
   <div class="wrap cz-in">
     <p class="cz-top">Art director e marketing strategist · ${site.city}, Brianza</p>
     <h1 class="cz-h" id="h1"><span class="cz-a">Do una</span> <span class="cz-box"><span class="cz-word">direzione</span><i class="cz-hs" aria-hidden="true"><u></u><u></u><u></u><u></u></i><span class="cz-stem" aria-hidden="true"></span><span class="cz-deg" aria-hidden="true">0°</span></span></h1>
-    ${cursor3d('cz-cur')}<span class="cz-tag" aria-hidden="true">Andrea</span>
+    ${cursor3d('cz-cur', 'bianco')}<span class="cz-tag" aria-hidden="true">Andrea</span>
     <div class="cz-foot">
       <p class="cz-b">Poi la realizzo.</p>
       <p class="cz-p">Decido con PMI, ristoranti e hotel <strong>cosa dire, a chi e con quali priorità</strong>. Poi lo trasformo in identità, sito, contenuti e campagne.</p>
@@ -185,7 +185,7 @@ export function home() {
   </div>
 </section>
 
-<section class="section has-orbs situ" aria-labelledby="pb-t">
+<section class="section has-orbs situ nero" aria-labelledby="pb-t">
   ${orbs([['cyan', 'os-r', 0.35], ['pink', 'os-l', 0.2]])}
   <div class="wrap">
     <div class="say" data-scrub>
@@ -203,7 +203,7 @@ export function home() {
       <p class="label tag" style="--t:var(--blue)">Come posso aiutarti</p>
       <h2 class="h2" id="paths-t">Tre percorsi.<br><em>Si entra da quello che serve.</em></h2>
     </div>
-    <div class="trio">${paths.map((p, i) => `<a class="glass trio-card" href="/servizi/#${p.id}" style="--c:${['#4C9DFF', 'var(--indigo)', 'var(--purple)'][i]};--d:${i * 90}ms" data-rv>
+    <div class="trio">${paths.map((p, i) => `<a class="glass trio-card ${['chiaro', 'blu', 'nero'][i]}" href="/servizi/#${p.id}" style="--c:${['#4C9DFF', 'var(--indigo)', 'var(--purple)'][i]};--d:${i * 90}ms" data-rv>
       ${art(`serie-${p.id}`, 1200, 864, 'trio-img', '(min-width:900px) 32vw, 92vw')}
       <span class="label">${esc(p.title)}</span>
       <h3>${esc(p.name)}</h3>
@@ -213,9 +213,9 @@ export function home() {
   </div>
 </section>
 
-<section class="cta-band has-orbs" aria-labelledby="first-t">
+<section class="cta-band has-orbs blu" aria-labelledby="first-t">
   ${orbs([['mint', 'os-r', 0.3]])}
-  <div class="wrap"><div class="glass band-card" style="--c:var(--purple)" data-rv>
+  <div class="wrap"><div class="band-card" style="--c:var(--purple)" data-rv>
     <p class="label" style="color:var(--purple)">Il primo passo</p>
     <h2 class="h3 band-title" id="first-t">Non sai da quale percorso partire?</h2>
     <p>Mezz'ora, di persona in Brianza o in videochiamata. Mi racconti la situazione, ti dico cosa vedo e cosa farei. Non si paga e non impegna.</p>
@@ -282,7 +282,7 @@ ${cases.map((c, i) => `<section class="panel panel-work has-orbs" aria-labelledb
 </section>
 </div>
 
-` : ''}<section class="section has-orbs" id="ristopulse" aria-labelledby="rp-t">
+` : ''}<section class="section has-orbs nero" id="ristopulse" aria-labelledby="rp-t">
   ${orbs([['mint', 'os-l', 0.3], ['blue', 'os-r', 0.25]])}
   <div class="wrap">
     <div class="glass rp-card" style="--c:var(--pink)" data-rv>
@@ -364,7 +364,7 @@ export function servicesIndex() {
 </section>`).join('');
 
   const body = `
-<section class="page-hero" aria-labelledby="h1">
+<section class="page-hero nero" aria-labelledby="h1">
   ${orbs([['indigo','oh-1',0.4],['cyan','oh-2',0.2],['pink','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Servizi', '/servizi/']])}
@@ -414,7 +414,7 @@ export function servicePage(slug) {
   const others_ = Object.entries(services).filter(([k]) => k !== slug);
   const path = `/servizi/${slug}/`;
   const body = `
-<section class="page-hero" aria-labelledby="h1">
+<section class="page-hero nero" aria-labelledby="h1">
   ${orbs([['blue','oh-1',0.4],['purple','oh-2',0.2],['cyan','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Servizi', '/servizi/'], [s.h1, path]])}
@@ -485,7 +485,7 @@ ${contactCta({ where: `servizio-${slug}` })}`;
 /* =========================================================== LAVORI */
 export function worksIndex() {
   const body = `
-<section class="page-hero" aria-labelledby="h1">
+<section class="page-hero nero" aria-labelledby="h1">
   ${orbs([['purple','oh-1',0.4],['pink','oh-2',0.2],['blue','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Lavori', '/lavori/']])}
@@ -628,7 +628,7 @@ ${contactCta({ where: `caso-${cs.slug}`, title: 'Hai un progetto<br><em>simile i
 /* =========================================================== CHI SONO */
 export function about() {
   const body = `
-<section class="page-hero" aria-labelledby="h1">
+<section class="page-hero blu" aria-labelledby="h1">
   ${orbs([['cyan','oh-1',0.4],['indigo','oh-2',0.2],['mint','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Chi sono', '/chi-sono/']])}
@@ -675,16 +675,11 @@ export function about() {
   </div>
 </section>
 
-<section class="intro has-orbs" aria-labelledby="m-t">
-  ${orbs([['indigo','os-l',0.3]])}
-  <div class="wrap" data-rv>
-    <p class="label tag" style="--t:var(--indigo)">Metodo</p>
-    <h2 class="h2" id="m-t">Cinque fasi,<br><em>in quest'ordine.</em></h2>
-    <p class="lead" style="margin-top:20px">L'ordine conta: l'identità viene dopo la strategia, la produzione dopo l'identità. E l'ultima fase riporta alla prima.</p>
-  </div>
-</section>
-
-${methodStage()}
+${methodStage(`<div class="section-head" data-rv>
+      <p class="label tag">Metodo</p>
+      <h2 class="h2" id="m-t">Cinque fasi,<br><em>in quest'ordine.</em></h2>
+      <p class="lead">L'ordine conta: l'identità viene dopo la strategia, la produzione dopo l'identità. E l'ultima fase riporta alla prima.</p>
+    </div>`)}
 
 <section class="section has-orbs" id="con-chi" aria-labelledby="who-t">
   ${orbs([['purple','os-r',0.45]])}
@@ -715,7 +710,7 @@ ${contactCta({ where: 'chi-sono-cta' })}`;
 /* =========================================================== CONTATTI */
 export function contact() {
   const body = `
-<section class="page-hero" aria-labelledby="h1">
+<section class="page-hero blu" aria-labelledby="h1">
   ${orbs([['mint','oh-1',0.4],['blue','oh-2',0.2],['purple','oh-3',0.55]])}
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Contatti', '/contatti/']])}
@@ -834,7 +829,7 @@ export function restaurants() {
     [pc, 'Un bar che cambia volto quattro volte al giorno: format grafico ricorrente per i piatti, foto in luce naturale per sala e bar, piano editoriale.'],
   ];
   const body = `
-<section class="hero hx lp-hero" aria-labelledby="h1">
+<section class="hero hx lp-hero nero" aria-labelledby="h1">
   ${orbs([['pink', 'o-a', 0.45], ['purple', 'o-b', 0.25], ['cyan', 'o-d', 0.15]])}
   <div class="wrap hx-grid">
     <div class="hx-text">
@@ -990,7 +985,7 @@ export function businesses() {
     ['Chi segue il lavoro?', 'Io, dall\'inizio alla fine. Parlate sempre con chi fa il lavoro.'],
   ];
   const body = `
-<section class="a-hero" aria-labelledby="h1">
+<section class="a-hero nero" aria-labelledby="h1">
   <div class="wrap">
     ${crumbs([['Home', '/'], ['Per PMI', '/pmi/']])}
     <p class="a-eyebrow" data-rv>Per PMI · Brianza, Lecco, Monza, Milano</p>
@@ -1142,7 +1137,7 @@ export function cookies() {
 
 export function notFound() {
   const body = `
-<section class="page-hero nf" aria-labelledby="h1"><div class="wrap">
+<section class="page-hero blu nf" aria-labelledby="h1"><div class="wrap">
   <p class="label tag">Errore 404</p>
   <h1 class="h1" id="h1">Questa pagina <em>non esiste.</em></h1>
   <p class="lead">L'indirizzo è sbagliato o la pagina è stata spostata. Da qui puoi ripartire:</p>
@@ -1190,7 +1185,7 @@ export function restaurantsCheckup() {
     [ca, 'Da destinazione gastronomica a rifugio tra le colline: tono, format editoriali, sito con le prenotazioni.'],
   ];
   const body = `
-<section class="hero lp-hero ck-hero has-orbs" aria-labelledby="h1">
+<section class="hero lp-hero ck-hero blu has-orbs" aria-labelledby="h1">
   ${orbs([['pink', 'o-a', 0.3], ['purple', 'o-b', 0.15]])}
   <div class="wrap ck-grid">
     <div class="ck-text">
@@ -1272,7 +1267,7 @@ export function restaurantsCheckup() {
 
 export function restaurantsCheckupThanks() {
   const body = `
-<section class="hero lp-hero ck-hero ck-thanks has-orbs" aria-labelledby="h1">
+<section class="hero lp-hero ck-hero blu ck-thanks has-orbs" aria-labelledby="h1">
   ${orbs([['mint', 'o-a', 0.2], ['purple', 'o-b', 0.15]])}
   <div class="wrap">
     <p class="label ck-label"><span class="dot" aria-hidden="true"></span>Richiesta ricevuta</p>

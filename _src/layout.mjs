@@ -38,7 +38,7 @@ export function quickContacts(where) {
 }
 
 export function contactCta({ title = 'Raccontami<br><em>dove vuoi arrivare.</em>', text = 'Scrivimi due righe sul progetto. Ti propongo una prima conversazione di mezz\'ora, gratuita: ti dico cosa vedo e cosa farei.', where = 'cta', id = '' } = {}) {
-  return `<section class="section"${id ? ` id="${id}"` : ''} aria-labelledby="cta-t"><div class="wrap"><div class="contact-cta" data-rv>
+  return `<section class="section blu cta-sec"${id ? ` id="${id}"` : ''} aria-labelledby="cta-t"><div class="wrap"><div class="contact-cta" data-rv>
   ${cursor3d('cta-cur', 'bianco')}
   <p class="label tag" style="--t:var(--amber)">Iniziamo</p>
   <h2 class="h2" id="cta-t">${title}</h2>
@@ -57,7 +57,7 @@ function header(current) {
   <a class="nav-cta" href="/contatti/">Raccontami il progetto</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu"><span class="burger-in"><span></span><span></span></span></button>
 </div></header>
-<div class="sheet" id="menu-mobile">
+<div class="sheet blu" id="menu-mobile">
   <nav aria-label="Menu mobile"><ul>${nav.map((n) => `<li><a href="${n.href}"${current === n.href ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('')}</ul></nav>
   <div class="sheet-foot">
     <a class="btn btn-primary" href="/contatti/">Raccontami il progetto</a>
@@ -76,7 +76,7 @@ function bareHeader(cta) {
 }
 function bareFooter() {
   const year = new Date().getFullYear();
-  return `<footer class="foot foot-bare" role="contentinfo"><div class="wrap">
+  return `<footer class="foot foot-bare nero" role="contentinfo"><div class="wrap">
   <p class="body small">Andrea Sironi · ${esc(site.role)} · ${site.city} (${site.province})${site.vat ? ' · P.IVA ' + esc(site.vat) : ''}</p>
   <p class="body small">© ${year} · <a href="/privacy-policy/">Privacy</a> · <a href="/cookie-policy/">Cookie</a> · <a href="mailto:${site.email}" data-where="bare-foot">${site.email}</a></p>
 </div></footer>`;
@@ -84,7 +84,7 @@ function bareFooter() {
 
 function footer() {
   const year = new Date().getFullYear();
-  return `<footer class="foot" role="contentinfo"><div class="wrap">
+  return `<footer class="foot nero" role="contentinfo"><div class="wrap">
   <div class="foot-grid">
     <div>
       <h2>Direzione e realizzazione della comunicazione, per aziende che vogliono farsi capire.</h2>
@@ -139,6 +139,7 @@ export function page({ path, title, description, body, current, noindex = false,
   const analytics = site.analytics === 'vercel'
     ? '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>'
     : '';
+  const tone = (body.match(/<section class="[^"]*\b(nero|blu)\b/) || [])[1] && /^\s*<section class="[^"]*\b(nero|blu)\b/.test(body) ? body.match(/^\s*<section class="[^"]*\b(nero|blu)\b/)[1] : 'chiaro'; // colore della prima fascia
   return typeset(`<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -148,7 +149,7 @@ export function page({ path, title, description, body, current, noindex = false,
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
-<meta name="theme-color" content="${light ? '#F6F6F4' : '#000000'}">
+<meta name="theme-color" content="${{ blu: '#1230FF', nero: '#0B0B0D', chiaro: '#F6F6F4' }[tone]}">
 <meta name="color-scheme" content="${light ? 'light' : 'dark'}">
 <meta name="author" content="Andrea Sironi">
 <meta property="og:type" content="website">
@@ -174,7 +175,7 @@ ${graph}
 ${analytics}
 </head>
 <body${bodyClass || light ? ` class="${[bodyClass, light ? 'theme-light theme-min' : ''].filter(Boolean).join(' ')}"` : ''}>
-${light ? '' : '<div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'}${bare ? bareHeader(bare) : header(current)}
+${light ? '' : '<div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'}${(bare ? bareHeader(bare) : header(current)).replace('<header class="nav', `<header class="${tone} nav`)}
 ${bodyClass.includes('is-case') ? '<div class="read-progress" aria-hidden="true"><i></i></div>' : ''}
 <main id="main" tabindex="-1">
 ${body}
