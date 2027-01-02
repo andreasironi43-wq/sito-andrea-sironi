@@ -191,3 +191,64 @@ html:has(.is-apple){background:#000!important}
   .ap-chi.ap-chi{position:relative;max-width:1480px;margin:150px auto 0;padding:0 20px;min-height:640px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}.ap-chi > :not(.ap-f){position:relative;z-index:2;margin-left:clamp(20px,7vw,120px)!important}.is-apple main .ap-chi > p{max-width:21em;font-size:1.375rem;text-wrap:pretty}.is-apple main .ap-chi.ap-chi{text-align:left}.is-apple main .ap-chi h2{font-size:4rem}
   .is-apple main .ap-chi .ap-f{position:absolute;left:auto;right:20px;top:0;bottom:0;width:58%;height:100%;margin:0;border-radius:28px;overflow:hidden}.ap-chi .ap-f::after{background:linear-gradient(90deg,#000,rgba(0,0,0,0) 46%)}
 }
+
+/* ---------- animazioni ----------
+   Apertura: parte al caricamento. Il resto: classe .vis messa da apple.js quando l'oggetto entra in vista. */
+.ap-bt{transition:background .25s,scale .25s}.ap-bt:active{scale:.95}
+.ap-ln::after{transition:translate .25s}.ap-po a{transition:background .25s,scale .35s}.ap-po a:active{scale:.98}
+@media (hover:hover){.ap-ln:hover::after,.ap-po a:hover .ap-ln::after{translate:4px 0}}
+.ap-ca img{position:absolute;inset:0}.ap-f{overflow:hidden}
+.is-apple main .ap-ca img ~ i{display:block;z-index:0}.ap-ca img{z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .is-apple{--ez:cubic-bezier(.16,1,.3,1)}
+  @keyframes ap-su{from{opacity:0;translate:0 26px}}
+  @keyframes ap-entra{from{opacity:0;translate:0 90px}}
+  @keyframes ap-sx{from{opacity:0;transform:translateX(46%) rotate(0)}}
+  @keyframes ap-dx{from{opacity:0;transform:translateX(-46%) rotate(0)}}
+  @keyframes ap-apre{from{opacity:0;transform:perspective(170em) rotateX(-72deg)}35%{opacity:1}}
+  @keyframes ap-zoom{from{scale:1.14}}
+  @keyframes ap-pop{from{opacity:0;scale:.5}}
+  .ap-ht h1{animation:ap-su .9s var(--ez) both}.ap-ht h1 span{animation:ap-su .9s var(--ez) .32s both}
+  .ap-ht > p{animation:ap-su .9s var(--ez) .5s both}.ap-ht > .ap-az{animation-delay:.62s}
+  .ap-hd .ce{animation:ap-entra 1.2s var(--ez) .55s both}.ap-hd .sx{animation:ap-sx 1.2s var(--ez) 1s both}.ap-hd .dx{animation:ap-dx 1.2s var(--ez) 1s both}
+  .ap-hd .ce .ap-w > img{animation:ap-zoom 2.6s var(--ez) .55s both}.ap-hd .ap-lap > div{transform-origin:50% 100%;animation:ap-apre 1.5s var(--ez) .7s both}
+  .ap-hd .ap-ri div{animation:ap-su .8s var(--ez) 1.9s both}
+  .faq details[open] > p{animation:ap-su .5s var(--ez) both}
+
+  .fermo *{transition:none!important}
+  .an .sale{opacity:0;translate:0 26px;transition:opacity .8s var(--ez),translate .9s var(--ez);transition-delay:calc(var(--n,0)*80ms)}
+  .an .sale.vis{opacity:1;translate:0 0}
+  .an .ogg:not(.vis):is(.ap-fg,.ap-ca,.ap-mf,.ap-tel){opacity:0;translate:0 50px}
+  .an .ogg:is(.ap-fg,.ap-ca,.ap-mf,.ap-tel){transition:opacity .8s var(--ez),translate 1.1s var(--ez)}
+  /* foglio: si compila riga per riga */
+  .an .ap-fg p{transition:opacity .6s calc(.5s + var(--n,0)*.28s)}.an .ap-fg i{transform-origin:0 50%;transition:scale .8s var(--ez) calc(.65s + var(--n,0)*.28s)}
+  .an .ap-fg:not(.vis) p{opacity:0}.an .ap-fg:not(.vis) i{scale:0 1}
+  /* calendario: le uscite si riempiono, poi si approva */
+  .an .ap-ca img{transition:opacity .4s calc(.5s + var(--n,0)*.19s),scale .6s var(--ez) calc(.5s + var(--n,0)*.19s)}.an .ap-ca:not(.vis) img{opacity:0;scale:.4}
+  .ap-ca u,.ap-mf u{transition:scale .2s,background .3s,color .3s}:is(.ap-ca,.ap-mf) u.premuto{scale:.9}
+  /* ricerca: si scrive, poi arriva il risultato */
+  .an .ap-c > div{transition:opacity .6s,translate .9s var(--ez)}.an .ap-c:not(.scritto) > div{opacity:0;translate:0 24px}
+  @keyframes ap-cur{50%{opacity:0}}
+  .ap-c.scrive > p::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.18em;background:var(--bl);animation:ap-cur .8s steps(1) infinite}
+  /* oggetti con lo stesso marchio: arrivano uno alla volta */
+  .an .ap-og.ogg > *{transition:opacity .6s,translate 1.1s var(--ez),rotate 1.1s var(--ez)}.an .ap-og.ogg > .bgl{transition-delay:.22s}.an .ap-og.ogg > .tnd{transition-delay:.44s}
+  .an .ap-og.ogg:not(.vis) > *{opacity:0}.an .ap-og.ogg:not(.vis) > .mnu{translate:-22% 0;rotate:-7deg}.an .ap-og.ogg:not(.vis) > .bgl{translate:12% -46%;rotate:9deg}.an .ap-og.ogg:not(.vis) > .tnd{translate:70% 0;rotate:120deg}
+  /* portatile: si apre */
+  .an .ap-lap.ogg{transition:opacity .5s}.an .ap-lap.ogg > div{transform-origin:50% 100%;transition:transform 1.4s var(--ez) .1s}.an .ap-lap.ogg:not(.vis){opacity:0}.an .ap-lap.ogg:not(.vis) > div{transform:perspective(170em) rotateX(-72deg)}.an .ap-lap.ogg.vis > div{transform:perspective(170em) rotateX(0)}
+  .an .ap-v2 .ap-tel.ogg{transition-delay:.7s}
+  /* profilo, foto, campioni, zona, prima e dopo */
+  .an .ap-ta .ap-ig img{transition:opacity .5s calc(.35s + var(--n,0)*70ms),scale .6s var(--ez) calc(.35s + var(--n,0)*70ms)}.an .ap-ta .ap-tel:not(.vis) .ap-ig img{opacity:0;scale:.7}
+  .an .ap-mo img{transition:opacity .7s calc(var(--n,0)*.13s),scale 1.1s var(--ez) calc(var(--n,0)*.13s)}.an .ap-mo:not(.vis) img{opacity:0;scale:.93}
+  .an .ap-cm > *{transition:opacity .5s calc(var(--n,0)*.12s),scale .8s var(--ez) calc(var(--n,0)*.12s)}.an .ap-cm:not(.vis) > *{opacity:0;scale:.7}
+  /* legati allo scorrimento */
+  .an .ap-hd .sx{translate:calc(var(--p,0)*-30px) calc(var(--p,0)*-26px);rotate:calc(var(--p,0)*-5deg)}.an .ap-hd .dx{translate:calc(var(--p,0)*30px) calc(var(--p,0)*-26px);rotate:calc(var(--p,0)*5deg)}.an .ap-hd .ce{scale:calc(1 + var(--p,0)*.05)}
+  .an .ap-ma > .mnu{translate:calc((1 - var(--p,1))*-46%) calc((1 - var(--p,1))*16%);rotate:calc((1 - var(--p,1))*-16deg)}.an .ap-ma > .ap-tel{translate:calc((1 - var(--p,1))*34%) calc((1 - var(--p,1))*20%);rotate:calc((1 - var(--p,1))*12deg)}.an .ap-ma > .bgl{translate:calc((1 - var(--p,1))*16%) calc((1 - var(--p,1))*120%);rotate:calc((1 - var(--p,1))*-24deg)}
+  .an .ap-tt li{opacity:clamp(.24,calc(var(--p,1)*20 - var(--n,0)),1)}
+  .an .ap-f{clip-path:inset(calc((1 - var(--p,1))*14%) calc((1 - var(--p,1))*14%) round calc((1 - var(--p,1))*36px))}.an .ap-f img{scale:calc(1.3 - var(--p,1)*.3)}
+  .an .ap-zo i:nth-child(2){transform:translate(-50%,-50%) scale(calc(.14 + var(--p,1)*.86))}.an .ap-zo span{opacity:clamp(0,calc(var(--p,1)*3 - 1.9),1)}
+  .an .ap-e h2{scale:calc(.72 + var(--p,1)*.28);opacity:calc(.15 + var(--p,1)*.85)}
+  .an .ap-pd p{transition:opacity .7s,translate 1s var(--ez)}.an .ap-pd p + p{transition-delay:.75s}.an .ap-pd:not(.vis) p{opacity:0;translate:0 30px}
+}
+:is(.ap-ca,.ap-mf) u.fatto{background:#fff;color:#1E2BD6!important}
+@media print{.an .sale,.an .ogg,.an .ogg *{opacity:1!important;translate:none!important;scale:none!important;rotate:none!important;clip-path:none!important}}
