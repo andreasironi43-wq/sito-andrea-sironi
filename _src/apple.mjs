@@ -6,7 +6,7 @@ import { esc } from './layout.mjs';
 // Le foto sono di lavori reali: si usano senza nomi, loghi o volti riconoscibili.
 // "Il tuo locale" e "La tua azienda" sono esempi inventati.
 export const F = { bar: 'indexhtml-03-ed362df92f', luce: 'lavori-20-075cf9ecfd', mattoni: 'lavori-22-5c092e2211' };
-export const griglia = ['lavori-24-27f0cb6bd5', 'lavori-13-b96b17a01b', 'lavori-34-70b256d8f0', 'lavori-32-35af0985af', 'lavori-12-5ee3474b96', 'lavori-08-b4d1a27e79', 'lavori-33-40351bfcd4', 'lavori-23-946b552628', 'lavori-35-dfd39ddb98'];
+export const griglia = ['lavori-24-27f0cb6bd5', 'lavori-13-b96b17a01b', 'lavori-34-70b256d8f0', 'lavori-32-35af0985af', 'lavori-12-5ee3474b96', 'lavori-08-b4d1a27e79', 'lavori-33-40351bfcd4', 'lavori-23-946b552628', 'lavori-35-dfd39ddb98', 'indexhtml-02-db955eec7e-480', 'lavori-25-48be583b57', 'indexhtml-01-555be03776-480'];
 // Foto del calendario: diverse da quelle della griglia, così nella stessa pagina non si ripetono.
 const mese = { 2: 'lavori-07-4da4d59ab2-480', 5: 'lavori-21-1d6a8a902d', 11: 'lavori-18-6e148a8099', 16: 'lavori-27-a7cb653566', 19: 'lavori-15-f31db83a79', 25: 'lavori-31-ee916914c6' };
 export const ph = (n, { w = 440, h = 550, alt = '', load = 'loading="lazy"' } = {}) => `<img src="/img/${n}.webp" width="${w}" height="${h}" alt="${esc(alt)}" ${load} decoding="async">`;

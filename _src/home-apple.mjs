@@ -6,10 +6,10 @@ import { F, ph, telefono, portatile, sitoLocale, sitoLargo, profilo, ricerca, te
 
 const U = site.url;
 const altri = [
-  ['Strategia.', '/servizi/strategie-marketing/'],
-  ['Logo e immagine.', '/servizi/identita-visiva/'],
-  ['Menu e cataloghi.', '/servizi/#identita'],
-  ['Newsletter.', '/servizi/#regia'],
+  ['Strategia', '/servizi/strategie-marketing/'], ['Nome', '/servizi/#direzione'], ['Logo', '/servizi/identita-visiva/'],
+  ['Testi', '/servizi/#direzione'], ['Video', '/servizi/content-creator/'], ['Menu', '/servizi/#identita'],
+  ['Cataloghi', '/servizi/#identita'], ['Insegne', '/servizi/#identita'], ['Vetrine', '/servizi/#identita'],
+  ['Packaging', '/servizi/identita-visiva/'], ['Annunci social', '/servizi/#regia'], ['Newsletter', '/servizi/#regia'], ['Eventi', '/servizi/#regia'],
 ];
 export function homeApple() {
   const su = 'fetchpriority="high"';
@@ -17,7 +17,7 @@ export function homeApple() {
 <section class="ap-h" aria-labelledby="h1">
   <div class="ap-ht">
     <h1 id="h1">Tutta la tua <b>comunicazione.</b> <span>Parli solo con me.</span></h1>
-    <p>Sono Andrea Sironi. Faccio siti, social, foto e Google Ads per aziende e locali in Brianza.</p>
+    <p>Sono Andrea Sironi. Dalla strategia al logo, dal sito ai social, dalle foto alla pubblicità. Per aziende e locali in&nbsp;Brianza.</p>
     <p class="ap-az"><a class="ap-bt" href="/contatti/" data-where="home-hero">Parliamone</a><a class="ap-ln" href="#servizi">I servizi</a></p>
   </div>
   <div class="ap-hd" aria-hidden="true">
@@ -46,15 +46,16 @@ export function homeApple() {
   </section>
 </div>
 
-<section class="ap-r" aria-labelledby="s5">
-  <h2 id="s5"><small>E il resto</small></h2>
+<section class="ap-r ap-tt" aria-labelledby="s5">
+  <h2 id="s5">E tutto quello che ci sta intorno.</h2>
   <ul>${altri.map(([t, l]) => `<li><a href="${l}">${t}</a></li>`).join('')}</ul>
-  <p>Se serve uno stampatore o uno sviluppatore, lo porto io.</p>
+  <p>Puoi chiedermi una cosa sola o tutto insieme. Se serve uno stampatore o uno sviluppatore, lo porto io.</p>
+  <a class="ap-ln" href="/servizi/">Tutti i servizi</a>
 </section>
 
 <section class="ap-r ap-chi" aria-labelledby="s6">
   <h2 id="s6"><small>Chi sono</small> Piacere, Andrea.</h2>
-  <p>Ho studiato Art Direction alla NABA di Milano e lavoro in proprio a Merate. Scrivo, fotografo, disegno e metto online.</p>
+  <p>Ho studiato Art Direction alla NABA di Milano e lavoro in proprio a Merate. Decido con te cosa dire, poi scrivo, fotografo, disegno e metto online.</p>
   <a class="ap-ln" href="/chi-sono/">Qualcosa in più su di me</a>
 </section>
 ${faqA(domande, 'Prima che tu me lo chieda.')}
@@ -62,8 +63,8 @@ ${chiusura({ where: 'home-cta' })}`;
 
   return page({
     path: '/', current: '/', bodyClass: 'is-apple',
-    title: 'Andrea Sironi — Sito, social e Google Ads per aziende in Brianza',
-    description: 'Tutta la tua comunicazione, e parli solo con me. Sito, social, foto, Google Ads e grafica per aziende e locali tra Lecco, Monza e Milano.',
+    title: 'Andrea Sironi — Comunicazione per aziende e locali in Brianza',
+    description: 'Tutta la tua comunicazione, e parli solo con me. Strategia, logo, sito, foto, social, stampa e pubblicità per aziende e locali tra Lecco, Monza e Milano.',
     body,
     ld: [personLd(),
       { '@type': 'ProfessionalService', '@id': `${U}/#servizio`, name: 'Andrea Sironi — Art director e marketing strategist', url: `${U}/`, email: site.email, telephone: site.phone, founder: { '@id': `${U}/#andrea` }, image: `${U}/og/andrea-sironi.jpg`,
