@@ -156,7 +156,7 @@ export const doors = [
       ['Social', 'Instagram e Facebook', 'Preparo post, storie e testi, e li pubblico. Tengo d\'occhio i messaggi.', '/servizi/social-media-manager/'],
       ['Riepilogo', 'Cosa ha funzionato', 'Ogni mese una pagina: cosa ha funzionato, cosa no e cosa cambiamo.'],
     ]], ['Si aggiunge quando serve', [
-      ['Google Ads', 'Per chi ti sta cercando', 'Ti fai trovare da chi cerca proprio quello che offri, nella tua zona. Il budget lo decidiamo insieme.'],
+      ['Google Ads', 'Per chi ti sta cercando', 'Ti fai trovare da chi cerca proprio quello che offri, nella tua zona. Il budget lo decidiamo insieme.', '/servizi/google-ads/'],
       ['Annunci social', 'Per chi non ti conosce', 'Annunci su Instagram e Facebook, per farti conoscere da chi non ti cerca ancora.'],
       ['Newsletter', 'Per chi è già cliente', 'Una mail a chi ti conosce già, per farlo tornare.'],
       ['Eventi e lanci', 'Per un momento preciso', 'Un\'apertura, una serata, un prodotto nuovo: idea, materiali e comunicazione prima, durante e dopo.'],
@@ -192,6 +192,39 @@ export const method = [
 
 // Servizi con pagina SEO dedicata.
 export const services = {
+  'google-ads': {
+    path: 'regia',
+    seoTitle: 'Google Ads per aziende e locali in Brianza | Andrea Sironi',
+    description: 'Campagne Google Ads per aziende, ristoranti e hotel tra Lecco, Monza e Milano: annunci nella tua zona, pagina di arrivo, budget deciso insieme e riepilogo chiaro.',
+    h1: 'Google Ads',
+    when: [
+      'Chi cerca quello che vendi trova prima i tuoi concorrenti',
+      'Hai già provato gli annunci, ma non sai dire cosa ti hanno portato',
+      'Hai un servizio da spingere adesso, non fra sei mesi',
+    ],
+    items: [
+      ['Parole giuste', 'Quelle che scrive chi vuole comprare, non chi è solo curioso.'],
+      ['Zona', 'L\'annuncio esce dove lavori davvero.'],
+      ['Testi', 'Scritti da me, chiari su cosa offri e a chi.'],
+      ['Pagina di arrivo', 'Chi clicca trova subito quello che cercava e come contattarti.'],
+      ['Misurazione', 'Telefonate, moduli e prenotazioni: contiamo quelli, non i clic.'],
+      ['Correzioni', 'Spengo quello che non porta niente e sposto il budget su quello che funziona.'],
+    ],
+    steps: [
+      ['Guardo cosa cercano', 'Quante persone cercano quello che offri nella tua zona, e chi trovano oggi.'],
+      ['Decidiamo il budget', 'Ti dico da quanto ha senso partire. Se non conviene, ti dico anche quello.'],
+      ['Preparo e accendo', 'Annunci, pagina di arrivo e misurazione. Li vedi prima che partano.'],
+      ['Controllo e correggo', 'Ogni mese un riepilogo semplice: quanto hai speso e cosa è arrivato.'],
+    ],
+    out: 'Il budget degli annunci. Lo paghi direttamente a Google, separato dal mio compenso.',
+    outputs: ['Annunci attivi nella tua zona', 'Una pagina fatta per chi clicca', 'Un riepilogo ogni mese'],
+    faq: [
+      ['Quanto devo spendere?', 'Dipende da quante persone cercano quello che offri e da quanti altri fanno annunci. Te lo dico dopo aver guardato i dati della tua zona. Il budget lo decidi tu e si può cambiare quando vuoi.'],
+      ['Mi garantisci il primo posto?', 'No, e nessuno può farlo: la posizione la decide Google a ogni ricerca. Posso fare in modo che l\'annuncio sia pertinente e che i soldi vadano dove rendono.'],
+      ['Quando si vede qualcosa?', 'I primi segnali arrivano in poche settimane. Serve un po\' di tempo per capire quali ricerche portano clienti veri.'],
+      ['Posso fermarmi?', 'Sì, quando vuoi. Gli annunci si spengono in un momento.'],
+    ],
+  },
   'strategie-marketing': {
     img: 'rigato-strategie',
     role: 'Marketing strategist',

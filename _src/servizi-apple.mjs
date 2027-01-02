@@ -1,7 +1,7 @@
 // Servizi in stile Apple: la pagina con le tre situazioni e le cinque pagine di dettaglio.
 import { site, doors, route, paths, services } from './content.mjs';
 import { esc, page, personLd } from './layout.mjs';
-import { F, telefono, portatile, sitoLargo, sitoLocale, profilo, foglio, oggetti, calendario, mosaico, domande, faqA, chiusura } from './apple.mjs';
+import { F, telefono, portatile, sitoLargo, sitoLocale, profilo, foglio, oggetti, calendario, mosaico, modifica, campioni, primaDopo, zona, annuncio, domande, faqA, chiusura } from './apple.mjs';
 
 const U = site.url;
 const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: U + path })) });
@@ -47,44 +47,53 @@ ${chiusura({ where: 'servizi-cta', titolo: 'Nessuna delle tre? <span>Raccontamel
   });
 }
 
-// Nome, frase, riga e immagine di ogni pagina. Il resto dei testi viene da content.mjs.
+// Nome, frase, riga, immagine di apertura e un momento tutto suo per ogni pagina. Il resto viene da content.mjs.
 const su = 'fetchpriority="high"';
+const v1 = (x, c = '') => `<div class="ap-v1 ${c}" aria-hidden="true">${x}</div>`;
 const schede = {
-  'strategie-marketing': ['Strategia', 'Prima si capisce. <span>Poi si spende.</span>', 'Guardo il tuo settore, chi hai intorno e chi ti sceglie. Poi ti dico dove conviene investire, e dove no.', `<div class="ap-v1">${foglio}</div>`],
-  'identita-visiva': ['Logo e immagine', 'Ti riconoscono da&nbsp;lontano.', 'Logo, colori, caratteri e stile delle foto. Li disegno partendo da come lavori e li porto su quello che usi ogni giorno.', `<div class="ap-v1">${oggetti}</div>`],
-  'sito-web': ['Sito web', 'Si capisce subito.', 'Struttura, testi e grafica, pensati prima per il telefono. È su WordPress, così lo aggiorni anche tu.', `<div class="ap-v1 ap-v2">${portatile(sitoAzienda({ load: su }))}${telefono(sitoLocale(''))}</div>`],
-  'content-creator': ['Foto e video', 'Bello come dal vivo.', 'Vengo da te e fotografo prodotti, spazi e persone al lavoro. Ti consegno tutto pronto per sito, social e stampa.', mosaico(su)],
-  'social-media-manager': ['Social', 'Un mese già pronto.', 'Instagram e Facebook, seguiti ogni mese. Preparo il calendario, tu dici sì, io pubblico e guardo i messaggi.', `<div class="ap-v1 ap-v3">${calendario}${telefono(profilo(''))}</div>`],
+  'strategie-marketing': ['Strategia', 'Prima si capisce. <span>Poi si spende.</span>', 'Guardo il tuo settore, chi hai intorno e chi ti sceglie. Poi ti dico dove conviene investire, e dove no.', v1(foglio),
+    ['Una frase che sia solo tua.', 'Un esempio inventato: la prima va bene per chiunque, la seconda per uno solo.', primaDopo, 1]],
+  'identita-visiva': ['Logo e immagine', 'Ti riconoscono da&nbsp;lontano.', 'Logo, colori, caratteri e stile delle foto. Li disegno partendo da come lavori e li porto su quello che usi ogni giorno.', v1(oggetti),
+    ['Pochi segni. Sempre gli stessi.', 'Un carattere, tre colori e due regole. Così chiunque lavori per te li usa bene.', campioni]],
+  'sito-web': ['Sito web', 'Si capisce subito.', 'Struttura, testi e grafica, pensati prima per il telefono. È su WordPress, così lo aggiorni anche tu.', v1(portatile(sitoAzienda({ load: su })) + telefono(sitoLocale('')), 'ap-v2'),
+    ['Cambi gli orari in un minuto.', 'Scrivi, premi Pubblica, fatto. Ti mostro come si fa finché non sei autonomo.', modifica]],
+  'content-creator': ['Foto e video', 'Bello come dal vivo.', 'Vengo da te e fotografo prodotti, spazi e persone al lavoro. Ti consegno tutto pronto per sito, social e stampa.', mosaico(su), null],
+  'social-media-manager': ['Social', 'Un mese già pronto.', 'Instagram e Facebook, seguiti ogni mese. Preparo il calendario, tu dici sì, io pubblico e guardo i messaggi.', v1(calendario),
+    ['Si vede che è il tuo.', 'Stessi colori, stesso modo di parlare. Chi apre il profilo capisce subito dov\'è.', `<div class="ap-ta">${telefono(profilo('loading="lazy"'))}</div>`]],
+  'google-ads': ['Google Ads', 'Ti cercano già. <span>Fatti trovare.</span>', 'Quando qualcuno cerca quello che vendi, nella tua zona, può trovare te. Il budget lo decidiamo insieme.', `<div class="ap-va">${annuncio}</div>`,
+    ['Solo dove lavori.', 'Gli annunci escono nella zona che scegli tu, non in tutta Italia.', zona]],
 };
 
 export function servicePage(slug) {
   const s = services[slug];
-  const [nome, frase, riga, img] = schede[slug];
+  const [nome, frase, riga, img, momento] = schede[slug];
+  // Come si svolge e cosa resta fuori stanno tra le domande: la pagina resta corta.
+  const faq = [['Come si svolge?', s.steps.map(([t, d], i) => `${i + 1}. ${t}. ${d}`).join('\n')], ...s.faq, ['Cosa non è compreso?', s.out]];
   const path = `/servizi/${slug}/`;
   const altre = Object.entries(schede).filter(([k]) => k !== slug);
   const body = `
 <section class="ap-h" aria-labelledby="h1">
   <div class="ap-ht"><h1 id="h1"><small>${esc(nome)}</small> ${frase}</h1><p>${esc(riga)}</p>
     <p class="ap-az"><a class="ap-bt" href="/contatti/?tipo=${s.path}" data-where="servizio-${slug}">Parliamone</a><a class="ap-ln" href="#comprende">Cosa comprende</a></p></div>
-  <div${img.includes('ap-mo') ? '' : ' aria-hidden="true"'}>${img}</div>
+  ${img}
 </section>
 
 <section class="ap-w3" aria-labelledby="when-t"><h2 id="when-t">Ti riconosci?</h2><ul>${s.when.map((w) => `<li>${esc(w)}.</li>`).join('')}</ul></section>
 
+${momento ? `<section class="ap-m" aria-labelledby="mom-t"><div class="ap-x"><h2 id="mom-t">${esc(momento[0])}</h2><p>${esc(momento[1])}</p></div><div class="ap-mv"${momento[3] ? '' : ' aria-hidden="true"'}>${momento[2]}</div></section>` : ''}
+
 <section class="ap-i" id="comprende" aria-labelledby="inc-t"><h2 id="inc-t">Cosa comprende.</h2>
-  <div class="n${s.items.length}">${s.items.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div></section>
+  <div class="n${s.items.length}">${s.items.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  <div class="ap-o"><h3>Alla fine hai in mano</h3><ul>${s.outputs.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></div></section>
 
-<section class="ap-r ap-o" aria-labelledby="out-t"><h2 id="out-t"><small>Alla fine hai in mano</small></h2><ul>${s.outputs.map((o) => `<li>${esc(o)}.</li>`).join('')}</ul></section>
+${faqA(faq, 'Prima che tu me lo chieda.')}
 
-<section class="ap-k" aria-labelledby="how-t"><h2 id="how-t">Come si svolge.</h2>${passi(s.steps)}<p class="ap-no"><b>Cosa non è compreso.</b> ${esc(s.out)}</p></section>
-${faqA(s.faq, 'Prima che tu me lo chieda.')}
-
-<section class="ap-r" aria-labelledby="rel-t"><h2 id="rel-t"><small>Gli altri servizi</small></h2><ul>${altre.map(([k, [n]]) => `<li><a href="/servizi/${k}/">${esc(n)}.</a></li>`).join('')}</ul><a class="ap-ln" href="/servizi/">Tutti i servizi</a></section>
+<section class="ap-r ap-al" aria-labelledby="rel-t"><h2 id="rel-t"><small>Gli altri servizi</small></h2><ul>${altre.map(([k, [n]]) => `<li><a href="/servizi/${k}/">${esc(n)}</a></li>`).join('')}</ul></section>
 ${chiusura({ where: `servizio-${slug}-cta`, tipo: s.path })}`;
 
   return page({
     path, current: '/servizi/', bodyClass: 'is-apple', title: s.seoTitle, description: s.description, body,
-    ld: [personLd(), crumbLd([['Home', '/'], ['Servizi', '/servizi/'], [s.h1, path]]), faqLd(s.faq),
+    ld: [personLd(), crumbLd([['Home', '/'], ['Servizi', '/servizi/'], [s.h1, path]]), faqLd(faq),
       { '@type': 'Service', name: s.h1, serviceType: s.h1, description: s.description, provider: { '@id': `${U}/#andrea` }, url: U + path,
         areaServed: ['Provincia di Lecco', 'Provincia di Monza e della Brianza', 'Città metropolitana di Milano'].map((n) => ({ '@type': 'AdministrativeArea', name: n })) }],
   });

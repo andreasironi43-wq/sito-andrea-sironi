@@ -2,7 +2,7 @@
 // Nessun effetto legato allo scorrimento. Stili in apple.css, pezzi comuni in apple.mjs.
 import { site, paths } from './content.mjs';
 import { esc, page, personLd } from './layout.mjs';
-import { F, ph, telefono, portatile, sitoLocale, sitoLargo, profilo, ricerca, testo, domande, faqA, chiusura } from './apple.mjs';
+import { F, ph, telefono, portatile, sitoLocale, sitoLargo, profilo, ricerca, testo, calendario, annuncio, domande, faqA, chiusura } from './apple.mjs';
 
 const U = site.url;
 const altri = [
@@ -17,7 +17,7 @@ export function homeApple() {
 <section class="ap-h" aria-labelledby="h1">
   <div class="ap-ht">
     <h1 id="h1">Tutta la tua <b>comunicazione.</b> <span>Parli solo con me.</span></h1>
-    <p>Sito, social, foto e Google Ads per aziende e locali in Brianza.</p>
+    <p>Sono Andrea Sironi. Faccio siti, social, foto e Google Ads per aziende e locali in Brianza.</p>
     <p class="ap-az"><a class="ap-bt" href="/contatti/" data-where="home-hero">Parliamone</a><a class="ap-ln" href="#servizi">I servizi</a></p>
   </div>
   <div class="ap-hd" aria-hidden="true">
@@ -38,19 +38,24 @@ export function homeApple() {
   </section>
   <section class="ap-t ap-soc" aria-labelledby="s3">
     ${testo('s3', 'Social', 'Un mese già pronto.', 'Ti mando il calendario. Tu dici sì, io pubblico.', '/servizi/social-media-manager/', 'Come li gestisco')}
-    <div class="ap-d" aria-hidden="true">${telefono(profilo('loading="lazy"'))}</div>
+    <div class="ap-d" aria-hidden="true">${calendario}</div>
   </section>
   <section class="ap-t largo" aria-labelledby="s4">
-    ${testo('s4', 'Google Ads', 'Ti cercano già. Fatti&nbsp;trovare.', 'Annunci solo nella tua zona e solo per quello che vendi.', '/servizi/#regia', 'Come funzionano')}
-    <div class="ap-c" aria-hidden="true"><p>serramenti su misura merate</p><div><small><b>Sponsorizzato</b> · latuaazienda.it</small><strong>Serramenti su misura a Merate</strong><span>Sopralluogo in zona e preventivo scritto.</span></div></div>
+    ${testo('s4', 'Google Ads', 'Ti cercano già. Fatti&nbsp;trovare.', 'Annunci solo nella tua zona e solo per quello che vendi.', '/servizi/google-ads/', 'Come funzionano')}
+    ${annuncio}
   </section>
 </div>
 
 <section class="ap-r" aria-labelledby="s5">
   <h2 id="s5"><small>E il resto</small></h2>
   <ul>${altri.map(([t, l]) => `<li><a href="${l}">${t}</a></li>`).join('')}</ul>
-  <p>Se serve uno stampatore o uno sviluppatore, lo porto io. Tu continui a parlare con me.</p>
-  <a class="ap-ln" href="/chi-sono/">Chi sono</a>
+  <p>Se serve uno stampatore o uno sviluppatore, lo porto io.</p>
+</section>
+
+<section class="ap-r ap-chi" aria-labelledby="s6">
+  <h2 id="s6"><small>Chi sono</small> Piacere, Andrea.</h2>
+  <p>Ho studiato Art Direction alla NABA di Milano e lavoro in proprio a Merate. Scrivo, fotografo, disegno e metto online.</p>
+  <a class="ap-ln" href="/chi-sono/">Qualcosa in più su di me</a>
 </section>
 ${faqA(domande, 'Prima che tu me lo chieda.')}
 ${chiusura({ where: 'home-cta' })}`;
