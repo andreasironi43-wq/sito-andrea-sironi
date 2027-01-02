@@ -136,9 +136,9 @@ a.more{min-height:44px}
 .burger{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;margin-right:-10px;border-radius:12px}
 .burger span{display:block;width:20px;height:1.5px;background:var(--text);border-radius:2px;transition:transform .4s var(--ease),opacity .2s}
 .burger span + span{margin-top:6px}
-.burger-in{display:block}
-.burger[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
-.burger[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.burger .burger-in{display:block;height:auto;background:none}
+.burger[aria-expanded="true"] .burger-in span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.burger[aria-expanded="true"] .burger-in span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
 .sheet{position:fixed;inset:var(--nav) 0 0 0;z-index:59;background:rgba(0,0,0,.97);padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));
   display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transform:translateY(-8px);
   transition:opacity .3s var(--ease-soft),transform .45s var(--ease),visibility .3s;overflow:auto}
