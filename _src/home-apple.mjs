@@ -15,11 +15,11 @@ const offerta = [
     `<div class="tel"><div><b>La tua azienda.</b><strong>Quello che fai, spiegato bene.</strong><u>Scrivici</u>${ph(F.vassoio)}</div></div>`],
   ['foto', 'Foto e video', 'Vengo da te e riprendo prodotti, ambienti e persone.', '/servizi/content-creator/',
     `<div class="mos">${[F.polpo, F.drink, F.luce, F.mattoni, F.dolce].map((n) => ph(n)).join('')}</div>`],
+  ['social', 'Social', 'Preparo e pubblico i contenuti ogni mese. Tu approvi.', '/servizi/social-media-manager/',
+    `<div class="cal"><p>${ph(F.piatto)}<b>Lun</b><span>Il piatto nuovo</span>${ok}</p><p>${ph(F.chef)}<b>Mer</b><span>Dietro le quinte</span>${ok}</p><p>${ph(F.margarita)}<b>Ven</b><span>La serata</span><em>Approva</em></p></div>`],
   ['ads', 'Google Ads e annunci', 'Ti fai trovare da chi cerca quello che offri.', '/servizi/#regia',
     '<div class="cerca"><p class="q">dove cenare a merate</p><div><small>Sponsorizzato</small><b>La tua azienda, a Merate</b><span>Prenota in un minuto.</span></div></div>'],
   ['logo', 'Logo e identità', 'Per farti riconoscere.', '/servizi/identita-visiva/', '<div class="ta"><i>ta.</i><i>ta.</i><i>ta.</i><i>ta.</i></div>'],
-  ['social', 'Social', 'Preparo e pubblico i contenuti ogni mese. Tu approvi.', '/servizi/social-media-manager/',
-    `<div class="cal"><p>${ph(F.piatto)}<b>Lun</b><span>Il piatto nuovo</span>${ok}</p><p>${ph(F.chef)}<b>Mer</b><span>Dietro le quinte</span>${ok}</p><p>${ph(F.margarita)}<b>Ven</b><span>La serata</span><em>Approva</em></p></div>`],
   ['strat', 'Strategia', 'Si decide prima di spendere.', '/servizi/strategie-marketing/', '<div class="pil"><i>Cosa dire</i><i>A chi</i><i>Con quale budget</i></div>'],
   ['news', 'Newsletter', 'Fai tornare chi ti conosce già.', '/servizi/#regia', `<div class="mail">${ph(F.biscotti)}<b>La tua azienda</b><span>Sabato siamo aperti, passi?</span></div>`],
   ['stampa', 'Stampa e insegne', 'Menu, brochure, locandine, insegne. Ai fornitori penso io.', '/servizi/#identita', `<div class="ins"><b>La tua azienda.</b>${ph('stampa-locandina', 739, 726)}</div>`],
@@ -28,15 +28,13 @@ const domande = ['Quanto costa?', 'Devo firmare un contratto lungo?', 'In quanto
 
 export function homeApple() {
   const body = `
-<section class="bl-g bl-top" aria-labelledby="h1">
-  <div class="bl bl-hero">
+<section class="ib-hero" aria-labelledby="h1">
+  <div>
     <h1 id="h1">Sito, social, pubblicità. <em>Penso a tutto io.</em></h1>
     <p>Sono Andrea Sironi. Curo la comunicazione di aziende, ristoranti e hotel in Brianza e dintorni.</p>
-    <a class="bl-btn" href="/contatti/" data-where="home-hero">Raccontami il progetto</a>
+    <p class="ib-act"><a class="bl-btn" href="/contatti/" data-where="home-hero">Raccontami il progetto</a><a class="ib-wa" href="${site.whatsapp}" target="_blank" rel="noopener" data-where="home-hero">WhatsApp</a></p>
   </div>
-  <div class="bl bl-foto"><img src="/img/${F.bar}.webp" width="880" height="1100" alt="Bancone di un bar con bottiglie e due sgabelli, fotografato da Andrea Sironi" fetchpriority="high"></div>
-  <a class="bl bl-gratis" href="/contatti/" data-where="home-gratis"><strong>30 minuti</strong><span>La prima conversazione è gratuita.</span></a>
-  <a class="bl bl-wa" href="${site.whatsapp}" target="_blank" rel="noopener" data-where="home-hero"><strong>WhatsApp</strong><span>Scrivimi, ti rispondo io.</span></a>
+  <div class="ib-foto"><img src="/img/${F.bar}.webp" width="880" height="1100" alt="Bancone di un bar con bottiglie e due sgabelli, fotografato da Andrea Sironi" fetchpriority="high"><a href="/contatti/" data-where="home-gratis"><b>30 minuti gratis</b><span>per parlare del tuo progetto</span></a></div>
 </section>
 
 <section class="bl-s" id="servizi" aria-labelledby="off-t">
