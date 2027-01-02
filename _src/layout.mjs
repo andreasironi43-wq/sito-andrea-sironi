@@ -169,23 +169,23 @@ export function page({ path, title, description, body, current, noindex = false,
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=${BUILD_ID}">
+<link rel="stylesheet" href="/assets/css/site.css?v=${BUILD_ID}">${bodyClass.includes('is-apple') ? `\n<link rel="stylesheet" href="/assets/css/home.css?v=${BUILD_ID}">` : ''}
 <script>document.documentElement.classList.add('js')</script>
 ${graph}
 ${analytics}
 </head>
 <body${bodyClass || light ? ` class="${[bodyClass, light ? 'theme-light theme-min' : ''].filter(Boolean).join(' ')}"` : ''}>
-${light ? '' : '<div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'}${(bare ? bareHeader(bare) : header(current)).replace('<header class="nav', `<header class="${tone} nav`)}
+${light ? '' : '<div class="amb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>\n'}${(bare ? bareHeader(bare) : bodyClass.includes('is-apple') ? header(current).replace('href="/contatti/">Raccontami il progetto</a>\n  <button', 'href="/contatti/">Scrivimi</a>\n  <button') : header(current)).replace('<header class="nav', `<header class="${tone} nav`)}
 ${bodyClass.includes('is-case') ? '<div class="read-progress" aria-hidden="true"><i></i></div>' : ''}
 <main id="main" tabindex="-1">
 ${body}
 </main>
-${bare ? bareFooter() : footer()}
+${bare ? bareFooter() : bodyClass.includes('is-apple') ? footer().replace('foot nero', 'foot chiaro') : footer()}
 ${current === '/contatti/' ? '' : `<div class="dock" id="dock" aria-hidden="true">
   <a class="btn btn-primary" href="${dockHref}" tabindex="-1" data-where="dock">${dockLabel}</a>
   <a class="dock-wa" href="${site.whatsapp}" target="_blank" rel="noopener" tabindex="-1" data-where="dock" aria-label="Scrivimi su WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.6A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 9.2c0 3 2.3 5.3 5.3 5.3.6 0 1.1-.5 1.1-1.1l-1.7-.8-.9 1a5.6 5.6 0 0 1-2.6-2.6l1-.9-.8-1.7c-.6 0-1.1.5-1.1 1.1z" fill="currentColor" stroke="none"/></svg></a>
 </div>`}
-<script src="/assets/js/site.js?v=${BUILD_ID}" defer></script>
+<script src="/assets/js/site.js?v=${BUILD_ID}" defer></script>${bodyClass.includes('is-apple') ? `\n<script src="/assets/js/home.js?v=${BUILD_ID}" defer></script>` : ''}
 </body>
 </html>
 `);
