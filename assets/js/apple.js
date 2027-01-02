@@ -12,7 +12,7 @@
   doc.classList.add('an', 'fermo'); // 'fermo' spegne le transizioni mentre si prepara la partenza
 
   // testi e riquadri: salgono piano, i vicini uno dopo l'altro
-  var testi = all('.ap-x,.ap-po > li,.ap-k > h2,.ap-i > h2,.ap-w3 > h2,.ap-w3 li,.ap-q > h2,.ap-q .faq,.ap-r > :not(.ap-f):not(ul),.ap-i > div:not(.ap-o) > div,.ap-o,.ap-p > li,.ap-e > :not(h2)');
+  var testi = all('.ap-x,.ap-po > li,.ap-k > h2,.ap-i > h2,.ap-w3 > h2,.ap-w3 li,.ap-q > h2,.ap-q .faq,.ap-r > :not(.ap-f):not(ul),.ap-i > div:not(.ap-o) > div,.ap-o,.ap-p > li,.ap-e > :not(h2),.ap-co > li,.ap-fm > h2,.ap-fm .form,.ap-rt');
   testi.forEach(function (el) {
     var n = 0, s = el;
     while ((s = s.previousElementSibling) && n < 5) if (testi.indexOf(s) > -1) n++;
@@ -24,6 +24,8 @@
   [['.ap-ca', 'img'], ['.ap-mo', 'img'], ['.ap-ig', 'img'], ['.ap-fg', 'p'], ['.ap-cm', 'b,i'], ['.ap-tt', 'li']].forEach(function (x) {
     all(x[0]).forEach(function (el) { all(x[1], el).forEach(function (e, n) { e.style.setProperty('--n', n); }); });
   });
+
+  all('.ap-lu').forEach(function (el) { var s = all('span', el); el.style.setProperty('--c', s.length); s.forEach(function (e, n) { e.style.setProperty('--n', n); }); });
 
   var poi = function (ms, f) { window.setTimeout(f, ms); };
   // scrive una frase lettera per lettera nel nodo di testo indicato
@@ -65,6 +67,7 @@
   var aggiungi = function (sel, da, a) { all(sel).forEach(function (el) { segui.push({ el: el, da: da, a: a, v: -1, t: 0 }); }); };
   aggiungi('.ap-ma', 1, .42);   // menu, telefono e biglietto si riuniscono
   aggiungi('.ap-tt ul', .86, .3); // i servizi si accendono uno a uno
+  aggiungi('.ap-lu', .82, .12); // il racconto si accende parola per parola
   aggiungi('.ap-f', 1, .25);    // la foto si apre fino ai bordi
   aggiungi('.ap-zo', .95, .3);  // la zona si allarga
   aggiungi('.ap-e h2', 1.05, .6); // la domanda finale cresce

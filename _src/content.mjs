@@ -23,6 +23,8 @@ export const site = {
   // Dati amministrativi: lasciati vuoti finché non vengono forniti.
   // Compaiono nel footer e nella privacy solo quando sono compilati.
   vat: null,
+  // Ritratto per Chi sono: nome del file in /img senza estensione (webp, 1200x1500). null = la pagina resta senza.
+  portrait: null,
   // Analytics: null = nessuno strumento caricato. Vedi docs/growth-roadmap.md.
   // 'vercel' carica Vercel Web Analytics (senza cookie) solo se attivato nel progetto Vercel.
   analytics: null,

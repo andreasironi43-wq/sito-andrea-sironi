@@ -18,6 +18,7 @@ process.env.BUILD_ID = hash;
 const P = await import('./pages.mjs');
 const { homeApple } = await import('./home-apple.mjs');
 const S = await import('./servizi-apple.mjs');
+const A = await import('./altre-apple.mjs');
 const { cases } = await import('./cases.mjs');
 const { services, site } = await import('./content.mjs');
 
@@ -35,13 +36,13 @@ for (const slug of Object.keys(services)) write(`servizi/${slug}/index.html`, S.
 if (!site.showClients) rmSync(join(root, 'lavori'), { recursive: true, force: true });
 if (site.showClients) write('lavori/index.html', P.worksIndex(), { priority: '0.9' });
 if (site.showClients) for (const cs of cases) write(`lavori/${cs.slug}/index.html`, P.casePage(cs), { priority: '0.8' });
-write('chi-sono/index.html', P.about(), { priority: '0.7' });
+write('chi-sono/index.html', A.about(), { priority: '0.7' });
 write('ristoranti/index.html', P.restaurants(), { priority: '0.9' });
 write('pmi/index.html', P.businesses(), { priority: '0.9' });
 // pagine per le campagne: escluse da Google e dalla sitemap
 write('ristoranti/check-up/index.html', P.restaurantsCheckup(), { sitemap: false });
 write('ristoranti/check-up/grazie/index.html', P.restaurantsCheckupThanks(), { sitemap: false });
-write('contatti/index.html', P.contact(), { priority: '0.8' });
+write('contatti/index.html', A.contact(), { priority: '0.8' });
 write('privacy-policy/index.html', P.privacy(), { priority: '0.2' });
 write('cookie-policy/index.html', P.cookies(), { priority: '0.2' });
 write('404.html', P.notFound(), { sitemap: false });

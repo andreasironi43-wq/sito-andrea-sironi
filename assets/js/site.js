@@ -477,16 +477,20 @@
     var EMAIL = form.getAttribute('data-email');
     var WA = form.getAttribute('data-wa');
 
+    // il tipo può essere un menu a tendina o quattro risposte da toccare (radio)
+    var tipo = form.elements.type, radio = tipo[0] && tipo[0].type === 'radio';
+    var inizio = submit.textContent;
     var fields = {
       name: { el: form.elements.name, msg: 'Scrivi il tuo nome.' },
       email: { el: form.elements.email, msg: 'Controlla l\'indirizzo email: sembra incompleto.' },
-      type: { el: form.elements.type, msg: 'Scegli il tipo di progetto, anche "Non lo so ancora".' },
+      type: { el: radio ? tipo[0] : tipo, msg: radio ? 'Scegli una risposta, anche "Te lo spiego a voce".' : 'Scegli il tipo di progetto, anche "Non lo so ancora".' },
       message: { el: form.elements.message, msg: 'Raccontami in qualche riga di cosa hai bisogno (almeno 20 caratteri).' },
       privacy: { el: form.elements.privacy, msg: 'Serve il consenso al trattamento dei dati per poterti rispondere.' }
     };
     var valid = function (k) {
       var el = fields[k].el;
       if (k === 'privacy') return el.checked;
+      if (k === 'type') return !!form.elements.type.value;
       var v = (el.value || '').trim();
       if (k === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
       if (k === 'message') return v.length >= 20;
@@ -495,11 +499,13 @@
     var show = function (k, ok) {
       var el = fields[k].el;
       var err = document.getElementById('err-' + k);
-      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (k === 'type' && radio) el.closest('fieldset').classList.toggle('manca', !ok); else el.setAttribute('aria-invalid', ok ? 'false' : 'true');
       if (err) err.textContent = ok ? '' : fields[k].msg;
     };
+    if (radio) form.addEventListener('change', function (e) { if (e.target.name === 'type') show('type', true); });
     Object.keys(fields).forEach(function (k) {
       var el = fields[k].el;
+      if (k === 'type' && radio) return;
       el.addEventListener(k === 'privacy' || k === 'type' ? 'change' : 'blur', function () {
         if (el.getAttribute('aria-invalid') === 'true' || (el.value && k !== 'privacy')) show(k, valid(k));
       });
@@ -591,7 +597,7 @@
       }).then(function () {
         clearTimeout(timer);
         submit.removeAttribute('aria-busy');
-        submit.textContent = 'Invia la richiesta';
+        submit.textContent = inizio;
       });
     });
   }
