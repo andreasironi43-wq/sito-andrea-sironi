@@ -126,8 +126,8 @@ export const paths = [
 // Ogni voce: [titolo, cosa contiene (si legge da chiusa), dettaglio (si legge aperta), pagina].
 export const doors = [
   {
-    id: 'direzione', img: 'strategie', quote: 'Non so da dove partire.', title: 'Direzione.', em: 'Prima si decide.',
-    text: 'Guardo la tua azienda da fuori e ti dico cosa vale la pena comunicare, a chi e con quali priorità.',
+    id: 'direzione', img: 'strategie', quote: 'Non so da dove partire.', title: 'Direzione.', em: 'Decidiamo cosa dire.',
+    text: 'Chi sei, per chi lavori, perché scegliere te. Se questo non è chiaro, nessun sito e nessun post lo risolve.',
     how: 'Progetto breve, da tre a sei settimane', keep: 'Una direzione scritta, da usare con me o con chiunque altro', cta: 'Parliamo della tua direzione',
     groups: [['', [
       ['Analisi e posizionamento', 'Settore, concorrenti, clienti', 'Studio chi hai intorno e chi ti sceglie. Ne esce una frase chiara che dice perché scegliere te e non un altro.', '/servizi/strategie-marketing/'],
@@ -137,8 +137,8 @@ export const doors = [
     ]]],
   },
   {
-    id: 'identita', img: 'identita', quote: 'Devo sistemare o rifare.', title: 'Immagine e strumenti.', em: 'Tutto quello che si vede.',
-    text: 'Puoi chiedermi un pezzo solo o rifare tutto insieme. Parto da quello che hai già e tengo ciò che funziona.',
+    id: 'identita', img: 'identita', quote: 'Devo sistemare o rifare.', title: 'Immagine e strumenti.', em: 'Lo facciamo vedere.',
+    text: 'Logo, sito, foto e stampa dicono la stessa cosa, con lo stesso stile. Così ti riconoscono ovunque ti trovino.',
     how: 'Progetto con inizio, fine e consegne scritte', keep: 'Tutto tuo: file, foto, video e accessi al sito', cta: 'Raccontami cosa ti serve',
     groups: [['', [
       ['Identità', 'Logo, linee guida, packaging', 'Logo e marchio, colori, caratteri e regole semplici per usarli sempre allo stesso modo. Anche su packaging ed etichette.', '/servizi/identita-visiva/'],
@@ -148,8 +148,8 @@ export const doors = [
     ]]],
   },
   {
-    id: 'regia', img: 'social', quote: 'Devo farmi trovare, sempre.', title: 'Ogni mese.', em: 'Tu approvi, il resto va avanti.',
-    text: 'È come avere un responsabile della comunicazione senza assumerlo. Si parte da una base e si aggiunge solo quello che serve.',
+    id: 'regia', img: 'social', quote: 'Devo farmi trovare, sempre.', title: 'Ogni mese.', em: 'Lo facciamo sapere.',
+    text: 'Social, annunci e newsletter portano fuori quello che abbiamo deciso, un pezzo alla volta. Tu approvi, io vado avanti.',
     how: 'Mese per mese, si può interrompere quando vuoi', keep: 'Un calendario condiviso e un riepilogo semplice', cta: 'Parliamo di una collaborazione',
     groups: [['La base, sempre compresa', [
       ['Piano del mese', 'Un calendario da approvare', 'Vedi prima cosa esce, quando e perché. Ti bastano pochi minuti.'],

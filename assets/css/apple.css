@@ -176,3 +176,18 @@ html:has(.is-apple){background:#000!important}
 .is-apple main .ap-h .ap-ht > p:not(.ap-az){max-width:19.5em}
 .ap-tt ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;max-width:21em;margin:22px auto 0!important}.ap-tt li a{font-size:1.625rem;padding:7px 8px;color:#C9C9D0}
 @media (min-width:900px){.is-apple main .ap-h .ap-ht > p:not(.ap-az){max-width:31em}.ap-tt ul{max-width:900px;gap:2px 14px;margin-top:34px!important}.ap-tt li a{font-size:2.25rem}}
+
+/* ---------- home: l'approccio in tre passaggi ---------- */
+.ap-ma.ap-ma{--u:336px;font-size:calc(var(--u)/100);width:100em;height:124em}.ap-ma .ap-tel{--w:calc(var(--u)*.54);position:absolute;right:0;top:0;box-shadow:0 0 30px rgba(0,0,0,.7)}
+.ap-ma > .mnu{left:0;top:12em;width:56em;height:94em}.ap-ma > .bgl{right:auto;left:5em;top:auto;bottom:0;width:48em;height:30em;z-index:3}
+.ap-w.mk .ap-wn b{font-family:Poppins,sans-serif;font-weight:500;font-size:7.4em;letter-spacing:-.05em}.is-apple main .ap-w.mk u:first-child{background:#1E2BD6;color:#fff}
+.ap-ap .ap-c{display:none}.ap-ap .ap-ca{margin:0 20px}
+.is-apple main .ap-chi .ap-f{margin:0 -20px;height:480px}
+@media (min-width:600px) and (max-width:899px){.ap-ap .ap-fg{--w:380px}.ap-ma.ap-ma{--u:480px}.ap-ap .ap-ca{--w:460px}.is-apple main .ap-chi .ap-f{margin:0 auto}}
+@media (min-width:900px){
+  .ap-ap .ap-d{padding-bottom:0}.ap-ap .ap-t:nth-child(1) .ap-d{height:430px;overflow:hidden}.ap-ap .ap-fg{--w:440px;border-radius:3em 3em 0 0}
+  .ap-ma.ap-ma{--u:540px;margin-bottom:64px}
+  .ap-ap .ap-t:nth-child(3) .ap-d{align-items:center;gap:60px;padding:0 40px 72px}.ap-ap .ap-ca{--w:440px;margin:0;background:#1A1A1D}.ap-ap .ap-ca span{background:#27272B}.ap-ap .ap-c{display:block;margin:0;padding:0;width:min(480px,42%)}
+  .ap-chi.ap-chi{position:relative;max-width:1480px;margin:150px auto 0;padding:0 20px;min-height:640px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}.ap-chi > :not(.ap-f){position:relative;z-index:2;margin-left:clamp(20px,7vw,120px)!important}.is-apple main .ap-chi > p{max-width:21em;font-size:1.375rem;text-wrap:pretty}.is-apple main .ap-chi.ap-chi{text-align:left}.is-apple main .ap-chi h2{font-size:4rem}
+  .is-apple main .ap-chi .ap-f{position:absolute;left:auto;right:20px;top:0;bottom:0;width:58%;height:100%;margin:0;border-radius:28px;overflow:hidden}.ap-chi .ap-f::after{background:linear-gradient(90deg,#000,rgba(0,0,0,0) 46%)}
+}
