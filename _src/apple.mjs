@@ -1,0 +1,53 @@
+// Pezzi comuni delle pagine in stile Apple: dispositivi, oggetti, domande, chiusura.
+// Gli stili stanno in assets/css/apple.css.
+import { site } from './content.mjs';
+import { esc } from './layout.mjs';
+
+// Le foto sono di lavori reali: si usano senza nomi, loghi o volti riconoscibili.
+// "Il tuo locale" e "La tua azienda" sono esempi inventati.
+export const F = { bar: 'indexhtml-03-ed362df92f', luce: 'lavori-20-075cf9ecfd', mattoni: 'lavori-22-5c092e2211' };
+export const griglia = ['lavori-24-27f0cb6bd5', 'lavori-13-b96b17a01b', 'lavori-34-70b256d8f0', 'lavori-32-35af0985af', 'lavori-12-5ee3474b96', 'lavori-08-b4d1a27e79', 'lavori-33-40351bfcd4', 'lavori-15-f31db83a79', 'lavori-35-dfd39ddb98', 'lavori-18-6e148a8099', 'lavori-25-48be583b57', 'lavori-21-1d6a8a902d'];
+export const ph = (n, { w = 440, h = 550, alt = '', load = 'loading="lazy"' } = {}) => `<img src="/img/${n}.webp" width="${w}" height="${h}" alt="${esc(alt)}" ${load} decoding="async">`;
+const barra = '<i></i><i></i>';
+
+// Dispositivi disegnati in CSS: dentro, 1em = 1% della larghezza dello schermo.
+export const telefono = (dentro, cls = '') => `<div class="ap-tel ${cls}"><div><div>${dentro}</div></div></div>`;
+export const portatile = (dentro, cls = '') => `<div class="ap-lap ${cls}"><div><div>${dentro}</div></div><i></i></div>`;
+export const sitoLocale = (load) => `<div class="ap-w">${ph(`${F.bar}-480`, { w: 480, h: 600, load })}<p class="ap-wn"><b>Il tuo locale</b><span class="ap-mn">${barra}</span></p><div><strong>Stasera<br>siamo aperti.</strong><p><u>Prenota</u><u class="o">Guarda il menu</u></p></div></div>`;
+export const sitoLargo = (foto, nome, voci, titolo, tasto, o) => `<div class="ap-w">${ph(foto, o)}<p class="ap-wn"><b>${nome}</b><span>${voci.map((v) => `<em>${v}</em>`).join('')}</span></p><div><strong>${titolo}</strong><p><u>${tasto}</u></p></div></div>`;
+export const profilo = (load) => `<div class="ap-ig"><p>${ph(F.luce, { load })}<span><b>Il tuo profilo</b><em>I tuoi post</em></span></p><div>${griglia.map((n) => ph(n, { load })).join('')}</div></div>`;
+export const ricerca = `<div class="ap-ri"><p>serramenti merate</p><div><small>Sponsorizzato</small><b>Serramenti su misura a Merate</b><span>Sopralluogo in zona e preventivo scritto.</span></div><i></i><i></i></div>`;
+
+// Un servizio: nome, frase, una riga, un link.
+export const testo = (id, nome, frase, riga, href, link) => `<div class="ap-x"><h2 id="${id}"><small>${nome}</small> ${frase}</h2><p>${riga}</p><a class="ap-ln" href="${href}">${link}</a></div>`;
+
+export const domande = [
+  ['Quanto costa?', 'Dipende da cosa ti serve. Dopo la prima chiacchierata hai un prezzo scritto. Il budget per gli annunci è a parte, e lo decidi tu.'],
+  ['Fai tutto da solo?', 'Strategia, testi, foto e grafica li faccio io. Per la stampa e lo sviluppo coinvolgo chi serve e lo coordino. Se un lavoro è troppo grande per i tuoi tempi, te lo dico prima di cominciare.'],
+  ['Devo legarmi per un anno?', 'No. Si può fare anche un lavoro solo. Se andiamo avanti mese per mese, ti fermi quando vuoi.'],
+  ['Quando vedo i risultati?', 'Con gli annunci qualche segnale arriva in poche settimane. Per farsi conoscere davvero servono mesi.'],
+  ['Quanto tempo devo dedicarci?', 'Un\'ora all\'inizio per raccontarmi la tua attività, poi pochi minuti per dire sì o no.'],
+];
+
+
+// Foglio con la direzione scritta (pagina Strategia).
+export const foglio = `<div class="ap-fg"><small>La tua azienda</small><b>Perché scegliere te, in una frase.</b><p><u>A chi parli</u><i></i><i style="width:62%"></i></p><p><u>Cosa dici per primo</u><i></i><i style="width:78%"></i></p><p><u>Dove investire</u><i></i><i style="width:54%"></i></p><p><u>Dove no</u><i></i><i style="width:70%"></i></p></div>`;
+// Lo stesso marchio su biglietto, menu e sottobicchiere (pagina Identità). Marchio inventato.
+export const oggetti = `<div class="ap-og"><div class="mnu"><b>locale.</b><p><u>Antipasti</u><i></i><i style="width:70%"></i><i style="width:82%"></i></p><p><u>Primi</u><i style="width:88%"></i><i style="width:64%"></i></p><p><u>Dolci</u><i style="width:74%"></i><i></i></p></div><div class="bgl"><b>locale.</b><span>Piazza del Paese, 1</span></div><div class="tnd"><b>l.</b></div></div>`;
+// Il mese da approvare (Social e Ogni mese).
+const uscite = { 1: 0, 4: 1, 8: 4, 10: 2, 15: 3, 17: 6, 22: 7, 24: 8, 29: 5 };
+export const calendario = `<div class="ap-ca"><p><b>Il tuo mese</b><u>Approva</u></p><div>${['L', 'M', 'M', 'G', 'V', 'S', 'D'].map((g) => `<em>${g}</em>`).join('')}${Array.from({ length: 31 }, (_, n) => n + 1).map((n) => `<span>${n in uscite ? ph(griglia[uscite[n]]) : ''}<i>${n}</i></span>`).join('')}</div></div>`;
+export const mosaico = (load) => `<div class="ap-mo" aria-hidden="true">${[[F.bar, 880, 1100], [griglia[10]], [griglia[1]], [F.mattoni], [griglia[0]]].map(([n, w, h], i) => ph(n, { w: w || 440, h: h || 550, load: i ? '' : load })).join('')}</div>`;
+
+export const faqA = (lista, titolo, id = 'domande') => `
+<section class="ap-q" id="${id}" aria-labelledby="${id}-t">
+  <h2 id="${id}-t">${titolo}</h2>
+  <div class="faq">${lista.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+</section>`;
+
+export const chiusura = ({ where, titolo = 'Allora, <span>ne parliamo?</span>', riga = 'Mezz\'ora, gratis. Rispondo sempre io.', tipo = '' } = {}) => `
+<section class="ap-e" id="contatto" aria-labelledby="ct-t">
+  <h2 id="ct-t">${titolo}</h2>
+  <p>${riga}</p>
+  <p class="ap-az"><a class="ap-bt" href="/contatti/${tipo ? `?tipo=${tipo}` : ''}" data-where="${where}">Scrivimi due righe</a><a class="ap-ln" href="${site.whatsapp}" target="_blank" rel="noopener" data-where="${where}">WhatsApp</a></p>
+</section>`;

@@ -169,7 +169,7 @@ export function page({ path, title, description, body, current, noindex = false,
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=${BUILD_ID}">${bodyClass.includes('is-apple') ? `\n<link rel="stylesheet" href="/assets/css/home.css?v=${BUILD_ID}">` : ''}
+<link rel="stylesheet" href="/assets/css/site.css?v=${BUILD_ID}">${bodyClass.includes('is-apple') ? `\n<link rel="stylesheet" href="/assets/css/apple.css?v=${BUILD_ID}">` : ''}
 <script>document.documentElement.classList.add('js')</script>
 ${graph}
 ${analytics}

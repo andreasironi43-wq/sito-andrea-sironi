@@ -10,12 +10,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const hash = createHash('sha1')
   .update(readFileSync(join(root, 'assets/css/site.css')))
   .update(readFileSync(join(root, 'assets/js/site.js')))
-  .update(readFileSync(join(root, 'assets/css/home.css')))
+  .update(readFileSync(join(root, 'assets/css/apple.css')))
   .digest('hex').slice(0, 8);
 process.env.BUILD_ID = hash;
 
 const P = await import('./pages.mjs');
 const { homeApple } = await import('./home-apple.mjs');
+const S = await import('./servizi-apple.mjs');
 const { cases } = await import('./cases.mjs');
 const { services, site } = await import('./content.mjs');
 
@@ -28,8 +29,8 @@ const write = (rel, html, { sitemap = true, priority = '0.7' } = {}) => {
 };
 
 write('index.html', homeApple(), { priority: '1.0' });
-write('servizi/index.html', P.servicesIndex(), { priority: '0.9' });
-for (const slug of Object.keys(services)) write(`servizi/${slug}/index.html`, P.servicePage(slug), { priority: '0.8' });
+write('servizi/index.html', S.servicesIndex(), { priority: '0.9' });
+for (const slug of Object.keys(services)) write(`servizi/${slug}/index.html`, S.servicePage(slug), { priority: '0.8' });
 if (!site.showClients) rmSync(join(root, 'lavori'), { recursive: true, force: true });
 if (site.showClients) write('lavori/index.html', P.worksIndex(), { priority: '0.9' });
 if (site.showClients) for (const cs of cases) write(`lavori/${cs.slug}/index.html`, P.casePage(cs), { priority: '0.8' });
