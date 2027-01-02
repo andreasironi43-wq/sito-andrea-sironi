@@ -10,19 +10,12 @@ const ok = '<i class="v"></i>';
 // Le foto sono di lavori reali: si usano senza nomi, loghi o volti riconoscibili.
 const ph = (n, w = 440, h = 550, c = '') => `<img src="/img/${n}.webp"${c ? ` class="${c}"` : ''} width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`;
 const F = { bar: 'indexhtml-03-ed362df92f', vassoio: 'lavori-35-dfd39ddb98', sala: 'lavori-18-6e148a8099', dolce: 'lavori-33-40351bfcd4', polpo: 'lavori-24-27f0cb6bd5', drink: 'lavori-08-b4d1a27e79', luce: 'lavori-20-075cf9ecfd', piatto: 'lavori-12-5ee3474b96', margarita: 'lavori-13-b96b17a01b', biscotti: 'lavori-34-70b256d8f0', mattoni: 'lavori-22-5c092e2211', chef: 'lavori-25-48be583b57' };
-const offerta = [
-  ['sito', 'Sito web', 'Chi ti cerca capisce subito cosa fai e come contattarti. Quando cambia qualcosa, lo aggiorni tu.', '/servizi/sito-web/',
-    `<div class="tel"><div><b>La tua azienda.</b><strong>Dolci fatti qui, ogni mattina.</strong><u>Ordina</u>${ph(F.vassoio)}</div></div>`],
-  ['foto', 'Foto e video', 'Passo mezza giornata da te e fotografo quello che fai davvero. Niente immagini comprate.', '/servizi/content-creator/',
-    `<div class="mos">${[F.polpo, F.drink, F.luce, F.mattoni, F.dolce].map((n) => ph(n)).join('')}</div>`],
-  ['social', 'Social', 'Ogni mese ti preparo il calendario. Tu lo guardi, dici sì o cambi qualcosa, e io pubblico.', '/servizi/social-media-manager/',
-    `<div class="cal"><p>${ph(F.piatto)}<b>Lun</b><span>Il piatto di oggi</span>${ok}</p><p>${ph(F.chef)}<b>Mer</b><span>Chi sta in cucina</span>${ok}</p><p>${ph(F.margarita)}<b>Ven</b><span>Cosa fate sabato?</span><em>Approva</em></p></div>`],
-  ['ads', 'Google Ads e annunci', 'Quando qualcuno cerca quello che vendi, può trovare te. Il budget lo decidiamo insieme.', '/servizi/#regia',
-    '<div class="cerca"><p class="q">torte su misura merate</p><div><small>Sponsorizzato</small><b>La tua azienda, a Merate</b><span>Ordina la tua torta entro giovedì.</span></div></div>'],
-  ['logo', 'Logo e identità', 'Ti riconoscono dal furgone al biglietto da visita.', '/servizi/identita-visiva/', '<div class="ta"><i>ta.</i><i>ta.</i><i>ta.</i><i>ta.</i></div>'],
-  ['strat', 'Strategia', 'Prima di spendere, capiamo dove ha senso farlo.', '/servizi/strategie-marketing/', '<div class="pil"><i>Cosa dire</i><i>A chi</i><i>Con quale budget</i></div>'],
-  ['news', 'Newsletter', 'Una mail ogni tanto a chi ha già comprato da te.', '/servizi/#regia', `<div class="mail">${ph(F.biscotti)}<b>La tua azienda</b><span>Domani si sforna</span></div>`],
-  ['stampa', 'Stampa e insegne', 'Menu, cataloghi, vetrine. Con lo stampatore parlo io.', '/servizi/#identita', `<div class="ins"><b>La tua azienda.</b>${ph('stampa-locandina', 739, 726)}</div>`],
+// Ritmo della pagina: un blocco, poi testo libero sullo sfondo, poi di nuovo un blocco.
+const altri = [
+  ['Logo e identità', 'Ti riconoscono dal furgone al biglietto da visita.', '/servizi/identita-visiva/'],
+  ['Strategia', 'Prima di spendere, capiamo dove ha senso farlo.', '/servizi/strategie-marketing/'],
+  ['Newsletter', 'Una mail ogni tanto a chi ha già comprato da te.', '/servizi/#regia'],
+  ['Stampa e insegne', 'Menu, cataloghi, vetrine. Con lo stampatore parlo io.', '/servizi/#identita'],
 ];
 // Testi della home: si parla a un titolare, come di persona. Frasi intere, niente slogan in serie.
 const passi = [
@@ -40,46 +33,65 @@ const domande = [
 
 export function homeApple() {
   const body = `
-<section class="ib-hero" aria-labelledby="h1">
-  <div>
+<section class="ho" aria-labelledby="h1">
+  <div class="ho-t">
     <h1 id="h1">Fai bene il tuo lavoro. <em>Facciamolo sapere.</em></h1>
     <p>Mi occupo di sito, social, Google Ads, foto e grafica per aziende, ristoranti e hotel in Brianza. Sono Andrea Sironi, e parli sempre con me.</p>
-    <p class="ib-act"><a class="bl-btn" href="/contatti/" data-where="home-hero">Parliamone</a><a class="ib-wa" href="${site.whatsapp}" target="_blank" rel="noopener" data-where="home-hero">Scrivimi su WhatsApp</a></p>
+    <p class="az"><a class="bt" href="/contatti/" data-where="home-hero">Parliamone</a><a class="ln" href="${site.whatsapp}" target="_blank" rel="noopener" data-where="home-hero">Scrivimi su WhatsApp</a></p>
   </div>
-  <div class="ib-foto"><img src="/img/${F.bar}.webp" width="880" height="1100" alt="Bancone di un bar con bottiglie e due sgabelli, fotografato da Andrea Sironi" fetchpriority="high"><a href="/contatti/" data-where="home-gratis"><b>La prima mezz'ora è gratis</b><span>Ci sentiamo, senza impegno</span></a></div>
+  <img src="/img/${F.bar}.webp" width="880" height="1100" alt="Bancone di un bar con bottiglie e due sgabelli, fotografato da Andrea Sironi" fetchpriority="high">
 </section>
 
-<section class="bl-s" id="servizi" aria-labelledby="off-t">
-  <h2 id="off-t">Di cosa hai bisogno?</h2>
-  <ul class="bl-g bl-off">${offerta.map(([k, t, d, l, v]) => `<li class="o-${k}"><a class="bl" href="${l}"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="vi" aria-hidden="true">${v}</div></a></li>`).join('')}</ul>
-  <p class="bl-riga">Ti serve solo una di queste cose? Va bene lo stesso. <a href="/servizi/">Guarda i servizi</a></p>
+<section class="se" id="servizi" aria-labelledby="off-t">
+  <h2 class="lg" id="off-t">Di cosa hai bisogno?</h2>
+
+  <article class="bk bk-sito">
+    <div><h3>Sito web</h3><p>Chi ti cerca capisce subito cosa fai e come contattarti. Quando cambia qualcosa, lo aggiorni tu.</p><a class="ln" href="/servizi/sito-web/">Come faccio i siti</a></div>
+    <div class="tel" aria-hidden="true"><div><b>La tua azienda.</b><strong>Dolci fatti qui, ogni mattina.</strong><u>Ordina</u>${ph(F.vassoio)}</div></div>
+  </article>
+
+  <article class="fo">
+    <div class="lb"><h3>Foto e video</h3><div><p>Passo mezza giornata da te e fotografo quello che fai davvero. Niente immagini comprate.</p><a class="ln" href="/servizi/content-creator/">Come lavoro</a></div></div>
+    <div class="fo-g" aria-hidden="true">${[F.polpo, F.luce, F.drink, F.mattoni, F.dolce].map((n) => ph(n)).join('')}</div>
+  </article>
+
+  <div class="cp">
+    <article class="bk bk-social">
+      <h3>Social</h3><p>Ogni mese ti preparo il calendario. Tu lo guardi, dici sì o cambi qualcosa, e io pubblico.</p>
+      <div class="cal" aria-hidden="true"><p>${ph(F.piatto)}<b>Lun</b><span>Il piatto di oggi</span>${ok}</p><p>${ph(F.chef)}<b>Mer</b><span>Chi sta in cucina</span>${ok}</p><p>${ph(F.margarita)}<b>Ven</b><span>Cosa fate sabato?</span><em>Approva</em></p></div>
+      <a class="ln" href="/servizi/social-media-manager/">Come li gestisco</a>
+    </article>
+    <article class="ads">
+      <h3>Google Ads e annunci</h3><p>Quando qualcuno cerca quello che vendi, può trovare te. Il budget lo decidiamo insieme.</p>
+      <div class="cerca" aria-hidden="true"><p>serramenti su misura merate</p><small>Sponsorizzato</small><b>La tua azienda, a Merate</b><span>Chiedi un preventivo gratuito.</span></div>
+      <a class="ln" href="/servizi/#regia">Come funzionano</a>
+    </article>
+  </div>
+
+  <ul class="al">${altri.map(([t, d, l]) => `<li><a href="${l}"><h3>${esc(t)}</h3><p>${esc(d)}</p></a></li>`).join('')}</ul>
 </section>
 
-<section class="bl-s" aria-labelledby="come-t">
-  <h2 id="come-t">Si comincia con una chiacchierata.</h2>
-  <ol class="bl-g bl-come">${passi.map(([t, d]) => `<li class="bl"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
+<section class="se" aria-labelledby="come-t">
+  <h2 class="lg" id="come-t">Si comincia con una chiacchierata.</h2>
+  <ol class="ps">${passi.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
 </section>
 
-<section class="bl-g bl-due" aria-label="Chi sono e domande frequenti">
-  <div class="bl bl-chi">
-    <h2>Risponde sempre Andrea.</h2>
-    <p>Ho studiato Art Direction alla NABA di Milano e lavoro in proprio a Merate. Scrivo, fotografo, disegno e metto online. Se serve uno stampatore o uno sviluppatore, lo coordino io.</p>
-    <p class="bl-links"><a href="/ristoranti/">Ho un locale</a><a href="/pmi/">Ho un'azienda</a><a href="/chi-sono/">Qualcosa in più su di me</a></p>
-  </div>
-  <div class="bl bl-faq">
-    <h2>Prima che tu me lo chieda.</h2>
-    <div class="faq">${domande.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-  </div>
+<section class="bk bk-chi" aria-labelledby="chi-t">
+  <h2 id="chi-t">Risponde sempre Andrea.</h2>
+  <div><p>Ho studiato Art Direction alla NABA di Milano e lavoro in proprio a Merate. Scrivo, fotografo, disegno e metto online. Se serve uno stampatore o uno sviluppatore, lo coordino io.</p>
+  <p class="ll"><a class="ln" href="/ristoranti/">Ho un locale</a><a class="ln" href="/pmi/">Ho un'azienda</a><a class="ln" href="/chi-sono/">Qualcosa in più su di me</a></p></div>
 </section>
 
-<section class="bl-g" id="contatto" aria-labelledby="ct-t">
-  <div class="bl bl-cta">
-    <h2 id="ct-t">Allora,<br>ne parliamo?</h2>
-    <p>Raccontami cosa fai e cosa vorresti cambiare. In mezz'ora, gratis, ti dico cosa farei al posto tuo.</p>
-    <a class="bl-btn" href="/contatti/" data-where="home-cta">Scrivimi due righe</a>
-    ${ph(F.sala, 440, 550, 'bl-cta-f')}
-    <p class="bl-dir"><a href="${site.whatsapp}" target="_blank" rel="noopener" data-where="home-cta">WhatsApp</a><a href="mailto:${site.email}" data-where="home-cta">${site.email}</a><a href="tel:${site.phone}" data-where="home-cta">${site.phoneLabel}</a></p>
-  </div>
+<section class="se dom" aria-labelledby="faq-t">
+  <h2 class="lg" id="faq-t">Prima che tu me lo chieda.</h2>
+  <div class="faq">${domande.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+</section>
+
+<section class="bk bk-cta" id="contatto" aria-labelledby="ct-t">
+  <h2 id="ct-t">Allora,<br>ne parliamo?</h2>
+  <p>Raccontami cosa fai e cosa vorresti cambiare. In mezz'ora, gratis, ti dico cosa farei al posto tuo.</p>
+  <a class="bt" href="/contatti/" data-where="home-cta">Scrivimi due righe</a>
+  <p class="ll"><a class="ln" href="${site.whatsapp}" target="_blank" rel="noopener" data-where="home-cta">WhatsApp</a><a class="ln" href="mailto:${site.email}" data-where="home-cta">${site.email}</a><a class="ln" href="tel:${site.phone}" data-where="home-cta">${site.phoneLabel}</a></p>
 </section>`;
 
   return page({
