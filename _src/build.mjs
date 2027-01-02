@@ -11,7 +11,6 @@ const hash = createHash('sha1')
   .update(readFileSync(join(root, 'assets/css/site.css')))
   .update(readFileSync(join(root, 'assets/js/site.js')))
   .update(readFileSync(join(root, 'assets/css/home.css')))
-  .update(readFileSync(join(root, 'assets/js/home.js')))
   .digest('hex').slice(0, 8);
 process.env.BUILD_ID = hash;
 

@@ -1,102 +1,67 @@
-// Home in stile "prodotto": titoli centrati, oggetti grandi, poche parole. Solo questa pagina usa home.css e home.js.
-import { site, paths } from './content.mjs';
+// Home diretta: cosa faccio, come funziona, quanto impegna. Nessun effetto legato allo scorrimento.
+// Solo questa pagina usa home.css.
+import { site, paths, route, faqGeneral } from './content.mjs';
 import { esc, page, personLd } from './layout.mjs';
 
 const U = site.url;
-const M = '/assets/media/home';
-const obj = (n, cls = '') => `<img class="ob ${cls}" src="${M}/${n}.webp" srcset="${M}/${n}-600.webp 600w, ${M}/${n}.webp 1000w" sizes="(min-width:900px) 520px, 80vw" width="1000" height="1000" alt="" loading="lazy" decoding="async">`;
-const more = (href, t) => `<a class="ap-more" href="${href}">${t}</a>`;
-const fasi = [
-  ['Analisi', 'Guardo come comunichi oggi e perché i clienti scelgono te.'],
-  ['Strategia', 'Decidiamo cosa dire, a chi e in che ordine.'],
-  ['Identità', 'Come appari e come parli, ovunque ti incontrino.'],
-  ['Produzione', 'Sito, foto, video e social nascono dalla stessa idea.'],
-  ['Ottimizzazione', 'Guardiamo cosa ha funzionato e correggiamo.'],
+const offerta = [
+  ['Strategia', 'Decidiamo cosa dire, a chi e con quale budget.', '/servizi/strategie-marketing/'],
+  ['Logo e identità', 'Logo, colori e materiali che ti fanno riconoscere.', '/servizi/identita-visiva/'],
+  ['Sito web', 'Chiaro, comodo da telefono. Lo aggiorni anche tu.', '/servizi/sito-web/'],
+  ['Foto e video', 'Vengo da te e riprendo prodotti, ambienti e persone.', '/servizi/content-creator/'],
+  ['Social', 'Preparo e pubblico i contenuti ogni mese. Tu approvi.', '/servizi/social-media-manager/'],
+  ['Google Ads e annunci', 'Ti fai trovare da chi cerca quello che offri.', '/servizi/#regia'],
+  ['Newsletter', 'Una mail a chi ti conosce già, per farlo tornare.', '/servizi/#regia'],
+  ['Stampa e insegne', 'Menu, brochure, packaging, insegne. Ai fornitori penso io.', '/servizi/#identita'],
 ];
-const frase = 'Logo, sito, foto, social e campagne nascono dalla stessa idea. Così chi ti incontra ti riconosce. Ovunque.';
+const domande = ['Quanto costa?', 'Devo firmare un contratto lungo?', 'In quanto tempo si vedono i risultati?', 'Lavori da solo?'];
 
 export function homeApple() {
   const body = `
-<section class="ap ap-hero nero" aria-labelledby="h1">
-  <h1 id="h1">Do una direzione.<br>Poi la realizzo.</h1>
-  <p class="ap-sub">Strategia, identità, sito e contenuti per la tua azienda. Con una persona sola.</p>
-  <p class="ap-act"><a class="ap-btn" href="/contatti/" data-where="home-hero">Raccontami il progetto</a>${more('/servizi/', 'Scopri i servizi')}</p>
-  <video class="ap-a" width="900" height="900" muted loop playsinline preload="metadata" poster="${M}/a.webp" aria-hidden="true" tabindex="-1"><source src="${M}/a.mp4" type="video/mp4"></video>
+<section class="hm hm-hero chiaro" aria-labelledby="h1">
+  <h1 id="h1">Sito, social, pubblicità. <em>Penso a tutto io.</em></h1>
+  <p class="hm-sub">Sono Andrea Sironi. Curo la comunicazione di aziende, ristoranti e hotel in Brianza e dintorni.</p>
+  <p class="hm-act"><a class="hm-btn" href="/contatti/" data-where="home-hero">Raccontami il progetto</a><a class="hm-more" href="${site.whatsapp}" target="_blank" rel="noopener" data-where="home-hero">Scrivimi su WhatsApp</a></p>
+  <p class="hm-nota">La prima mezz'ora è gratuita.</p>
 </section>
 
-<section class="ap ap-seq nero" data-seq aria-labelledby="seq-t">
-  <div class="ap-pin">
-    <canvas aria-hidden="true"></canvas>
-    <h2 class="ap-t" id="seq-t"><span>Molte aziende comunicano tanto.</span> <span>Poche in una direzione.</span> <span>Una regia sola.</span></h2>
+<section class="hm hm-off chiaro" id="servizi" aria-labelledby="off-t">
+  <h2 id="off-t">Cosa faccio per te.</h2>
+  <ul class="off">${offerta.map(([t, d, l]) => `<li><a href="${l}"><h3>${esc(t)}</h3><p>${esc(d)}</p></a></li>`).join('')}</ul>
+  <p class="hm-riga">Puoi chiedermi un servizio solo o tutto insieme. <a class="hm-more" href="/servizi/">Vedi i servizi nel dettaglio</a></p>
+</section>
+
+<section class="hm hm-come chiaro" aria-labelledby="come-t">
+  <h2 id="come-t">Come funziona.</h2>
+  <ol>${route.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>
+</section>
+
+<section class="hm hm-chi chiaro" aria-labelledby="chi-t">
+  <div class="due">
+    <h2 id="chi-t">Parli sempre con chi fa il lavoro.</h2>
+    <div><p>Mi sono formato in Art Direction alla NABA di Milano e lavoro da indipendente a Merate. Decido con te cosa comunicare, poi lo realizzo: testi, grafica, foto, sito, campagne.</p>
+    <p class="hm-links"><a class="hm-more" href="/ristoranti/">Per ristoranti e locali</a><a class="hm-more" href="/pmi/">Per PMI e aziende</a><a class="hm-more" href="/chi-sono/">Chi sono</a></p></div>
   </div>
 </section>
 
-<section class="ap ap-say chiaro" aria-label="L'idea">
-  <p data-luce>${frase.split(' ').map((w) => `<span>${esc(w)}</span>`).join(' ')}</p>
-</section>
-
-<section class="ap ap-tiles chiaro" aria-labelledby="ti-t">
-  <h2 class="ap-h" id="ti-t" data-rv>Di cosa hai bisogno?</h2>
-  <div class="ap-grid">
-    <article class="ap-tile wide" data-rv>
-      <h3>Direzione</h3><p>Prima si decide.</p>
-      <p class="ap-act"><a class="ap-btn" href="/servizi/#direzione">Scopri di più</a>${more('/contatti/?tipo=direzione', 'Parliamone')}</p>
-      ${obj('cerchio')}
-    </article>
-    <article class="ap-tile dark" data-rv>
-      <h3>Immagine e strumenti</h3><p>Tutto quello che si vede.</p>
-      <p class="ap-act"><a class="ap-btn" href="/servizi/#identita">Scopri di più</a>${more('/contatti/?tipo=identita', 'Parliamone')}</p>
-      <img class="ob" src="/assets/media/rigato-foto.webp" srcset="/assets/media/rigato-foto-640.webp 640w, /assets/media/rigato-foto.webp 1000w" sizes="(min-width:900px) 520px, 80vw" width="1000" height="900" alt="" loading="lazy" decoding="async">
-    </article>
-    <article class="ap-tile" data-rv style="--d:80ms">
-      <h3>Ogni mese</h3><p>Tu approvi, il resto va avanti.</p>
-      <p class="ap-act"><a class="ap-btn" href="/servizi/#regia">Scopri di più</a>${more('/contatti/?tipo=regia', 'Parliamone')}</p>
-      ${obj('dialogo')}
-    </article>
+<section class="hm hm-faq chiaro" aria-labelledby="faq-t">
+  <div class="due">
+    <h2 id="faq-t">Domande frequenti.</h2>
+    <div class="faq">${faqGeneral.filter(([q]) => domande.includes(q)).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
   </div>
 </section>
 
-<section class="ap ap-bento chiaro" aria-labelledby="be-t">
-  <h2 class="ap-h" id="be-t" data-rv>Tutto quello che serve.</h2>
-  <div class="be">
-    <a class="be-c big" href="/servizi/sito-web/" data-rv><h3>Sito web</h3><p>Lo aggiorni anche tu.</p>${obj('finestra')}</a>
-    <a class="be-c blu-c" href="/servizi/#regia" data-rv><h3>Google Ads</h3><p>Ti trova chi ti cerca.</p></a>
-    <a class="be-c" href="/servizi/content-creator/" data-rv><h3>Foto e video</h3><p>Vengo da te, riprendo quello che fai.</p></a>
-    <a class="be-c" href="/servizi/#identita" data-rv><h3>Stampa e insegne</h3><p>Ai fornitori penso io.</p></a>
-    <a class="be-c scuro" href="/servizi/social-media-manager/" data-rv><h3>Social</h3><p>Vedi prima cosa esce.</p></a>
-  </div>
-</section>
-
-<section class="ap ap-met nero" id="metodo" aria-labelledby="me-t">
-  <h2 class="ap-h" id="me-t" data-rv>Prima si decide.<br>Poi si produce.</h2>
-  <ol>${fasi.map(([t, d]) => `<li data-rv><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
-</section>
-
-<section class="ap ap-chi chiaro" aria-labelledby="chi-t">
-  <h2 class="ap-h" id="chi-t" data-rv>Parli sempre con me.</h2>
-  <p class="ap-sub" data-rv>Sono Andrea Sironi, art director per formazione e strategist per metodo. Ho studiato alla NABA di Milano e lavoro da indipendente a Merate, in Brianza.</p>
-  <p class="ap-act" data-rv>${more('/chi-sono/', 'Come lavoro')}</p>
-</section>
-
-<section class="ap ap-tiles ap-rp chiaro" id="ristopulse" aria-labelledby="rp-t">
-  <div class="ap-grid"><article class="ap-tile wide dark" data-rv>
-    <p class="ap-eye">In sviluppo</p>
-    <h2 id="rp-t">RistoPulse</h2><p>La comunicazione del ristorante che va avanti anche quando la sala è piena.</p>
-    <img class="ob" src="/assets/media/rigato-ristopulse.webp" srcset="/assets/media/rigato-ristopulse-640.webp 640w, /assets/media/rigato-ristopulse.webp 1200w" sizes="(min-width:900px) 760px, 92vw" width="1200" height="760" alt="" loading="lazy" decoding="async">
-  </article></div>
-</section>
-
-<section class="ap ap-cta chiaro" id="contatto" aria-labelledby="ct-t">
-  <h2 class="ap-h" id="ct-t" data-rv>Raccontami<br>dove vuoi arrivare.</h2>
-  <p class="ap-sub" data-rv>La prima mezz'ora è gratuita.</p>
-  <p class="ap-act" data-rv><a class="ap-btn" href="/contatti/" data-where="home-cta">Raccontami il progetto</a></p>
-  <p class="ap-dir" data-rv><a href="${site.whatsapp}" target="_blank" rel="noopener" data-where="home-cta">WhatsApp</a><a href="mailto:${site.email}" data-where="home-cta">${site.email}</a><a href="tel:${site.phone}" data-where="home-cta">${site.phoneLabel}</a></p>
+<section class="hm hm-cta chiaro" id="contatto" aria-labelledby="ct-t">
+  <h2 id="ct-t">Raccontami di cosa hai bisogno.</h2>
+  <p class="hm-sub">Mezz'ora insieme, gratis. Ti dico cosa vedo e cosa farei.</p>
+  <p class="hm-act"><a class="hm-btn" href="/contatti/" data-where="home-cta">Raccontami il progetto</a></p>
+  <p class="hm-dir"><a href="${site.whatsapp}" target="_blank" rel="noopener" data-where="home-cta">WhatsApp</a><a href="mailto:${site.email}" data-where="home-cta">${site.email}</a><a href="tel:${site.phone}" data-where="home-cta">${site.phoneLabel}</a></p>
 </section>`;
 
   return page({
-    path: '/', current: '/', bodyClass: 'is-apple', dockHref: '/contatti/',
-    title: 'Andrea Sironi — Art director e marketing strategist in Brianza',
-    description: 'Strategia, identità, contenuti e siti per PMI, ristoranti e hotel tra Lecco, Monza e Milano. Definisco la direzione della comunicazione e la realizzo.',
+    path: '/', current: '/', bodyClass: 'is-apple',
+    title: 'Andrea Sironi — Sito, social e comunicazione per aziende in Brianza',
+    description: 'Strategia, logo, sito, foto, social, Google Ads e stampa per PMI, ristoranti e hotel tra Lecco, Monza e Milano. Tutto con una persona sola.',
     body,
     ld: [personLd(),
       { '@type': 'ProfessionalService', '@id': `${U}/#servizio`, name: 'Andrea Sironi — Art director e marketing strategist', url: `${U}/`, email: site.email, telephone: site.phone, founder: { '@id': `${U}/#andrea` }, image: `${U}/og/andrea-sironi.jpg`,
