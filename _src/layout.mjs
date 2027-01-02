@@ -139,7 +139,7 @@ export function page({ path, title, description, body, current, noindex = false,
   const analytics = site.analytics === 'vercel'
     ? '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>'
     : '';
-  const tone = (body.match(/<section class="[^"]*\b(nero|blu)\b/) || [])[1] && /^\s*<section class="[^"]*\b(nero|blu)\b/.test(body) ? body.match(/^\s*<section class="[^"]*\b(nero|blu)\b/)[1] : 'chiaro'; // colore della prima fascia
+  const tone = bodyClass.includes('is-apple') ? 'nero' : (body.match(/<section class="[^"]*\b(nero|blu)\b/) || [])[1] && /^\s*<section class="[^"]*\b(nero|blu)\b/.test(body) ? body.match(/^\s*<section class="[^"]*\b(nero|blu)\b/)[1] : 'chiaro'; // colore della prima fascia
   return typeset(`<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -150,7 +150,7 @@ export function page({ path, title, description, body, current, noindex = false,
 <link rel="canonical" href="${url}">
 <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
 <meta name="theme-color" content="${{ blu: '#1230FF', nero: '#0B0B0D', chiaro: '#F6F6F4' }[tone]}">
-<meta name="color-scheme" content="${light ? 'light' : 'dark'}">
+<meta name="color-scheme" content="${light && !bodyClass.includes('is-apple') ? 'light' : 'dark'}">
 <meta name="author" content="Andrea Sironi">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
@@ -180,7 +180,7 @@ ${bodyClass.includes('is-case') ? '<div class="read-progress" aria-hidden="true"
 <main id="main" tabindex="-1">
 ${body}
 </main>
-${bare ? bareFooter() : bodyClass.includes('is-apple') ? footer().replace('foot nero', 'foot chiaro').replace('Direzione e realizzazione della comunicazione, per aziende che vogliono farsi capire.', 'Fai bene il tuo lavoro. Facciamolo sapere.') : footer()}
+${bare ? bareFooter() : bodyClass.includes('is-apple') ? footer().replace('Direzione e realizzazione della comunicazione, per aziende che vogliono farsi capire.', 'Fai bene il tuo lavoro. Facciamolo sapere.') : footer()}
 ${current === '/contatti/' ? '' : `<div class="dock" id="dock" aria-hidden="true">
   <a class="btn btn-primary" href="${dockHref}" tabindex="-1" data-where="dock">${dockLabel}</a>
   <a class="dock-wa" href="${site.whatsapp}" target="_blank" rel="noopener" tabindex="-1" data-where="dock" aria-label="Scrivimi su WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.6A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 9.2c0 3 2.3 5.3 5.3 5.3.6 0 1.1-.5 1.1-1.1l-1.7-.8-.9 1a5.6 5.6 0 0 1-2.6-2.6l1-.9-.8-1.7c-.6 0-1.1.5-1.1 1.1z" fill="currentColor" stroke="none"/></svg></a>

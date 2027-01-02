@@ -267,6 +267,7 @@
   /* La testata (e la barra del browser su iPhone) prende il colore della fascia che ha sotto */
   var bands = [].slice.call(document.querySelectorAll('main > .blu, main > .nero, body > .foot')), head = document.querySelector('.nav'), theme = document.querySelector('meta[name="theme-color"]'), tone = '';
   function syncTone() {
+    if (document.body.classList.contains('is-apple')) return; // home: sfondo scuro unico
     var y = head ? head.offsetHeight / 2 : 30, t = 'chiaro';
     bands.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) t = b.classList.contains('blu') ? 'blu' : b.classList.contains('nero') ? 'nero' : 'chiaro'; });
     if (t === tone || !head) return;
