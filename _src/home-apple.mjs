@@ -30,6 +30,7 @@ const altri = [
 ];
 const domande = [
   ['Quanto costa?', 'Dipende da cosa ti serve. Dopo la prima chiacchierata hai un prezzo scritto. Il budget per gli annunci è a parte, e lo decidi tu.'],
+  ['Fai tutto da solo?', 'Strategia, testi, foto e grafica li faccio io. Per la stampa e lo sviluppo coinvolgo chi serve e lo coordino. Se un lavoro è troppo grande per i tuoi tempi, te lo dico prima di cominciare.'],
   ['Devo legarmi per un anno?', 'No. Si può fare anche un lavoro solo. Se andiamo avanti mese per mese, ti fermi quando vuoi.'],
   ['Quando vedo i risultati?', 'Con gli annunci qualche segnale arriva in poche settimane. Per farsi conoscere davvero servono mesi.'],
   ['Quanto tempo devo dedicarci?', 'Un\'ora all\'inizio per raccontarmi la tua attività, poi pochi minuti per dire sì o no.'],
@@ -40,7 +41,7 @@ export function homeApple() {
   const body = `
 <section class="ap-h" aria-labelledby="h1">
   <div class="ap-ht">
-    <h1 id="h1">Tutta la tua <b>comunicazione.</b> <span>Una persona sola.</span></h1>
+    <h1 id="h1">Tutta la tua <b>comunicazione.</b> <span>Parli solo con me.</span></h1>
     <p>Sito, social, foto e Google Ads per aziende e locali in Brianza.</p>
     <p class="ap-az"><a class="ap-bt" href="/contatti/" data-where="home-hero">Parliamone</a><a class="ap-ln" href="#servizi">I servizi</a></p>
   </div>
@@ -73,7 +74,7 @@ export function homeApple() {
 <section class="ap-r" aria-labelledby="s5">
   <h2 id="s5"><small>E il resto</small></h2>
   <ul>${altri.map(([t, l]) => `<li><a href="${l}">${t}</a></li>`).join('')}</ul>
-  <p>Se serve uno stampatore o uno sviluppatore, lo coordino io. Tu hai un solo numero da chiamare.</p>
+  <p>Se serve uno stampatore o uno sviluppatore, lo porto io. Tu continui a parlare con me.</p>
   <a class="ap-ln" href="/chi-sono/">Chi sono</a>
 </section>
 
@@ -91,7 +92,7 @@ export function homeApple() {
   return page({
     path: '/', current: '/', bodyClass: 'is-apple',
     title: 'Andrea Sironi — Sito, social e Google Ads per aziende in Brianza',
-    description: 'Tutta la tua comunicazione, una persona sola. Sito, social, foto, Google Ads e grafica per aziende e locali tra Lecco, Monza e Milano.',
+    description: 'Tutta la tua comunicazione, e parli solo con me. Sito, social, foto, Google Ads e grafica per aziende e locali tra Lecco, Monza e Milano.',
     body,
     ld: [personLd(),
       { '@type': 'ProfessionalService', '@id': `${U}/#servizio`, name: 'Andrea Sironi — Art director e marketing strategist', url: `${U}/`, email: site.email, telephone: site.phone, founder: { '@id': `${U}/#andrea` }, image: `${U}/og/andrea-sironi.jpg`,

@@ -2,6 +2,7 @@
    Su iPhone e Mac usa il carattere di sistema; altrove Inter, che gli somiglia. */
 @font-face{font-family:"Inter Home";font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-opsz-normal.woff2) format("woff2")}
 .is-apple{--sans:-apple-system,"Inter Home",system-ui,sans-serif;--tx:#F5F5F7;--gr:#A1A1A8;--bl:#8C9BFF;--c1:#2A36FF;--su:#111113;background:#000;color:var(--tx);font-family:var(--sans);font-optical-sizing:auto}
+html:has(> .is-apple){background:#000}
 .is-apple main{background:#000;padding:58px 0 0;overflow:clip}
 .is-apple main *{box-sizing:border-box}
 .is-apple main :is(h1,h2,p,ul,li,small,strong,b,em,u,i,span){margin:0;padding:0;list-style:none;font-style:normal;text-decoration:none;color:inherit}
